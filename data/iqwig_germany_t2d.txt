@@ -1,0 +1,47 @@
+IQWiG / G-BA — Nationale VersorgungsLeitlinie Typ-2-Diabetes (Auszug)
+
+Herausgeber: Bundesarztekammer (BAK), Kassenarztliche Bundesvereinigung
+(KBV), Arbeitsgemeinschaft der Wissenschaftlichen Medizinischen
+Fachgesellschaften (AWMF). Bewertet durch IQWiG und G-BA, 2023.
+
+1. Therapieziele
+
+Das HbA1c-Ziel soll individuell festgelegt werden. Ein HbA1c-Zielkorridor
+von 6,5 % bis 7,5 % (48 bis 58 mmol/mol) ist fuer die meisten Patienten
+angemessen.
+
+Bei aelteren Patienten oder solchen mit relevanten Komorbiditaeten kann
+ein hoeherer HbA1c-Wert (bis 8,0 %) akzeptabel sein.
+
+2. Medikamentoese Therapie — Erste Stufe
+
+Metformin ist das Mittel der ersten Wahl, sofern keine
+Kontraindikationen vorliegen. Die Dosierung soll einschleichend
+erfolgen.
+
+Bei Metformin-Unvertraeglichkeit oder Kontraindikation:
+  - SGLT2-Inhibitor (Empagliflozin, Dapagliflozin) — bevorzugt bei
+    kardiovaskulaerer Erkrankung oder Herzinsuffizienz
+  - DPP-4-Inhibitor (Sitagliptin, Saxagliptin)
+  - Sulfonylharnstoff (Glimepirid, Glibenclamid) — unter
+    Beruecksichtigung des Hypoglykaemierisikos
+
+3. Medikamentoese Therapie — Zweite Stufe (Eskalation)
+
+Bei unzureichender Blutzuckerkontrolle unter Metformin-Monotherapie
+nach 3 bis 6 Monaten:
+  - Metformin + SGLT2-Inhibitor (bevorzugt bei kardiovaskulaerer
+    Erkrankung, Herzinsuffizienz oder chronischer Nierenerkrankung)
+  - Metformin + GLP-1-Rezeptoragonist (Liraglutid, Semaglutid) —
+    bevorzugt bei BMI >= 30 kg/m2 oder kardiovaskulaerer Erkrankung
+  - Metformin + DPP-4-Inhibitor
+  - Metformin + Sulfonylharnstoff
+
+4. Besondere Hinweise
+
+Der G-BA hat den Zusatznutzen von SGLT2-Inhibitoren und
+GLP-1-Rezeptoragonisten bei Patienten mit kardiovaskulaerer Erkrankung
+anerkannt. Diese Substanzen sollen bei betroffenen Patienten bevorzugt
+eingesetzt werden, unabhaengig vom HbA1c-Wert.
+
+Quelle: Nationale VersorgungsLeitlinie Typ-2-Diabetes, Deutschland, 2023.

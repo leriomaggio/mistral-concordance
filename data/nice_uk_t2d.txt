@@ -1,0 +1,42 @@
+NICE Guideline NG28 — Type 2 Diabetes in Adults: Management (excerpt)
+
+1.6 Blood glucose management
+
+1.6.1 Initial drug treatment
+
+Offer standard-release metformin as the initial drug treatment for adults
+with type 2 diabetes. Gradually increase the dose over several weeks to
+minimise the risk of gastrointestinal side effects.
+
+If metformin is contraindicated or not tolerated, consider initial drug
+treatment with one of the following:
+  - a dipeptidyl peptidase-4 (DPP-4) inhibitor
+  - pioglitazone
+  - a sulfonylurea
+  - an SGLT2 inhibitor (only if a DPP-4 inhibitor or pioglitazone or a
+    sulfonylurea is not appropriate)
+
+1.6.2 First intensification of drug treatment
+
+If HbA1c levels are not adequately controlled (typically above 58 mmol/mol
+[7.5%]) with initial drug treatment, consider dual therapy by adding one of
+the following to first-line treatment:
+  - metformin and a DPP-4 inhibitor
+  - metformin and pioglitazone
+  - metformin and a sulfonylurea
+  - metformin and an SGLT2 inhibitor
+
+Consider an SGLT2 inhibitor in addition to metformin for adults with
+type 2 diabetes who have established cardiovascular disease or are assessed
+as being at high cardiovascular risk.
+
+1.6.3 GLP-1 receptor agonists
+
+Consider a GLP-1 receptor agonist in combination with metformin for adults
+with type 2 diabetes who:
+  - have a BMI of 35 kg/m2 or higher, or
+  - have a BMI lower than 35 kg/m2 and for whom insulin therapy would have
+    significant occupational implications, or for whom weight loss would
+    benefit other significant obesity-related comorbidities
+
+Source: National Institute for Health and Care Excellence (NICE), 2024.

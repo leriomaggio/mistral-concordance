@@ -1,0 +1,48 @@
+HAS — Strategie medicamenteuse du controle glycemique du diabete de type 2 (extrait)
+
+Recommandation de bonne pratique, Haute Autorite de Sante, 2024.
+
+1. Objectif glycemique
+
+L'objectif d'HbA1c doit etre individualise selon le profil du patient.
+Pour la plupart des patients, un objectif d'HbA1c inferieur ou egal
+a 7 % (53 mmol/mol) est recommande.
+
+Un objectif plus strict (6,5 % ou moins) peut etre envisage pour les
+patients recemment diagnostiques, sans comorbidite significative et
+avec une esperance de vie longue.
+
+Un objectif moins strict (jusqu'a 8 % ou 9 %) est acceptable chez
+les patients ages, fragiles, ou presentant des comorbidites severes.
+
+2. Monotherapie de premiere intention
+
+La metformine est le traitement de premiere intention. Elle doit etre
+instauree des le diagnostic de diabete de type 2, en association avec
+les mesures hygieno-dietetiques.
+
+En cas d'intolerance ou de contre-indication a la metformine:
+  - un inhibiteur de la DPP-4 (gliptine)
+  - un sulfamide hypoglycemiant
+  - un inhibiteur du SGLT2 (gliflozine), en particulier chez les
+    patients avec maladie cardiovasculaire atherosclerotique ou
+    insuffisance cardiaque
+
+3. Bitherapie (intensification)
+
+Si l'objectif glycemique n'est pas atteint sous metformine seule apres
+3 a 6 mois, associer un second antidiabetique:
+  - metformine + inhibiteur de la DPP-4
+  - metformine + inhibiteur du SGLT2 (recommande si maladie
+    cardiovasculaire, insuffisance cardiaque ou maladie renale chronique)
+  - metformine + sulfamide hypoglycemiant
+  - metformine + agoniste du recepteur du GLP-1 (si IMC >= 30 kg/m2)
+
+4. Points specifiques
+
+Les inhibiteurs du SGLT2 et les agonistes du GLP-1 sont recommandes
+en priorite chez les patients avec maladie cardiovasculaire
+atherosclerotique etablie, insuffisance cardiaque ou maladie renale
+chronique, independamment du niveau d'HbA1c.
+
+Source: Haute Autorite de Sante (HAS), France, 2024.

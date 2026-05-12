@@ -1,0 +1,72 @@
+import mistralai.workflows as workflows
+from mistralai.workflows import InteractiveWorkflow, workflow
+
+with workflow.unsafe.imports_passed_through():
+    from clinical_demo.activities import (
+        assess_concordance,
+        generate_locally,
+        retrieve_from_library,
+    )
+    from clinical_demo.models import (
+        ClinicianReview,
+        ClinicalQuery,
+        JurisdictionResult,
+        WorkflowResult,
+    )
+
+
+@workflows.workflow.define(
+    name="clinical-guideline-review",
+    workflow_description=(
+        "For each selected jurisdiction, retrieves guideline chunks and "
+        "generates a local summary. Cross-references summaries for concordance "
+        "via Mistral Medium 3.5. Pauses for clinician review if concordance "
+        "is partial or contradictory."
+    ),
+)
+class ClinicalGuidelineWorkflow(InteractiveWorkflow):
+    @workflows.workflow.entrypoint
+    async def run(self, query: ClinicalQuery) -> WorkflowResult:
+        jurisdiction_results: list[JurisdictionResult] = []
+
+        for jurisdiction in query.jurisdictions:
+            retrieved = await retrieve_from_library(query.question, jurisdiction)
+            generation = await generate_locally(query.question, retrieved.chunks)
+
+            jurisdiction_results.append(
+                JurisdictionResult(
+                    jurisdiction=jurisdiction,
+                    retrieved_chunks=retrieved.chunks,
+                    summary=generation.summary,
+                    model_used=generation.model_id,
+                )
+            )
+
+        # Cross-reference summaries via Mistral Medium 3.5
+        concordance = await assess_concordance(query.question, jurisdiction_results)
+
+        # Only pause for clinician review if concordance is not high
+        needs_review = concordance.score in ("partial", "low", "contradiction")
+        clinician_approved = None
+        clinician_notes = ""
+
+        if needs_review:
+            review = await self.wait_for_input(
+                ClinicianReview,
+                label=(
+                    f"Concordance: {concordance.score} — "
+                    f"{query.condition} across {', '.join(query.jurisdictions)}"
+                ),
+            )
+            clinician_approved = review.approved
+            clinician_notes = review.notes
+
+        return WorkflowResult(
+            query=query.question,
+            condition=query.condition,
+            jurisdiction_results=jurisdiction_results,
+            concordance=concordance,
+            clinician_review_required=needs_review,
+            clinician_approved=clinician_approved,
+            clinician_notes=clinician_notes,
+        )
