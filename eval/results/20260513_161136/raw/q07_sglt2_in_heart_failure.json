@@ -1,0 +1,83 @@
+{
+  "question_id": "q07_sglt2_in_heart_failure",
+  "question_text": "What is the recommended use of an SGLT-2 inhibitor in an adult with type 2 diabetes and chronic heart failure?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "high",
+  "difficulty": "easy",
+  "workflow_result": {
+    "query": "What is the recommended use of an SGLT-2 inhibitor in an adult with type 2 diabetes and chronic heart failure?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### Recommendations for SGLT-2 Inhibitors in Adults with Type 2 Diabetes and Chronic Heart Failure:",
+          "**1. Initial Medicines for People with Heart Failure (with any ejection fraction, unless specified):**\n- **1.14.1:** For adults with type 2 diabetes and heart failure, offer:\n  - Modified-release metformin, and\n  - An SGLT-2 inhibitor. [2026]",
+          "- **1.14.2:** If metformin is contraindicated or not tolerated, offer monotherapy with an SGLT-2 inhibitor. [2026]",
+          "---",
+          "**2. Evidence and Rationale:**\n- There is a significant body of evidence showing that type 2 diabetes management should aim at holistic health improvements, particularly cardiovascular and renal protection, rather than just HbA1c targets.\n- Therapy combining metformin with an SGLT-2 inhibitor is more clinically effective at reducing HbA1c, weight, and cardiovascular events (including cardiovascular mortality, myocardial infarction, non-fatal stroke, and hospitalization for heart failure) compared to other therapies combining metformin with one other medicine or metformin alone.\n- Evidence showed that canagliflozin and dapagliflozin also reduced the risk of end-stage renal failure.\n- The committee agreed that therapy combining metformin with an SGLT-2 inhibitor is the most clinically effective option for people with heart failure and recommended this as the standard initial treatment.",
+          "---\n**3. Benefits and Risks:**\n- The benefits of SGLT-2 inhibitors include reductions in:\n  - Deaths from cardiovascular disease.\n  - Heart attack or stroke (3-item MACE).\n  - Hospitalization for heart failure.\n- The committee weighed these benefits against the risks of adverse events, such as genital infections, diabetic ketoacidosis, and Fournier\u2019s gangrene, and concluded that the benefits outweigh the risks for most people.",
+          "---\n**4. Health Inequalities:**\n- Data on health inequalities showed that people living in the most deprived areas experience the greatest health benefits from SGLT-2 inhibitors. The committee agreed that this is an important reason for ensuring universal access to SGLT-2 inhibitors.",
+          "---\n**5. Cost Considerations:**\n- The committee noted the reduction in the price of dapagliflozin due to the availability of generic versions. While they did not make a specific recommendation for dapagliflozin, they supported its use while it remains the least expensive option, as it reduces implementation costs without negatively affecting the quality of care."
+        ],
+        "summary": "The recommended use of an SGLT-2 inhibitor in an adult with type 2 diabetes and chronic heart failure is as an initial medicine, in combination with modified-release metformin, unless metformin is contraindicated or not tolerated. This combination is considered the most clinically effective option for reducing HbA1c, weight, and cardiovascular events, including cardiovascular mortality, myocardial infarction, non-fatal stroke, and hospitalization for heart failure. The benefits, such as reductions in deaths from cardiovascular disease and hospitalization for heart failure, are deemed to outweigh the risks of adverse events for most people. It is also noted that people living in deprived areas may experience greater health benefits from SGLT-2 inhibitors, emphasizing the importance of universal access. The use of dapagliflozin, a specific type of SGLT-2 inhibitor, is supported due to its reduced price and minimal impact on the quality of care.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024-2025) on SGLT-2 inhibitors in adults with type 2 diabetes and chronic heart failure:**",
+          "---",
+          "**1. General recommendation (Grade A):**\n> *\"Tout patient DT2 et ayant une insuffisance cardiaque doit b\u00e9n\u00e9ficier d\u2019un iSGLT2 en l\u2019absence de contre-indication ou de mauvaise tol\u00e9rance et quel que soit le taux d\u2019HbA1c pour diminuer la mortalit\u00e9 et le risque d\u2019hospitalisation pour insuffisance cardiaque (5).\"*\n*(HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025, p. 55)*",
+          "---",
+          "**2. Specific recommendations for heart failure (Table 11):**\n> *\"**R.125** | Tout patient vivant avec un DT2 et ayant une insuffisance cardiaque doit b\u00e9n\u00e9ficier d\u2019un iSGLT2 en l\u2019absence de contre-indication ou de mauvaise tol\u00e9rance et quel que soit le taux d\u2019HbA1c pour diminuer la mortalit\u00e9 et le risque d\u2019hospitalisation pour insuffisance cardiaque (grade A).\"*\n*(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, p. 31)*",
+          "> *\"**R.126** | En cas d\u2019intol\u00e9rance ou de contre-indication, les aGLP-1 sont une alternative aux iSGLT2 en association avec la metformine, mais doivent \u00eatre \u00e9vit\u00e9s en cas d\u2019insuffisance cardiaque instable ou d\u2019hospitalisation pour insuffisance cardiaque (grade A).\"*\n*(Ibid.)*",
+          "---",
+          "**3. Additional context (bith\u00e9rapy with metformin):**\n> *\"**R.65** | La pr\u00e9sence d\u2019une insuffisance cardiaque est une indication en soi de prescription d\u2019iSGLT2* en association aux autres classes th\u00e9rapeutiques recommand\u00e9es chez tous les patients, quelle que soit la dose de metformine et ind\u00e9pendamment de la valeur d\u2019HbA1c, quitte \u00e0 all\u00e9ger le traitement anti-hyperglyc\u00e9miant par ailleurs si besoin.\"*\n*(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, p. 20)*\n*(\\*Molecules available in 2024: dapagliflozine, empagliflozine.)*",
+          "---\n**Note:** For full tables (e.g., contraindications, alternatives) and detailed footnotes, refer to the original documents (p. 17, 20\u201321, 31\u201332)."
+        ],
+        "summary": "In adults with type 2 diabetes and chronic heart failure, the use of an SGLT-2 inhibitor (iSGLT2) is recommended in the absence of contraindications or poor tolerance, regardless of the HbA1c level. This recommendation is based on evidence showing that iSGLT2 use can reduce mortality and the risk of hospitalization due to heart failure (Grade A). If there is intolerance or a contraindication, GLP-1 agonists can be considered as an alternative in combination with metformin, but should be avoided in cases of unstable heart failure or hospitalization for heart failure (Grade A). Furthermore, the use of iSGLT2 in combination with other recommended therapeutic classes should be considered for all patients with type 2 diabetes and heart failure, regardless of the dose of metformin and HbA1c level, with the possibility of reducing other antihyperglycemic treatments if necessary.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "Hier sind die relevanten Textstellen aus den IQWiG/G-BA-Leitlinien zu **SGLT-2-Hemmern bei Erwachsenen mit Typ-2-Diabetes und chronischer Herzinsuffizienz** (Stand 2025/2026):",
+          "---",
+          "**1. AACE 2022 (S. 959f):**\n> *\u201eIn persons with T2D and established HF (regardless of ejection fraction, background glucose-lowering or HF therapies, or A1C), use SGLT2is with proven HF benefits to reduce the risk of hospitalization for HF or CV death, and to improve HF-related symptoms.\u201c*",
+          "**2. ADA 2025 (S. 187, S. 222f, S. 223):**\n> *\u201eIn adults with type 2 diabetes who have heart failure (HF) (with either preserved or reduced ejection fraction), an SGLT2 inhibitor is recommended for both glycemic management and prevention of HF hospitalizations (irrespective of A1C).\u201c*\n> *\u201eIn people with type 2 diabetes and established heart failure with either preserved or reduced ejection fraction, an SGLT2 inhibitor with proven benefit in this population is recommended to reduce the risk of worsening heart failure and cardiovascular death.\u201c*\n> *\u201e[\u2026] to improve symptoms, physical limitations, and quality of life.\u201c*",
+          "**3. DC 2024 (S. 421):**\n> *\u201eAn SGLT2 inhibitor with demonstrated evidence of benefit is recommended for individuals with HF with reduced ejection fraction (LoE 1A for dapagliflozin/empagliflozin).\u201c*\n> *\u201e[\u2026] or preserved ejection fraction.\u201c*",
+          "**4. NICE 2022 (S. 16, 17, 19):**\n> *\u201eIf they have **chronic heart failure**, offer an SGLT2 inhibitor with proven cardiovascular benefit in addition to metformin.\u201c*\n> *\u201eFor adults with type 2 diabetes at any stage after first-line treatment: If they have or develop **chronic heart failure**, offer an SGLT2 inhibitor with proven cardiovascular benefit in addition to current treatment or replace an existing drug.\u201c*",
+          "**5. VADoD 2023 (S. 61):**\n> *\u201eFor adults with type 2 diabetes mellitus and heart failure, we recommend a sodium-glucose cotransporter-2 inhibitor to prevent hospital admissions for heart failure.\u201c*",
+          "---\n**Hinweis:** Die Empfehlungen gelten unabh\u00e4ngig vom HbA1c-Wert und betonen die **kardiorenale Protektion** (Reduktion von Hospitalisierungen, kardiovaskul\u00e4rem Tod und Symptomverbesserung). Priorisiert werden Substanzen mit nachgewiesenem Nutzen (z. B. Dapagliflozin, Empagliflozin).",
+          "*(Quelle: IQWiG-Abschlussbericht V24-11, Tabellen 55, 60)*"
+        ],
+        "summary": "The recommended use of an SGLT-2 inhibitor in an adult with type 2 diabetes and chronic heart failure, regardless of the HbA1c level, is to reduce the risk of hospitalization for heart failure or cardiovascular death, and to improve heart failure-related symptoms. This recommendation is based on proven cardiorenal protection and applies to both heart failure with preserved or reduced ejection fraction. Preference is given to substances with demonstrated benefit, such as dapagliflozin and empagliflozin. This recommendation is consistent across various clinical guidelines, including AACE 2022, ADA 2025, DC 2024, NICE 2022, and VADoD 2023.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "high",
+      "reasoning": "The guidelines from NICE (UK), HAS (France), and IQWiG (Germany) all agree on the recommendation of using SGLT-2 inhibitors in adults with type 2 diabetes and chronic heart failure. They consistently highlight the benefits of reducing cardiovascular events, hospitalization for heart failure, and cardiovascular mortality. Additionally, they all support the use of specific SGLT-2 inhibitors like dapagliflozin and empagliflozin, and emphasize the importance of these treatments regardless of HbA1c levels.",
+      "key_agreements": [
+        "SGLT-2 inhibitors are recommended for adults with type 2 diabetes and chronic heart failure.",
+        "Benefits include reducing cardiovascular events, hospitalization for heart failure, and cardiovascular mortality.",
+        "Specific SGLT-2 inhibitors like dapagliflozin and empagliflozin are supported.",
+        "Recommendations apply regardless of HbA1c levels."
+      ],
+      "key_differences": [
+        "NICE recommends SGLT-2 inhibitors as an initial medicine in combination with metformin, unless contraindicated.",
+        "HAS suggests GLP-1 agonists as an alternative if SGLT-2 inhibitors are not tolerated or contraindicated.",
+        "IQWiG emphasizes the improvement of heart failure-related symptoms and cardiorenal protection."
+      ]
+    },
+    "clinician_review_required": false,
+    "clinician_approved": null,
+    "clinician_notes": ""
+  },
+  "elapsed_seconds": 65.8
+}

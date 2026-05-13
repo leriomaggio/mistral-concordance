@@ -1,0 +1,14 @@
+{
+  "question_id": "q14_structured_patient_education_at_diagnosis",
+  "question_text": "Is structured patient education / therapeutic patient education recommended for adults with type 2 diabetes at the time of diagnosis?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "high",
+  "difficulty": "easy",
+  "workflow_result": null,
+  "elapsed_seconds": 0,
+  "error": "Workflow failed with status: FAILED"
+}

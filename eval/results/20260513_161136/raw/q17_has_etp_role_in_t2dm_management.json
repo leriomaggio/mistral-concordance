@@ -1,0 +1,12 @@
+{
+  "question_id": "q17_has_etp_role_in_t2dm_management",
+  "question_text": "What does HAS recommend regarding the role of therapeutic patient education (ETP) in the management of adults with type 2 diabetes?",
+  "jurisdictions": [
+    "HAS"
+  ],
+  "expected_concordance": "not_applicable",
+  "difficulty": "medium",
+  "workflow_result": null,
+  "elapsed_seconds": 0,
+  "error": "Workflow failed with status: FAILED"
+}

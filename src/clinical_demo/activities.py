@@ -119,7 +119,7 @@ async def assess_concordance(
     )
 
     response = client.chat.complete(
-        model="mistral-small-latest",
+        model=settings.mistral_model,
         response_format={"type": "json_object"},
         messages=[
             {

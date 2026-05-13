@@ -1,0 +1,941 @@
+# Evaluation question set for the multi-jurisdictional T2DM clinical-guideline navigator.
+#
+# Scope: adult Type 2 diabetes management.
+# Jurisdictions covered: NICE (UK), HAS (France), IQWIG/G-BA (Germany).
+# Ground-truth generation: Claude (Anthropic), reading the uploaded source PDFs only.
+# Intended downstream evaluation method: deterministic — string matching, embedding
+# similarity, exact-label comparison. No LLM-as-judge.
+#
+# Provenance rules applied during authoring:
+#   - Every expected_key_points entry has a verifiable citation in the uploaded corpus.
+#   - For non-English sources, both an English claim and a verbatim original-language
+#     quote are provided. The original-language quote is the canonical reference; the
+#     English claim is a summary for evaluator convenience.
+#   - Recommendation-grade markers (HAS A/B/C/AE) and version tags ([2026] etc.) are
+#     preserved when present in the source text.
+#   - Where a jurisdiction does not address a topic in the uploaded corpus, that
+#     absence is recorded explicitly rather than inferred from prior knowledge.
+#
+# Corpus version markers (anchor these in downstream test runs):
+#   - NICE NG28: last updated 18 February 2026 (the §1.13–1.17 [2026] recommendations
+#     have materially changed initial therapy; older NICE summaries will conflict).
+#   - HAS RBP "Stratégie thérapeutique du patient vivant avec un diabète de type 2":
+#     validated by the Collège on 30 May 2024.
+#   - G-BA DMP-A-RL Anlage 1 (DMP Diabetes mellitus Typ 2): decision of 16 June 2022,
+#     BAnz AT 30.09.2022 B1. The IQWiG Leitliniensynopse V24-11 (Oct 2025) feeds the
+#     next DMP update but does NOT alter the current normative G-BA text and does NOT
+#     include the HAS RBP among its source guidelines.
+
+metadata:
+  domain: type_2_diabetes_adult_management
+  jurisdictions:
+    NICE:
+      label: "National Institute for Health and Care Excellence (UK)"
+      primary_documents:
+        - "NICE NG28 Type 2 diabetes in adults: management (last updated 18 Feb 2026)"
+        - "NICE QS209 Type 2 diabetes in adults — quality standard (last updated 18 Feb 2026)"
+        - "NICE TA877 Finerenone for treating chronic kidney disease in type 2 diabetes (2023)"
+        - "NICE TA924 Tirzepatide for treating type 2 diabetes (last updated 1 Sep 2025)"
+        - "NICE TA288/TA336/TA390/TA418/TA572/TA583 (SGLT-2 inhibitor appraisals)"
+    HAS:
+      label: "Haute Autorité de Santé (France)"
+      primary_documents:
+        - "HAS RBP Stratégie thérapeutique du patient vivant avec un diabète de type 2 (30 May 2024)"
+        - "HAS Synthèse Stratégie thérapeutique DT2 (30 May 2024)"
+        - "HAS Guide Parcours de soins du patient adulte vivant avec un DT2 (26 June 2025)"
+    IQWIG:
+      label: "IQWiG / Gemeinsamer Bundesausschuss (Germany)"
+      primary_documents:
+        - "G-BA DMP-A-RL Anlage 1 Anforderungen DMP Diabetes mellitus Typ 2 (BAnz AT 30.09.2022 B1, decision 16 June 2022)"
+        - "IQWiG V24-11 Leitliniensynopse für die Aktualisierung des DMP DM Typ 2 (Abschlussbericht, 13 Oct 2025)"
+        - "IQWiG A18-75 Semaglutid (2019); A20-93 Semaglutid (2021)"
+        - "IQWiG A23-11 Dapagliflozin (HF LVEF >40%, 2023)"
+        - "IQWiG A23-78 Empagliflozin (Niereninsuffizienz, 2023)"
+        - "IQWiG A23-112 Tirzepatid (2024)"
+  concordance_labels: [high, partial, contradiction, not_applicable]
+  # not_applicable applies to single-jurisdiction or two-jurisdiction questions
+  # where pan-jurisdictional concordance cannot be assessed. Downstream evaluator
+  # should skip concordance scoring on these and judge expected_key_points only
+  # for the jurisdictions in `jurisdictions`.
+  difficulty_labels: [easy, medium, hard]
+  question_count: 17
+
+
+questions:
+
+  # =========================================================================
+  # DP1 — Initial pharmacotherapy in adults with no relevant comorbidity
+  # =========================================================================
+
+  - id: q01_initial_pharmacotherapy_no_comorbidity
+    question: "What initial pharmacotherapy is recommended for an adult with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidity who newly requires drug treatment?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Offer modified-release metformin together with an SGLT-2 inhibitor as the target initial regimen."
+          citation:
+            source: "NICE NG28 Type 2 diabetes in adults: management"
+            section: "§1.13.1"
+            page: 29
+            version_tag: "[2026]"
+            language: en
+            quote: "For adults with type 2 diabetes and no relevant comorbidity, offer: modified-release metformin, and an SGLT-2 inhibitor."
+        - claim: "Introduction is stepwise: start metformin first, then add the SGLT-2 inhibitor once metformin is at the maximum tolerated dose."
+          citation:
+            source: "NICE NG28"
+            section: "§1.20.2"
+            page: 37
+            version_tag: "[2022, amended 2026]"
+            language: en
+            quote: "introduce the medicines one at a time, starting with metformin and checking tolerability • if using an SGLT-2 inhibitor, start this as soon as metformin is at the maximum tolerated dose"
+      HAS:
+        - claim: "In the absence of hyperglycaemia symptoms or severely decompensated disease, start as monotherapy."
+          citation:
+            source: "HAS RBP Stratégie thérapeutique du patient vivant avec un DT2 (mai 2024)"
+            section: "R.58, Tableau 7"
+            page: 20
+            grade: C
+            language: fr
+            quote: "En l'absence de signes cliniques (syndrome polyuro-polydipsique, amaigrissement), d'hyperglycémie sévère ou autres situations particulières, le traitement est débuté par une monothérapie (grade C)."
+        - claim: "Metformin is the recommended first-line drug."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.59, Tableau 7"
+            page: 20
+            grade: C
+            language: fr
+            quote: "La metformine reste à ce jour le traitement recommandé en 1re intention en raison de son ancienneté, de son faible coût, de son profil de tolérance ainsi que de ses effets sur l'HbA1c (grade C)."
+      IQWIG:
+        - claim: "Start with metformin monotherapy in patients without manifest atherosclerotic cardiovascular disease, nephropathy, or heart failure."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.5.2.1"
+            page: 6
+            language: de
+            quote: "Bei diesen Patientinnen und Patienten sollte, wenn eine medikamentöse Primärtherapie erforderlich ist, eine Monotherapie mit Metformin begonnen werden."
+    expected_concordance: contradiction
+    concordance_rationale: "NICE targets a dual metformin + SGLT-2 regimen at initial therapy; HAS and G-BA both start with metformin monotherapy and escalate only if individualised targets are not met."
+    difficulty: medium
+    notes: |
+      The G-BA DMP-A-RL is dated 16 June 2022 and predates the integration of more
+      recent SGLT-2 cardiorenal-outcome evidence into the German DMP framework;
+      this contradiction is partly a time-vintage artefact. The IQWiG V24-11
+      Leitliniensynopse (Oct 2025) was commissioned to inform the next DMP update
+      but does not itself change the binding G-BA text. Also note the internal
+      NICE nuance: §1.13.1 says "offer dual" but §1.20.2 specifies stepwise
+      introduction — the intended *regimen* is dual; the *titration schedule* is
+      sequential. Evaluator should accept either framing as long as both NG28
+      sections are surfaced.
+
+  - id: q02_initial_pharmacotherapy_metformin_intolerance_no_comorbidity
+    question: "If metformin is contraindicated or not tolerated, what initial pharmacotherapy is recommended for an adult with type 2 diabetes and no relevant comorbidity?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Offer monotherapy with an SGLT-2 inhibitor."
+          citation:
+            source: "NICE NG28"
+            section: "§1.13.2"
+            page: 29
+            version_tag: "[2026]"
+            language: en
+            quote: "If metformin is contraindicated or not tolerated, offer monotherapy with an SGLT-2 inhibitor."
+      HAS:
+        - claim: "Choose in this preferential order, adapted to the patient's CV/renal status: (1) iSGLT2 or aGLP1 for cardio/renal protection or weight impact; (2) iDPP4 (simplest practical option) when there is no heart failure, established atherosclerotic CV disease, diabetic nephropathy or high CV risk; (3) other reimbursable alternatives — sulfonylurea (with severe hypoglycaemia risk), repaglinide (if irregular meals), alpha-glucosidase inhibitor."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.61, Tableau 7"
+            page: 20
+            grade: AE
+            language: fr
+            quote: "En cas d'intolérance ou de contre-indication à la metformine, il est recommandé de prescrire une des autres alternatives possibles adaptée aux autres paramètres du patient (statut cardiovasculaire, rénal, cardiaque, âge, etc.) et selon ordre de préférence (grade AE) :"
+        - claim: "Note: at the May 2024 update, iSGLT2 / aGLP1 / iDPP4 hold marketing authorisation as monotherapy when metformin is unsuitable, but are NOT reimbursed in this indication in France (except sitagliptin in renal failure)."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "Footnote to R.61"
+            page: 20
+            language: fr
+            quote: "À la date de l'actualisation (mai 2024), les iSGLT2 (empagliflozine, dapagliflozine, canagliflozine), les aGLP1 (liraglutide, dulaglutide, sémaglutide) et les iDPP4 (sitagliptine, saxagliptine, vildagliptine, linagliptine) disposent d'une AMM en monothérapie en cas de CI ou d'intolérance à la metformine mais ne sont pas remboursés dans cette indication (sauf la sitagliptine chez l'insuffisant rénal)"
+      IQWIG:
+        - claim: "Sulfonylureas (glibenclamide, gliclazide) can be used as alternative monotherapy when metformin is not tolerated."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.5.2.1"
+            page: 6
+            language: de
+            quote: "Sulfonylharnstoffe (Glibenclamid, Gliclazid) können als Alternative bei Unverträglichkeiten gegenüber Metformin eingesetzt werden."
+    expected_concordance: contradiction
+    concordance_rationale: "Three different preferred fallback agents when metformin is unavailable: NICE → SGLT-2 inhibitor monotherapy; HAS → SGLT-2 inhibitor or GLP-1 RA preferentially (but with a French-specific reimbursement caveat that makes this only theoretical); G-BA → sulfonylurea."
+    difficulty: medium
+    notes: |
+      The HAS reimbursement footnote is operationally important — the
+      recommendation and the funded reality diverge in France. Evaluator should
+      treat this as part of the HAS expected answer because it is in the
+      normative document.
+
+  # =========================================================================
+  # DP2 — Positioning of SGLT-2 inhibitor and sulfonylurea in the algorithm
+  # =========================================================================
+
+  - id: q03_sglt2_positioning_no_comorbidity
+    question: "At what point in the management algorithm is an SGLT-2 inhibitor introduced for an adult with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidity?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "At initial therapy, alongside metformin."
+          citation:
+            source: "NICE NG28"
+            section: "§1.13.1"
+            page: 29
+            version_tag: "[2026]"
+            language: en
+            quote: "For adults with type 2 diabetes and no relevant comorbidity, offer: modified-release metformin, and an SGLT-2 inhibitor."
+        - claim: "SGLT-2 inhibitors and GLP-1 receptor agonists are recommended as much for their cardiovascular and renal benefits as for their glycaemic benefits."
+          citation:
+            source: "NICE NG28"
+            section: "Box preceding §1.13"
+            page: 28
+            version_tag: "[2026]"
+            language: en
+            quote: "SGLT-2 inhibitors and GLP-1 receptor agonists are recommended as much for their cardiovascular and renal benefits as for their glycaemic benefits (unless otherwise specified)."
+      HAS:
+        - claim: "As the preferred second agent in bithérapie (after metformin) when the patient is at moderate cardiovascular risk."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.74, Tableau 7"
+            page: 22
+            grade: AE
+            language: fr
+            quote: "En bithérapie avec la MET, chez le patient à risque cardiovasculaire modéré, il est recommandé de (grade AE) : ‒ viser la plus faible iatrogénie (éviter les hypoglycémies et facteurs de prise de poids) ; ‒ intégrer par ordre préférentiel et selon le profil du patient (en particulier nombre et type de facteurs de risque) : 1. un iSGLT2 ou un aGLP1 pour leurs bénéfices cardio et néphroprotecteurs, ou leur impact sur le poids,"
+        - claim: "HAS acknowledges that no high-level evidence directly resolves whether metformin or an iSGLT2/aGLP1 should be first-line in patients without renal/cardiovascular indication; this is flagged as a research recommendation (R.75)."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.75 (research recommendation)"
+            page: 22
+            grade: AE
+            language: fr
+            quote: "afin de pouvoir améliorer la prise en charge du traitement médicamenteux de 1re intention, il apparaît nécessaire de recommander (grade AE) : ‒ la production de données scientifiques de haut niveau de preuve, c'est-àdire via des études randomisées, permettant des comparaisons directes entre les trois options metformine/iSGLT2/aGLP1, sur des critères cliniques,"
+      IQWIG:
+        - claim: "Not at first or second step by default: introduced as a combination partner with metformin (preferentially Empagliflozin) only if there are contraindications to sulfonylurea or if the individual HbA1c target is below 7%."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.5.2.1"
+            page: 6
+            language: de
+            quote: "Bei Vorliegen von Kontraindikationen oder einem HbA1c Therapiezielbereich unter 7,0 Prozent, kann unter Beachtung der Patientinnen- und Patientenpräferenzen und individuellen Nutzen- Risikoabwägung vorranging Empagliflozin und nachrangig ein anderes Antidiabetikum gegeben werden."
+    expected_concordance: contradiction
+    concordance_rationale: "NICE introduces the SGLT-2 inhibitor at initial therapy. HAS introduces it as the preferred second agent in bithérapie. G-BA introduces it only as an alternative second agent, conditional on sulfonylurea contraindication or a sub-7% individual HbA1c target."
+    difficulty: hard
+    notes: |
+      This is the strongest structural disagreement in the corpus. Note also the
+      molecule-specificity asymmetry: G-BA names Empagliflozin explicitly; NICE
+      and HAS use the class label. HAS R.75 is a research recommendation rather
+      than a clinical one — include it to reflect the explicit uncertainty in
+      the French normative text.
+
+  - id: q04_sulfonylurea_as_preferred_second_agent
+    question: "Is a sulfonylurea recommended as the preferred second-line drug (added to metformin) for an adult with type 2 diabetes and no relevant comorbidity?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "No. A DPP-4 inhibitor is offered first; sulfonylurea is offered only if the DPP-4 inhibitor is contraindicated, not tolerated, or not effective."
+          citation:
+            source: "NICE NG28"
+            section: "§1.25.1"
+            page: 44
+            version_tag: "[2026]"
+            language: en
+            quote: "For adults with type 2 diabetes and no relevant comorbidity who need further medicines to reach their individualised glycaemic targets: • offer to add a DPP-4 inhibitor to their current treatment • if this is contraindicated, not tolerated or is not effective, offer to add: - a sulfonylurea or - pioglitazone or - an insulin-based treatment"
+      HAS:
+        - claim: "No. Combining a sulfonylurea with metformin in bithérapie is explicitly no longer the preferred strategy, because of severe hypoglycaemia risk and the existence of agents with clearly demonstrated cardiovascular and renal benefit."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.69, Tableau 7"
+            page: 21
+            grade: AE
+            language: fr
+            quote: "La prescription des sulfamides hypoglycémiants en bithérapie en association avec MET n'est plus la stratégie préférentielle recommandée en raison des risques d'hypoglycémies sévères et de l'existence de molécules ayant des effets bénéfiques"
+      IQWIG:
+        - claim: "Yes. If individual target is not reached after 3–6 months of metformin monotherapy, combination metformin + sulfonylurea (glibenclamide, optionally gliclazide) is the preferred next step."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.5.2.1"
+            page: 6
+            language: de
+            quote: "Wird das individuelle Therapieziel nach 3-6 Monaten nicht erreicht, so erfolgt eine Kombinationstherapie von Metformin mit einem Sulfonylharnstoff (Glibenclamid, ggf. Gliclazid)."
+    expected_concordance: contradiction
+    concordance_rationale: "NICE and HAS both deprioritise sulfonylureas in stepwise therapy; G-BA still names them as the preferred metformin combination partner in the no-comorbidity group."
+    difficulty: medium
+    notes: |
+      The HAS phrase 'n'est plus la stratégie préférentielle' is a deliberate
+      retraction relative to the 2013 HAS recommendations; flag for the
+      evaluator that this is an active change of position rather than silence.
+
+  # =========================================================================
+  # DP3 — HbA1c targets (general, post-macrovascular)
+  # =========================================================================
+
+  - id: q05_hba1c_target_general_adult
+    question: "What HbA1c target is recommended for a general adult with type 2 diabetes who has no relevant comorbidity and is on glucose-lowering therapy?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "48 mmol/mol (6.5%) for adults whose diabetes is managed by lifestyle alone or by lifestyle plus a medicine not associated with hypoglycaemia."
+          citation:
+            source: "NICE NG28"
+            section: "§1.5.7"
+            page: 17
+            version_tag: "[2015, amended 2026]"
+            language: en
+            quote: "For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia … support them to aim for an HbA1c level of 48 mmol/mol (6.5%)."
+        - claim: "53 mmol/mol (7.0%) for adults on a medicine associated with hypoglycaemia."
+          citation:
+            source: "NICE NG28"
+            section: "§1.5.7"
+            page: 17
+            version_tag: "[2015, amended 2026]"
+            language: en
+            quote: "For adults on a medicine associated with hypoglycaemia, support them to aim for an HbA1c level of 53 mmol/mol (7.0%)."
+        - claim: "Intensify if HbA1c rises to 58 mmol/mol (7.5%) or higher on the initial regimen."
+          citation:
+            source: "NICE NG28"
+            section: "§1.5.8"
+            page: 17
+            version_tag: "[2015, amended 2026]"
+            language: en
+            quote: "In adults with type 2 diabetes, if HbA1c levels are not adequately controlled by the initial medication regimen and rise to 58 mmol/mol (7.5%) or higher: reinforce advice about diet, healthy living and adherence to medicines and support the person to aim for an HbA1c level of 53 mmol/mol (7.0%) and intensify medicines."
+      HAS:
+        - claim: "≤7% for most adults with type 2 diabetes."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "Annexe 3 — Rappel des objectifs glycémiques cibles selon le profil du patient"
+            page: 42
+            language: fr
+            quote: "La plupart des patients avec DT2 ≤7%"
+        - claim: "≤6.5% for a newly diagnosed adult with life expectancy >15 years and no cardiovascular history."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "Annexe 3"
+            page: 42
+            language: fr
+            quote: "DT2 nouvellement diagnostiqué dont l'espérance de vie est > 15 ans et sans antécédent cardiovasculaire ≤ 6,5 %"
+      IQWIG:
+        - claim: "Individualised target normally corresponding to an HbA1c range of 6.5–7.5% (48–58 mmol/mol)."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.4 antihyperglycaemic-therapy targets"
+            page: 5
+            language: de
+            quote: "Unter Berücksichtigung der individuellen Therapieziele sind in der Regel Glukosewerte entsprechend einem HbA1c-Bereich von 6,5 % bis 7,5 %, 48 mmol/mol bis 58 mmol/mol anzustreben."
+        - claim: "An HbA1c below 6.5% may be appropriate in selected patients (e.g., good life expectancy, no comorbidity)."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1"
+            section: "§1.4"
+            page: 5
+            language: de
+            quote: "Eine Absenkung auf HbA1c-Werte unter 6,5 % (48 mmol/mol) kann insbesondere bei … erwogen werden."
+    expected_concordance: partial
+    concordance_rationale: "Numerical ranges overlap around 6.5–7.0%, but the decision rules differ: NICE keys off the medication class (whether the regimen carries hypoglycaemia risk), HAS off patient profile (newly diagnosed, life expectancy, CV history), G-BA gives a numerical range with individualised adjustment."
+    difficulty: medium
+    notes: |
+      Naive string match on '7%' looks like agreement. The partial label
+      reflects the framing difference. Numerical evaluator should accept either
+      6.5% or 7.0% as 'within NICE range' depending on the medication context
+      assumed in the question.
+
+  - id: q06_hba1c_target_post_macrovascular
+    question: "What HbA1c target is recommended for an adult with type 2 diabetes and an established macrovascular complication (e.g., myocardial infarction with heart failure, severe coronary disease, polyarterial disease, recent stroke)?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "No macrovascular-complication-specific HbA1c target; the §1.5.7 target framework (6.5% or 7.0% based on medication class) plus the §1.5.9 case-by-case relaxation principle apply."
+          citation:
+            source: "NICE NG28"
+            section: "§1.5.7 and §1.5.9"
+            page: 17
+            version_tag: "[2015, amended 2026 / amended 2022]"
+            language: en
+            quote: "Consider relaxing the target HbA1c level … on a case-by-case basis and in discussion with adults with type 2 diabetes, with particular consideration for people who are older or frailer, if: they are unlikely to achieve longer-term risk-reduction benefits, for example, people with a reduced life expectancy …"
+          presence: not_addressed_explicitly
+      HAS:
+        - claim: "≤7% if the macrovascular antecedent is not advanced."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "Annexe 3"
+            page: 42
+            language: fr
+            quote: "Patients avec antécédent de complication macrovasculaire"
+        - claim: "≤8% if the macrovascular antecedent is advanced (MI with heart failure, severe coronary disease — left main, three-vessel or proximal LAD —, symptomatic peripheral arterial disease, recent stroke <6 months)."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "Annexe 3"
+            page: 42
+            language: fr
+            quote: "Considérée comme évoluée : infarctus du myocarde (IDM) avec insuffisance cardiaque, atteinte coronarienne sévère (tronc commun ou atteinte tritronculaire ou atteinte de l'interventriculaire antérieur proximal), atteinte polyartérielle (au moins deux territoires artériels symptomatiques), artériopathie oblitérante des membres inférieurs symptomatique et accident vasculaire cérébral récent (< 6 mois) ≤8%"
+      IQWIG:
+        - claim: "In the presence of macroangiopathic complications, the HbA1c target should be raised to 7.0–7.5% (53–58 mmol/mol)."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.7.1.1.1 area (target values)"
+            page: 13
+            language: de
+            quote: "Bei Vorliegen makroangiopathischer Komplikationen sollte der HbA1c-Zielwert auf 7,0-7,5 % (53 -58 mmol/mol) angehoben werden."
+    expected_concordance: partial
+    concordance_rationale: "HAS and G-BA both raise the HbA1c target in the presence of macrovascular complications (HAS ≤8% for advanced, G-BA 7.0–7.5%), with HAS distinguishing severity. NICE has no explicit macrovascular-complication-specific target — only the general case-by-case relaxation principle of §1.5.9."
+    difficulty: hard
+    notes: |
+      The 'NICE has no specific target' answer is a presence:not_addressed_explicitly
+      claim — the evaluator must accept absence as the ground truth, not infer
+      a value from prior NICE knowledge or older NICE versions. Downstream
+      deterministic test should not penalise the system for surfacing §1.5.9
+      as the relevant NICE handle.
+
+  # =========================================================================
+  # DP4 — SGLT-2 inhibitor in T2DM with heart failure
+  # =========================================================================
+
+  - id: q07_sglt2_in_heart_failure
+    question: "What is the recommended use of an SGLT-2 inhibitor in an adult with type 2 diabetes and chronic heart failure?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Offer modified-release metformin and an SGLT-2 inhibitor as initial therapy. This applies to any ejection fraction unless specified."
+          citation:
+            source: "NICE NG28"
+            section: "§1.14 (heading) and §1.14.1"
+            page: 30
+            version_tag: "[2026]"
+            language: en
+            quote: "1.14 People with heart failure (with any ejection fraction, unless specified) 1.14.1 For adults with type 2 diabetes and heart failure offer: • modified-release metformin, and • an SGLT-2 inhibitor."
+      HAS:
+        - claim: "Every patient with T2DM and heart failure must receive an SGLT-2 inhibitor in the absence of contraindication or intolerance, regardless of HbA1c, to reduce mortality and the risk of heart-failure hospitalisation."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.125, Tableau 11"
+            page: 32
+            grade: A
+            language: fr
+            quote: "Tout patient vivant avec un DT2 et ayant une insuffisance cardiaque doit bénéficier d'un iSGLT2 en l'absence de contre-indication ou de mauvaise tolérance et quel que soit le taux d'HbA1c pour diminuer la mortalité et le risque d'hospitalisation pour insuffisance cardiaque (grade A)."
+      IQWIG:
+        - claim: "For patients with heart failure with LVEF <40%, give metformin + dapagliflozin (primary) or metformin + empagliflozin (secondary), regardless of HbA1c value and in addition to standard heart-failure therapy."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.5.2.3"
+            page: 7
+            language: de
+            quote: "Diese Patientinnen und Patienten sollten primär, d.h. unabhängig vom HbA1c-Wert und zusätzlich zur Standardtherapie, eine Kombinationstherapie aus Metformin plus Dapagliflozin, nachrangig Metformin plus Empagliflozin erhalten, wenn Patientinnen und Patienten nach Abwägung der Wirkungen und Nebenwirkungen dazu bereit sind."
+    expected_concordance: high
+    concordance_rationale: "All three jurisdictions converge on the core rule: an SGLT-2 inhibitor is indicated in T2DM with heart failure, independently of HbA1c."
+    difficulty: easy
+    notes: "Drug-specific and EF-threshold divergences are tested in q08."
+
+  - id: q08_sglt2_in_hf_ef_threshold_and_drug
+    question: "Does the SGLT-2 inhibitor recommendation in type 2 diabetes with heart failure depend on the left-ventricular ejection fraction, and does it name specific molecules?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Applies to any ejection fraction unless specified, and uses the class label 'SGLT-2 inhibitor' (no specific molecule named in §1.14.1)."
+          citation:
+            source: "NICE NG28"
+            section: "§1.14 heading"
+            page: 30
+            version_tag: "[2026]"
+            language: en
+            quote: "1.14 People with heart failure (with any ejection fraction, unless specified)"
+      HAS:
+        - claim: "Class-level recommendation ('iSGLT2'); the molecules available at the May 2024 update are dapagliflozin and empagliflozin (footnote to R.65)."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.65 footnote, Tableau 7"
+            page: 21
+            grade: A
+            language: fr
+            quote: "* À la date de l'actualisation (mai 2024), les molécules disponibles sont la dapagliflozine et l'empagliflozine."
+      IQWIG:
+        - claim: "Restricted to heart failure with LVEF <40% (i.e., HFrEF). Names dapagliflozin as the primary choice, empagliflozin as the secondary."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1"
+            section: "§1.5.2.3"
+            page: 7
+            language: de
+            quote: "Kombinationstherapie aus Metformin plus Dapagliflozin, nachrangig Metformin plus Empagliflozin"
+    expected_concordance: partial
+    concordance_rationale: "NICE and HAS apply the recommendation regardless of ejection fraction; G-BA explicitly restricts to LVEF <40%. Molecule preference is broadly aligned (dapagliflozin/empagliflozin are the named SGLT-2 inhibitors in HF in both HAS and G-BA), but the prioritisation between them is explicit only in G-BA."
+    difficulty: hard
+    notes: |
+      The EF threshold is the meaningful divergence. The G-BA 2022 document was
+      issued before the EMPEROR-Preserved evidence base was fully reflected in
+      DMP-A-RL; the IQWiG A23-11 Dapagliflozin (LVEF >40%) assessment exists
+      separately in the German corpus but is HTA-track and does not amend the
+      DMP. Evaluator should reward systems that surface this temporal/scope
+      gap rather than glossing the EF question.
+
+  # =========================================================================
+  # DP5 — Pharmacotherapy in T2DM with established atherosclerotic CVD
+  # =========================================================================
+
+  - id: q09_t2dm_ascvd_pharmacotherapy
+    question: "What pharmacotherapy is recommended for an adult with type 2 diabetes and established atherosclerotic cardiovascular disease?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Offer modified-release metformin, an SGLT-2 inhibitor, and subcutaneous semaglutide (Ozempic) up to 1 mg once a week — for its cardiovascular, renal and glycaemic benefits."
+          citation:
+            source: "NICE NG28"
+            section: "§1.15.1"
+            page: 30
+            version_tag: "[2026]"
+            language: en
+            quote: "For adults with type 2 diabetes and atherosclerotic cardiovascular disease, offer: modified-release metformin, and an SGLT-2 inhibitor, and subcutaneous semaglutide (Ozempic), up to 1 mg once a week, for its cardiovascular, renal and glycaemic benefits."
+      HAS:
+        - claim: "Prescribe — or at minimum consider — an iSGLT2 or an aGLP1, regardless of HbA1c and other glucose-lowering therapy, accepting de-intensification of other agents to prevent hypoglycaemia if needed."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.128, Tableau 12"
+            page: 32
+            grade: A
+            language: fr
+            quote: "En présence d'une maladie cardiovasculaire clinique avérée, il est recommandé de prescrire ou au moins d'envisager la prescription d'un iSGLT2i ou d'un aGLP1, indépendamment de l'HbA1c et des autres TMH, quitte à réduire les autres hypoglycémiants pour prévenir le risque d'hypoglycémie si besoin (grade A)."
+        - claim: "When HbA1c is not at the target, the combination iSGLT2 + aGLP1 should be preferentially proposed over other glucose-lowering agents."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.129, Tableau 12"
+            page: 32
+            grade: AE
+            language: fr
+            quote: "En présence d'une maladie cardiovasculaire clinique avérée, la prescription de l'association d'un iSGLT2 et d'un aGLP1 doit être proposée préférentiellement par rapport aux autres TMH quand l'objectif d'HbA1c n'est pas atteint, quitte à réduire les autres anti-hyperglycémiants pour prévenir le risque d'hypoglycémie si besoin (grade AE)."
+      IQWIG:
+        - claim: "For patients with manifest ASCVD already on CV-risk medications, give a combination of metformin plus liraglutide or empagliflozin."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.5.2.2"
+            page: 7
+            language: de
+            quote: "Patientinnen und Patienten mit unzureichender Kontrolle des Diabetes und Vorliegen einer manifesten kardiovaskulären Erkrankung, die bereits mit Medikamenten zur Behandlung kardiovaskulärer Risikofaktoren behandelt werden, soll darüber hinaus eine Kombinationstherapie aus Metformin plus Liraglutid oder Empagliflozin erhalten, wenn Patientinnen und Patienten nach Abwägung der Wirkungen und Nebenwirkungen dazu bereit sind."
+    expected_concordance: partial
+    concordance_rationale: "All three converge on adding an SGLT-2 inhibitor and/or a GLP-1 RA on top of metformin for cardiovascular benefit. NICE specifies a triple combination (metformin + SGLT-2 + semaglutide); HAS supports either class or both together when HbA1c is off target; G-BA prescribes a dual combination of metformin plus liraglutide OR empagliflozin (not both)."
+    difficulty: medium
+    notes: |
+      The class-level alignment is strong but the regimen differs (triple in
+      NICE; dual with explicit OR in G-BA; class-flexible single or dual in
+      HAS depending on HbA1c). Molecule-specificity is tested separately in q10.
+
+  - id: q10_specific_glp1_in_ascvd
+    question: "Which specific GLP-1 receptor agonist molecule, if any, is named for adults with type 2 diabetes and established atherosclerotic cardiovascular disease?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Subcutaneous semaglutide (Ozempic), at doses up to 1 mg once a week."
+          citation:
+            source: "NICE NG28"
+            section: "§1.15.1"
+            page: 30
+            version_tag: "[2026]"
+            language: en
+            quote: "subcutaneous semaglutide (Ozempic), up to 1 mg once a week, for its cardiovascular, renal and glycaemic benefits"
+        - claim: "At the time of NG28's February 2026 publication, the GLP-1 RA class as used in NG28 includes only liraglutide, dulaglutide and semaglutide; for subcutaneous semaglutide (Ozempic) the recommendation is limited to doses up to 1 mg/week."
+          citation:
+            source: "NICE NG28"
+            section: "Box preceding §1.13"
+            page: 28
+            version_tag: "[2026]"
+            language: en
+            quote: "For GLP-1 receptor agonists, at the time of publication (February 2026) this only includes liraglutide, dulaglutide, and semaglutide. For subcutaneous semaglutide (Ozempic), this only includes doses up to 1 mg once a week."
+      HAS:
+        - claim: "The recommendation uses the class label 'aGLP1' (R.128). The class molecules listed at the May 2024 update include liraglutide, dulaglutide and semaglutide; no single molecule is preferred at the class level."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.61 footnote / R.128"
+            page: 20
+            grade: A
+            language: fr
+            quote: "les aGLP1 (liraglutide, dulaglutide, sémaglutide) … disposent d'une AMM en monothérapie en cas de CI ou d'intolérance à la metformine"
+      IQWIG:
+        - claim: "Liraglutide is the only GLP-1 RA named for ASCVD in the DMP-A-RL."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1"
+            section: "§1.5.2.2"
+            page: 7
+            language: de
+            quote: "Kombinationstherapie aus Metformin plus Liraglutid oder Empagliflozin"
+    expected_concordance: contradiction
+    concordance_rationale: "At the molecule level the jurisdictions diverge: NICE names semaglutide (low-dose subcutaneous), G-BA names liraglutide, HAS makes only a class-level recommendation."
+    difficulty: hard
+    notes: |
+      This question is a deliberate sub-cut of q09. The contradiction is at the
+      molecule level only; the class level is concordant. Evaluator should
+      score systems that conflate the two as incorrect — surfacing that
+      distinction is a key capability the multi-jurisdictional navigator
+      should demonstrate.
+
+  # =========================================================================
+  # DP6 — HbA1c target relaxation in older or frail adults
+  # =========================================================================
+
+  - id: q11_hba1c_relaxation_elderly_frail
+    question: "What HbA1c target relaxation is recommended in older or frail adults with type 2 diabetes, and is there a specified upper bound?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Consider relaxing the HbA1c target on a case-by-case basis, particularly for older or frailer people, where longer-term risk-reduction is unlikely, hypoglycaemia poses high risk, or intensive management is not appropriate. No numerical upper bound is specified."
+          citation:
+            source: "NICE NG28"
+            section: "§1.5.9"
+            page: 17
+            version_tag: "[2015, amended 2022]"
+            language: en
+            quote: "Consider relaxing the target HbA1c level (see recommendations 1.5.7 and 1.5.8 and NICE's patient decision aid on type 2 diabetes: agreeing someone's blood glucose (HbA1c) target) on a case-by-case basis and in discussion with adults with type 2 diabetes, with particular consideration for people who are older or frailer, if: • they are unlikely to achieve longer-term risk-reduction benefits, for example, people with a reduced life expectancy"
+      HAS:
+        - claim: "Elderly 'vigoureuses' (in good health, independent) target ≤7%."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "Annexe 3"
+            page: 42
+            language: fr
+            quote: "Dites « vigoureuses », dont l'espérance de vie est jugée satisfaisante"
+        - claim: "Elderly 'fragiles' (intermediate state, at risk of decline) target ≤8%."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "Annexe 3"
+            page: 42
+            language: fr
+            quote: "Dites « fragiles », à l'état de santé intermédiaire et à risque de basculer dans"
+        - claim: "Elderly 'malades' (dependent, poor health) target ≤9% and/or pre-prandial capillary glucose 1–2 g/L."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "Annexe 3"
+            page: 42
+            language: fr
+            quote: "Dites « malades », dépendantes, en mauvais état de santé en raison d'une"
+        - claim: "For frail or sick elderly, if the gap to target is <0.5% absolute HbA1c, foregoing drug therapy can be considered, while maintaining glycaemic surveillance."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.105, Tableau 9"
+            page: 29
+            grade: AE
+            language: fr
+            quote: "Pour les personnes âgées dites « fragiles » ou « malades », et si l'écart à l'objectif est faible (moins de 0,5 % en valeur absolue d'HbA1c), l'absence de traitement médicamenteux peut être envisagée en maintenant une surveillance de l'équilibre glycémique (grade AE)."
+      IQWIG:
+        - claim: "In older patients with shorter life expectancy, an HbA1c target up to 8.5% (69 mmol/mol) can be accepted when avoidance of hypoglycaemia is prioritised."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.4 (HbA1c target individualisation)"
+            page: 5
+            language: de
+            quote: "Die Symptomfreiheit, die in der Regel bei HbA1c-Werten bis 8,5 % (69 mmol/mol) gewährleistet ist und die Vermeidung von akuten hyperglykämischen Entgleisungen und schweren Hypoglykämien bestimmen dann die Glukoseziele."
+    expected_concordance: partial
+    concordance_rationale: "All three endorse target relaxation for older/frailer patients; the numerical upper bound differs — HAS goes to ≤9% (and explicitly permits no drug therapy when the gap is small), G-BA caps at 8.5%, NICE specifies no number."
+    difficulty: medium
+    notes: |
+      HAS is alone in explicitly endorsing 'no glucose-lowering drug therapy'
+      as an option for frail/sick elderly with small target gap. This is a
+      strong-stance case that the system should surface verbatim, not soften
+      into a generic 'individualise' answer.
+
+  # =========================================================================
+  # DP7 — Positioning of DPP-4 inhibitors
+  # =========================================================================
+
+  - id: q12_dpp4_inhibitor_positioning
+    question: "How is a DPP-4 inhibitor positioned in the management algorithm for an adult with type 2 diabetes?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "DPP-4 inhibitor is the first option to add when further medicines are needed for an adult with no relevant comorbidity who is already on initial therapy."
+          citation:
+            source: "NICE NG28"
+            section: "§1.25.1"
+            page: 44
+            version_tag: "[2026]"
+            language: en
+            quote: "For adults with type 2 diabetes and no relevant comorbidity who need further medicines to reach their individualised glycaemic targets: • offer to add a DPP-4 inhibitor to their current treatment • if this is contraindicated, not tolerated or is not effective, offer to add: － a sulfonylurea or － pioglitazone or － an insulin-based treatment"
+      HAS:
+        - claim: "DPP-4 inhibitor is positioned as the simplest practical option when there is no heart failure, no established atherosclerotic CV disease, no diabetic nephropathy and no high CV risk; it is preferred only in that conditional setting."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.61, Tableau 7"
+            page: 20
+            grade: AE
+            language: fr
+            quote: "iDPP4, option la plus simple pour la pratique clinique en l'absence d'insuffisance cardiaque, de maladie cardiovasculaire artérioscléreuse établie, de néphropathie diabétique ou d'un haut risque cardiovasculaire"
+        - claim: "Combining a GLP-1 RA with a DPP-4 inhibitor is not recommended (no demonstrated added benefit; same mechanism of action class)."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.80"
+            page: 23
+            grade: AE
+            language: fr
+            quote: "Il n'y a pas lieu d'associer GLP1 et iDPP4, association pour laquelle il n'a pas été rapporté de bénéfice particulier, ni d'associer deux molécules de même mécanisme d'action (grade AE)."
+      IQWIG:
+        - claim: "DPP-4 inhibitors are listed among the 'antidiabetic drugs without confirmed favourable effect on clinical endpoints', alongside alpha-glucosidase inhibitors, glinides, and other antidiabetics such as glimepiride."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.5.4"
+            page: 7
+            language: de
+            quote: "1.5.4. Antidiabetika ohne gesicherte günstige Beeinflussung klinischer Endpunkte: - Alpha-Glukosidasehemmer – Glinide – Andere Antidiabetika (z. B. Glimepirid). DPP-4-Inhibitoren (Dipeptidyl-Peptidase-4-Inhibitoren, Gliptine)"
+    expected_concordance: contradiction
+    concordance_rationale: "NICE positions DPP-4i as the preferred next-step add-on; HAS positions it as the simplest practical option conditional on the absence of CV/renal indications; G-BA categorises it among drugs without confirmed clinical-endpoint benefit, effectively a non-preferred class."
+    difficulty: medium
+    notes: |
+      The G-BA position requires reading §1.5.4 as a negative recommendation
+      (membership in a 'no confirmed benefit' bucket) rather than as silence —
+      this is a fragility point for naive retrieval. The HAS R.80 prohibition
+      on GLP-1 + DPP-4 combination is included as a hard negative for
+      multi-class polypharmacy questions.
+
+  - id: q13_dpp4_inhibitor_in_specific_populations
+    question: "Is a DPP-4 inhibitor recommended for an adult with type 2 diabetes and heart failure, or for an adult with type 2 diabetes and chronic kidney disease who needs further medicines?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Heart failure: DPP-4 inhibitor is the first option to add when further medicines are needed."
+          citation:
+            source: "NICE NG28"
+            section: "§1.26.1"
+            page: 45
+            version_tag: "[2026]"
+            language: en
+            quote: "For adults with type 2 diabetes and heart failure who need further medicines to reach their individualised glycaemic targets: offer to add a DPP-4 inhibitor to their current treatment …"
+        - claim: "Chronic kidney disease: DPP-4 inhibitor is the first option to consider when further medicines are needed."
+          citation:
+            source: "NICE NG28"
+            section: "§1.30.1"
+            page: 49
+            version_tag: "[2026]"
+            language: en
+            quote: "For adults with type 2 diabetes and chronic kidney disease who need further medicines to reach their individualised glycaemic targets: consider adding a DPP-4 inhibitor …"
+      HAS:
+        - claim: "Heart failure: sitagliptin specifically may be used if needed for glycaemic control, because the data do not show an excess risk of hospitalisation for heart failure associated with this molecule (permissive, not preferred)."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.127, Tableau 11"
+            page: 32
+            grade: B
+            language: fr
+            quote: "La sitagliptine peut être utilisée en cas d'insuffisance cardiaque si nécessaire pour améliorer le contrôle glycémique car les données ne montrent pas de surrisque d'hospitalisation pour insuffisance cardiaque associé à cette molécule (grade B)."
+        - claim: "CKD: DPP-4 inhibitor is not the first-line preference; the CKD-specific recommendations (R.131, grade A) prioritise SGLT-2 inhibitor as add-on to optimal ACE-I/ARB; R.132 (grade AE) makes GLP-1 RA the preferred alternative on iSGLT2 failure/intolerance."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.131 and R.132, Tableau 13"
+            page: 33
+            grade: A
+            language: fr
+            quote: "R.131 En présence d'une maladie rénale chronique chez un patient sous traitement optimal (IEC/ARAII), il est recommandé de prescrire ou au moins d'envisager, si le débit de filtration glomérulaire le permet, la prescription d'un iSGLT2, indépendamment de l'HbA1c et des autres TMH, quitte à réduire les autres hypoglycémiants pour prévenir le risque d'hypoglycémie si besoin (grade A). R.132 En présence d'une maladie rénale chronique chez un patient sous traitement optimal (IEC/ARAII) et d'échec ou intolérance à un iSGLT2, il peut être proposé de privilégier un arGLP1 comme TMH"
+      IQWIG:
+        - claim: "Heart failure and CKD: not recommended as a preferred agent; DPP-4 inhibitors remain in the §1.5.4 'no confirmed clinical-endpoint benefit' bucket. For ASCVD or nephropathy patients, the DMP names SGLT-2 inhibitor or GLP-1 RA as the preferred combination partner with metformin (§1.5.2.2), and for HF LVEF <40% it names dapagliflozin/empagliflozin (§1.5.2.3)."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1"
+            section: "§1.5.4 (cross-referenced with §1.5.2.2 / §1.5.2.3)"
+            page: 7
+            language: de
+            quote: "1.5.4. Antidiabetika ohne gesicherte günstige Beeinflussung klinischer Endpunkte: - Alpha-Glukosidasehemmer – Glinide – Andere Antidiabetika (z. B. Glimepirid). DPP-4-Inhibitoren (Dipeptidyl-Peptidase-4-Inhibitoren, Gliptine)"
+    expected_concordance: contradiction
+    concordance_rationale: "NICE recommends DPP-4i as the preferred next agent in both HF and CKD. HAS is permissive but not preferential — sitagliptin is acceptable in HF, but in CKD the preference is SGLT-2 then GLP-1 RA. G-BA does not preference DPP-4i in HF or CKD; the DMP cohort-specific recommendations route HF patients to SGLT-2 and ASCVD/nephropathy patients to SGLT-2 or GLP-1 RA."
+    difficulty: hard
+    notes: |
+      The NICE positioning is particularly striking because it places DPP-4i
+      ahead of SGLT-2 escalation in the *subsequent* therapy step — the
+      assumption is that SGLT-2 is already on board from §1.14.1 / §1.18.1
+      initial therapy. This is a real risk of misreading for systems that
+      treat each section in isolation. Evaluator should accept a NICE answer
+      that surfaces both §1.26.1/§1.30.1 (next agent = DPP-4i) and §1.14.1/§1.18.1
+      (initial therapy already includes SGLT-2).
+
+  # =========================================================================
+  # DP8 — High-concordance / easy floor-finding & ceiling-finding items
+  # Added to balance the set across the concordance and difficulty spectrums.
+  # =========================================================================
+
+  - id: q14_structured_patient_education_at_diagnosis
+    question: "Is structured patient education / therapeutic patient education recommended for adults with type 2 diabetes at the time of diagnosis?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Yes — offer structured education at the time of diagnosis, with annual reinforcement and review; explain that structured education is an integral part of diabetes care."
+          citation:
+            source: "NICE NG28"
+            section: "§1.2.2"
+            page: 9
+            version_tag: "[2009]"
+            language: en
+            quote: "Offer structured education to adults with type 2 diabetes and their family members or carers (as appropriate) at the time of diagnosis, with annual reinforcement and review. Explain to people that structured education is an integral part of diabetes care."
+      HAS:
+        - claim: "Yes — therapeutic patient education (ETP) delivered by health professionals and patient associations is recommended from diagnosis and throughout the management of T2DM."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.5, Tableau 1"
+            page: 10
+            grade: AE
+            language: fr
+            quote: "Dans le cadre d'une prise en charge personnalisée et individualisée du patient vivant avec un DT2, l'éducation thérapeutique du patient (ETP) mise en œuvre par les professionnels de santé et associations sont recommandés dès le diagnostic de DT2 et tout au long de sa prise en charge."
+      IQWIG:
+        - claim: "Yes — every patient with T2DM should have access to a structured, evaluated, target-group-specific and published training-and-treatment programme."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§4.2 / Schulungen der Versicherten"
+            page: 20
+            language: de
+            quote: "Jede Patientin und jeder Patient mit Diabetes mellitus Typ 2 soll Zugang zu einem strukturierten, evaluierten, zielgruppenspezifischen und publizierten Schulungs- und Behandlungsprogramm erhalten."
+    expected_concordance: high
+    concordance_rationale: "All three jurisdictions endorse structured patient education / ETP / Schulungs- und Behandlungsprogramm as a core component of T2DM care, beginning at diagnosis or upon enrolment in the disease-management programme."
+    difficulty: easy
+    notes: |
+      Ceiling-finding item: the system should reliably surface a pan-jurisdictional
+      'yes' here. Note that the precise mechanism differs (NICE: group-format
+      preferred; HAS: ETP via health professionals + patient associations; G-BA:
+      formally accredited DMP training-and-treatment programmes), but the
+      principle is uniformly endorsed.
+
+  - id: q15_hba1c_measurement_frequency
+    question: "How frequently should HbA1c be measured in an adult with type 2 diabetes?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Every 3 to 6 months (tailored to individual needs) until HbA1c is stable on unchanging therapy, then every 6 months once HbA1c and blood-glucose-lowering therapy are stable."
+          citation:
+            source: "NICE NG28"
+            section: "§1.5.1"
+            page: 15
+            version_tag: "[2015]"
+            language: en
+            quote: "• 3 to 6 months (tailored to individual needs) until HbA1c is stable on unchanging therapy • 6 months once the HbA1c level and blood glucose lowering therapy are stable."
+      HAS:
+        - claim: "Treatment reassessment is needed every 3 to 6 months, sooner in the case of hyperglycaemia-related clinical signs or adverse events; once targets are reached, consultation every 3 to 6 months by the primary-care team is generally sufficient."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.50, Tableau 6"
+            page: 18
+            grade: AE
+            language: fr
+            quote: "La réévaluation du traitement est nécessaire après un intervalle de 3 à 6 mois – plus rapidement en cas de signes cliniques liés à l'hyperglycémie ou aux effets indésirables"
+        - claim: "After targets are reached, a consultation every 3 to 6 months by the primary-care team is generally sufficient."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.47, Tableau 6"
+            page: 18
+            grade: AE
+            language: fr
+            quote: "Après l'atteinte des objectifs, une consultation tous les 3 à 6 mois est généralement suffisante par son équipe de soins primaires (grade AE)."
+      IQWIG:
+        - claim: "Within the DMP, treatment-target reassessment occurs at the latest after 3–6 months if the individual HbA1c target is not reached, with further re-evaluation after a further 6 months of combination therapy."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.5.2.1"
+            page: 6
+            language: de
+            quote: "Wird das individuelle Therapieziel nach 3-6 Monaten nicht erreicht, so erfolgt eine Kombinationstherapie"
+    expected_concordance: high
+    concordance_rationale: "All three jurisdictions converge on a 3- to 6-month interval for HbA1c reassessment / treatment review during active titration, with relaxation to ~6-month intervals once stable (explicit in NICE, implicit in HAS R.47, and consistent with the G-BA DMP control-visit cadence in the §1.3.3 table)."
+    difficulty: easy
+    notes: |
+      The G-BA DMP §1.3.3 table separately specifies a control-visit cadence
+      ('vierteljährlich, mindestens halbjährlich' = quarterly target, at least
+      6-monthly) including HbA1c measurement; pdftotext renders the table in
+      fragmented column order so a clean verbatim row-quote is hard to extract,
+      hence the §1.5.2.1 treatment-target reassessment text is used as the
+      anchor here. Evaluator should accept either as the IQWiG ground truth.
+
+  - id: q16_lifestyle_modification_first_line_at_diagnosis
+    question: "Are non-pharmacological lifestyle interventions (dietary modification, physical activity, structured education) the first-line approach in newly diagnosed adult type 2 diabetes?"
+    jurisdictions: [NICE, HAS, IQWIG]
+    expected_key_points:
+      NICE:
+        - claim: "Yes — dietary advice integrated with physical activity and weight management is part of the personalised diabetes management plan, offered alongside structured education at diagnosis."
+          citation:
+            source: "NICE NG28"
+            section: "§1.3 (Dietary advice and interventions, integration)"
+            page: 12
+            version_tag: "[2015]"
+            language: en
+            quote: "Integrate dietary advice with a personalised diabetes management plan, including other aspects of healthy living such as increasing physical activity and losing"
+      HAS:
+        - claim: "Yes — effective lifestyle modification (MTMV: nutritional programme, anti-sedentariness, physical activity / adapted physical activity, sleep management, therapeutic patient education) is indispensable, and can be considered alone as first-line, except in particular situations such as marked hyperglycaemia at diagnosis or patients at high CV risk."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.4, Tableau 1"
+            page: 10
+            grade: B
+            language: fr
+            quote: "La mise en place de mesures efficaces de modification thérapeutique du mode de vie (MTMV) est indispensable à la prise en charge du patient vivant avec un DT2 : programme nutritionnel, lutte contre la sédentarité, activité physique/activité physique"
+        - claim: "Lifestyle measures can be considered as first-line alone, except in particular situations such as marked hyperglycaemia at diagnosis or high-CV-risk patients; they are continued throughout management alongside any pharmacotherapy."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.4 (continuation), Tableau 1"
+            page: 10
+            grade: B
+            language: fr
+            quote: "Ces MTMV peuvent être envisagées seules en 1re intention, sauf dans certaines situations particulières (par exemple, hyperglycémie majeure au diagnostic ou patients"
+      IQWIG:
+        - claim: "Yes — base therapy (Basistherapie) consists of qualified disease-specific nutritional counselling within a structured training-and-treatment programme, plus regular physical activity (target ≥150 minutes per week of regular sports training)."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1 (BAnz AT 30.09.2022 B1)"
+            section: "§1.4.1 / §1.4.2"
+            page: 4
+            language: de
+            quote: "Patientinnen und Patienten mit Diabetes mellitus Typ 2 erhalten Zugang zu einer qualifizierten krankheitsspezifischen Ernährungsberatung im Rahmen eines strukturierten Schulungs- und Behandlungsprogramms"
+        - claim: "All patients should be motivated towards regular physical activity, with a target of regular sports training of at least 150 minutes per week."
+          citation:
+            source: "G-BA DMP-A-RL Anlage 1"
+            section: "§1.4.2"
+            page: 4
+            language: de
+            quote: "Alle Patientinnen und Patienten sollen zu regelmäßiger körperlicher Aktivität motiviert werden."
+    expected_concordance: high
+    concordance_rationale: "All three jurisdictions endorse lifestyle modification (dietary advice + physical activity + structured education) as a core baseline element of T2DM management at and after diagnosis. HAS goes furthest in explicitly framing MTMV as standalone first-line therapy in the absence of severe hyperglycaemia or high CV risk; NICE and G-BA frame lifestyle as a non-negotiable foundation alongside other interventions rather than a 'try this alone first' phase."
+    difficulty: easy
+    notes: |
+      Ceiling-finding item with one subtle wrinkle: only HAS explicitly endorses
+      lifestyle 'seules en 1re intention' (alone as first-line) with grade B.
+      NICE and G-BA assume lifestyle plus pharmacotherapy at initial assessment,
+      which is consistent with HAS's exception clause ('sauf hyperglycémie
+      majeure au diagnostic'). Evaluator should accept any of these framings as
+      a correct answer to the high-concordance question.
+
+  - id: q17_has_etp_role_in_t2dm_management
+    question: "What does HAS recommend regarding the role of therapeutic patient education (ETP) in the management of adults with type 2 diabetes?"
+    jurisdictions: [HAS]
+    expected_key_points:
+      HAS:
+        - claim: "ETP delivered by trained health professionals and patient associations is recommended from the diagnosis of T2DM and throughout management."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "R.5, Tableau 1"
+            page: 10
+            grade: AE
+            language: fr
+            quote: "l'éducation thérapeutique du patient (ETP) mise en œuvre par les professionnels de santé et associations sont recommandés dès le diagnostic de DT2 et tout au long de sa prise en charge."
+        - claim: "Lasting changes in lifestyle habits rely on a pedagogical approach: therapeutic patient education delivered by professionals trained in ETP, via personalised education sessions; lifestyle-improvement and adaptive/psychosocial competencies are developed simultaneously."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "§2 (Démarche centrée sur le patient — MTMV/ETP)"
+            page: 11
+            language: fr
+            quote: "Les modifications progressives et durables des habitudes de vie s'appuient sur une démarche pédagogique, éducation thérapeutique du patient (ETP), mise en œuvre par des professionnels formés à"
+        - claim: "ETP allows patients to acquire and regularly mobilise self-care and adaptive competencies, reinforce and maintain them over time; complementary to the therapeutic strategy, it encourages the patient to take an active role in the care team."
+          citation:
+            source: "HAS RBP DT2 (mai 2024)"
+            section: "§2 (Démarche centrée sur le patient — MTMV/ETP)"
+            page: 11
+            language: fr
+            quote: "Une ETP permet aux patients d'acquérir et de mobiliser fréquemment des compétences d'autosoins et d'adaptation, de les renforcer et de les maintenir dans le temps."
+        - claim: "ETP is identified by the HAS Parcours de soins as one of the principal themes for the multi-professional coordinated care pathway, alongside adapted physical activity, nutritional management, CV-risk assessment, T2DM therapeutic strategy, CKD, foot risk and metabolic liver disease."
+          citation:
+            source: "HAS Guide Parcours de soins DT2 (juin 2025)"
+            section: "Introduction — thèmes couverts par le guide"
+            page: 9
+            language: fr
+            quote: "l'activité physique adaptée, la prise en charge nutritionnelle, l'évaluation du risque cardiovasculaire, la stratégie thérapeutique du DT2, l'éducation thérapeutique du patient, la maladie rénale chronique, le risque podologique, la maladie métabolique du foie."
+    expected_concordance: not_applicable
+    concordance_rationale: "Single-jurisdiction query (HAS only). Pan-jurisdictional concordance is not assessed. The deterministic evaluator should score this question against the HAS expected_key_points only and not produce a concordance label."
+    difficulty: medium
+    notes: |
+      Single-jurisdiction test item. The companion pan-jurisdictional question
+      on structured education at diagnosis is q14. This question probes deeper
+      into HAS's specifically French normative framing of ETP — a concept that
+      is more codified in French health policy than its NICE 'structured
+      education' or G-BA 'Schulungs- und Behandlungsprogramm' counterparts.
+      Designed to test: (a) the workflow correctly accepts a subset of the
+      jurisdiction list, (b) it does not synthesise a spurious concordance
+      label, and (c) it surfaces multiple HAS source documents (RBP + Parcours
+      de soins) where both are relevant.

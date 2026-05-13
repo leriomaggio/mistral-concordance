@@ -1,0 +1,14 @@
+{
+  "question_id": "q16_lifestyle_modification_first_line_at_diagnosis",
+  "question_text": "Are non-pharmacological lifestyle interventions (dietary modification, physical activity, structured education) the first-line approach in newly diagnosed adult type 2 diabetes?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "high",
+  "difficulty": "easy",
+  "workflow_result": null,
+  "elapsed_seconds": 0,
+  "error": "Workflow failed with status: FAILED"
+}

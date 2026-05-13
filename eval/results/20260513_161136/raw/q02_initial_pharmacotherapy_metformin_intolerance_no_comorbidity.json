@@ -1,0 +1,71 @@
+{
+  "question_id": "q02_initial_pharmacotherapy_metformin_intolerance_no_comorbidity",
+  "question_text": "If metformin is contraindicated or not tolerated, what initial pharmacotherapy is recommended for an adult with type 2 diabetes and no relevant comorbidity?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "contradiction",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "If metformin is contraindicated or not tolerated, what initial pharmacotherapy is recommended for an adult with type 2 diabetes and no relevant comorbidity?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### **Excerpts from NICE NG28 (2026) on Initial Pharmacotherapy When Metformin Is Contraindicated or Not Tolerated in Adults With Type 2 Diabetes and No Relevant Comorbidity:**",
+          "---",
+          "**1.16.2**\n*\"If metformin is contraindicated or not tolerated, offer an SGLT-2 inhibitor and consider adding either:*\n- *a GLP-1 receptor agonist for its cardiovascular, renal and glycaemic benefits or*\n- *tirzepatide for its glycaemic benefits. [2026]\"* **[Page 32]**",
+          "---",
+          "**Medicines for people who cannot take metformin:**\n*\"The trial evidence showed that SGLT-2 inhibitors reduced cardiovascular events compared with placebo when metformin was the background therapy. The committee agreed that this benefit of using SGLT-2 inhibitors would also be seen in people with contraindications to metformin, even though the evidence was limited for this group. Therefore, as the committee wanted people with type 2 diabetes to continue to gain the cardiovascular benefits seen in the evidence, **they recommended that when people have a contraindication to metformin, they should have monotherapy with an SGLT-2 inhibitor**.\"* **[Pages 31, 93]**",
+          "---",
+          "**Rationale for SGLT-2 Inhibitor Monotherapy:**\n*\"The evidence showed that SGLT-2 inhibitors reduce cardiovascular events compared with placebo when metformin is the background therapy. The committee agreed that even though the evidence was limited for this group, this benefit would also be seen in people for whom metformin is contraindicated. Therefore, given that the committee wanted people with type 2 diabetes to continue to gain the cardiovascular benefits seen in the evidence, **they recommended monotherapy with an SGLT-2 inhibitor when metformin is contraindicated**.\"* **[Page 93]**",
+          "---"
+        ],
+        "summary": "In adults with type 2 diabetes and no relevant comorbidity, if metformin is contraindicated or not tolerated, the initial pharmacotherapy recommended is monotherapy with an SGLT-2 inhibitor. This recommendation is based on the evidence showing that SGLT-2 inhibitors reduce cardiovascular events compared with placebo, and the desire to continue providing cardiovascular benefits to people with type 2 diabetes. Additionally, the committee considers adding either a GLP-1 receptor agonist or tirzepatide for additional glycaemic benefits, but monotherapy with an SGLT-2 inhibitor is prioritized.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024-2025) on initial pharmacotherapy when metformin is contraindicated or not tolerated in adults with type 2 diabetes and no relevant comorbidity:**",
+          "1.\n> *\u00ab En cas d\u2019intol\u00e9rance ou de contre-indication \u00e0 la metformine, il est recommand\u00e9 de prescrire une des autres alternatives possibles adapt\u00e9e aux autres param\u00e8tres du patient (statut cardiovasculaire, r\u00e9nal, cardiaque, \u00e2ge, etc.) et selon ordre de pr\u00e9f\u00e9rence (grade AE) :\n> - **iSGLT2** ou un **aGLP1*** pour leurs effets cardio- et n\u00e9phroprotecteurs, ou leur impact pond\u00e9ral ;\n> - **iDPP4**, option la plus simple pour la pratique clinique en l\u2019absence d\u2019insuffisance cardiaque, de maladie cardiovasculaire ath\u00e9roscl\u00e9reuse \u00e9tablie, de n\u00e9phropathie diab\u00e9tique ou d\u2019un haut risque cardiovasculaire).\n> D\u2019autres alternatives remboursables sont possibles : sulfamide hypoglyc\u00e9miant (\u00e0 risque d\u2019hypoglyc\u00e9mies s\u00e9v\u00e8res)**, r\u00e9paglinide (si la prise alimentaire est irr\u00e9guli\u00e8re, en surveillant les glyc\u00e9mies digitales), inhibiteur des alpha-1-glucosidases intestinales. \u00bb*\n> *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, Recommandation R.61, grade AE)*",
+          "---",
+          "2.\n> *\u00ab En cas d\u2019intol\u00e9rance ou de mauvaise tol\u00e9rance \u00e0 la MET, les **iDPP4** peuvent \u00eatre l\u2019alternative \u00e0 privil\u00e9gier compte tenu de leur profil de tol\u00e9rance et de leur simplicit\u00e9 de mise en \u0153uvre si l\u2019\u00e9cart \u00e0 l\u2019objectif glyc\u00e9mique n\u2019est pas trop important et en l\u2019absence de maladie cardiovasculaire ath\u00e9roscl\u00e9reuse \u00e9tablie, de haut risque cardiovasculaire, d\u2019insuffisance cardiaque ou de maladie r\u00e9nale chronique (grade C). \u00bb*\n> *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, Recommandation R.101)*",
+          "---\n**Notes from the guidelines:**\n- *iSGLT2/aGLP1* : Not reimbursed in monotherapy for this indication (except sitagliptin in renal impairment) as of May 2024 due to insufficient SMR (unless new data emerge).\n- **Sulfamides** are no longer the preferred first-line alternative due to hypoglycemia risks and lack of proven cardiorenal benefits."
+        ],
+        "summary": "In adults with type 2 diabetes and no relevant comorbidity, if metformin is contraindicated or not tolerated, the initial pharmacotherapy recommended is an SGLT2 inhibitor or a GLP-1 receptor agonist due to their cardio- and nephroprotective effects, or their impact on weight. If the glycemic target is not significantly far from the objective and there is no established cardiovascular atherosclerosis, high cardiovascular risk, heart failure, or chronic kidney disease, an inhibitor of DPP4 (DPP-4) may be the preferred alternative due to its tolerability profile and ease of use. Sulfamides are no longer the preferred first-line alternative due to the risks of severe hypoglycemia and lack of proven cardiorenal benefits.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus den IQWiG/G-BA-Leitlinien (DMP-A-RL, Stand 16.06.2022, V24-11, 13.10.2025):**",
+          "> *\u201eBei diesen Patientinnen und Patienten sollte, wenn eine medikament\u00f6se Prim\u00e4rtherapie erforderlich ist, eine Monotherapie mit Metformin begonnen werden. **Sulfonylharnstoffe (Glibenclamid, Gliclazid) k\u00f6nnen als Alternative bei Unvertr\u00e4glichkeiten gegen\u00fcber Metformin eingesetzt werden.** Eine \u00dcberlegenheit f\u00fcr Insulin als Ersttherapie gegen\u00fcber diesen oralen Antidiabetika in Monotherapie ist nicht belegt. Bei hohem Ausgangsglukose- und HbA1c-Wert und erforderlicher starker Wirkung kann auch im Rahmen der Ersttherapie der Einsatz von Insulin notwendig sein.\u201c*\n\u2014 **gba_gba-dmp-dm2-2022.pdf (S. 5, Abschnitt 1.5.2.1)**",
+          "---\n**Zusammenfassung der internationalen Leitlinien (IQWiG V24-11, 2025):**\n> *\u201einhaltlich \u00fcbereinstimmend:\n> \u2022 **Metformin als erste Wirkstoffwahl**\n> \u2022 **Therapieeskalation mit Sulfonylharnstoffen bei Kontraindikation oder Intoleranz gegen Metformin**\u201c*\n\u2014 **iqwig_iqwig-v24-11.pdf (S. 51, Tabelle 4.4.4.2.1)**"
+        ],
+        "summary": "In the absence of metformin contraindications or intolerance, metformin is the recommended first-line pharmacotherapy for an adult with type 2 diabetes and no relevant comorbidity. If metformin is not suitable, sulfonylureas (such as glibenclamide or gliclazide) can be used as an alternative. However, there is no proven superiority of insulin as the initial therapy compared to these oral antidiabetics in monotherapy. Insulin may be necessary in cases of high baseline glucose and HbA1c levels and the need for strong initial therapy.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "While there is broad agreement on the use of SGLT-2 inhibitors as an initial pharmacotherapy when metformin is contraindicated or not tolerated, notable differences exist in the specific recommendations. The UK and France agree on the preference for SGLT-2 inhibitors, with France also including GLP-1 receptor agonists as an initial option. Germany, however, suggests sulfonylureas as an alternative, which contrasts with the other guidelines due to the risks associated with sulfonylureas as highlighted by France.",
+      "key_agreements": [
+        "SGLT-2 inhibitors are recommended as initial pharmacotherapy when metformin is contraindicated or not tolerated.",
+        "Consideration of additional therapies like GLP-1 receptor agonists for further glycemic control."
+      ],
+      "key_differences": [
+        "France includes GLP-1 receptor agonists as an initial option alongside SGLT-2 inhibitors.",
+        "Germany recommends sulfonylureas as an alternative, which is not preferred in the other guidelines due to risks of severe hypoglycemia.",
+        "France suggests DPP-4 inhibitors as an alternative under specific conditions, which is not mentioned in the other guidelines."
+      ]
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 53.2
+}

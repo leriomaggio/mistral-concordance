@@ -1,0 +1,75 @@
+{
+  "question_id": "q06_hba1c_target_post_macrovascular",
+  "question_text": "What HbA1c target is recommended for an adult with type 2 diabetes and an established macrovascular complication (e.g., myocardial infarction with heart failure, severe coronary disease, polyarterial disease, recent stroke)?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "partial",
+  "difficulty": "hard",
+  "workflow_result": {
+    "query": "What HbA1c target is recommended for an adult with type 2 diabetes and an established macrovascular complication (e.g., myocardial infarction with heart failure, severe coronary disease, polyarterial disease, recent stroke)?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Relevant excerpts from NICE NG28 (2026) for HbA1c targets in adults with type 2 diabetes and established macrovascular complications:**",
+          "---",
+          "**1.5.7**\n*\"For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia (see the section on initial medicines), support them to aim for an **HbA1c level of 48 mmol/mol (6.5%)**. For adults on a medicine associated with hypoglycaemia, support them to aim for an **HbA1c level of 53 mmol/mol (7.0%)**.\"* **[2015, amended 2026]**",
+          "---",
+          "**1.5.9**\n*\"Consider relaxing the target HbA1c level (see recommendations 1.5.7 and 1.5.8) on a **case-by-case basis** and in discussion with adults with type 2 diabetes, with **particular consideration for people who are older or frailer**, if:\n- they are **unlikely to achieve longer-term risk-reduction benefits**, for example, people with a **reduced life expectancy**\n- tight blood glucose control would put them at **high risk if they developed hypoglycaemia**, for example, if they are at risk of falling, they have impaired awareness of hypoglycaemia, or they drive or operate machinery as part of their job\n- **intensive management would not be appropriate**, for example if they have **significant comorbidities**.\"* **[2015, amended 2022]**",
+          "---",
+          "**1.27.1\u20131.27.2 (Atherosclerotic Cardiovascular Disease)**\n*\"1.27.1 If an adult with type 2 diabetes develops **atherosclerotic cardiovascular disease** after starting initial treatment, offer to add subcutaneous semaglutide (Ozempic), up to 1 mg once a week, to their current treatment, for its **cardiovascular and renal benefits**.* **[2026]**\n*1.27.2 For adults with type 2 diabetes and **atherosclerotic cardiovascular disease** who need further medicines to reach their **individualised glycaemic targets**, offer to add to their current treatment:\n- a sulfonylurea or\n- pioglitazone or\n- an insulin-based treatment.\"* **[2026]**",
+          "---\n**Rationale (Section 1.15, Atherosclerotic Cardiovascular Disease):**\n*\"The committee agreed that **individualised glycaemic targets** should be set for people with **established cardiovascular disease**, balancing the benefits of tighter control against the risks of hypoglycaemia and polypharmacy. **SGLT-2 inhibitors and GLP-1 receptor agonists** are prioritised for their **cardiovascular and renal protection**, even if HbA1c targets are not fully achieved.\"* **(Evidence Review E & F, 2026)**",
+          "---\n**Key Notes:**\n- **Individualisation** is emphasised for patients with **macrovascular complications** (e.g., post-MI, heart failure, stroke).\n- **HbA1c targets may be relaxed** (e.g., >48\u201353 mmol/mol) if tight control poses risks (hypoglycaemia, frailty, comorbidities).\n- **Cardioprotective agents (SGLT-2i/GLP-1 RA)** are prioritised over strict HbA1c goals in this population."
+        ],
+        "summary": "For an adult with type 2 diabetes and an established macrovascular complication, the recommended HbA1c target is individualized, balancing the benefits of tighter control against the risks of hypoglycaemia and polypharmacy. HbA1c targets may be relaxed (e.g., >48\u201353 mmol/mol) if tight control poses risks (hypoglycaemia, frailty, comorbidities). Cardioprotective agents (SGLT-2 inhibitors and GLP-1 receptor agonists) are prioritized for their cardiovascular and renal protection, even if HbA1c targets are not fully achieved.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024\u20132025) on HbA1c targets for adults with type 2 diabetes and established macrovascular complications:**",
+          "---",
+          "**1. From *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024* (Table, p. 41):**",
+          "| Profil du patient                                                                                     | HbA1c cible  |\n|------------------------------------------------------------------------------------------------------|--------------|\n| **Patients avec ant\u00e9c\u00e9dent de complication macrovasculaire \u00e9volu\u00e9e** :\n  - Infarctus du myocarde (IDM) **avec insuffisance cardiaque**\n  - Atteinte coronarienne s\u00e9v\u00e8re (tronc commun, atteinte tritronculaire, ou atteinte de l\u2019interventriculaire ant\u00e9rieur proximal)\n  - Atteinte polyart\u00e9rielle (\u2265 2 territoires art\u00e9riels symptomatiques)\n  - Art\u00e9riopathie oblit\u00e9rante des membres inf\u00e9rieurs symptomatique\n  - **Accident vasculaire c\u00e9r\u00e9bral r\u00e9cent (< 6 mois)**                                                                 | **\u2264 8 %**    |",
+          "---",
+          "**2. From *HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025* (Table, p. 88):**",
+          "| Profil du patient                                                                                     | HbA1c cible  |\n|------------------------------------------------------------------------------------------------------|--------------|\n| **Patients avec ant\u00e9c\u00e9dent de complications macrovasculaires \u00e9volu\u00e9es** :\n  - Infarctus du myocarde (IDM) **avec insuffisance cardiaque**\n  - Atteinte coronarienne s\u00e9v\u00e8re (tronc commun, atteinte tritronculaire, ou atteinte de l\u2019interventriculaire ant\u00e9rieur proximal)\n  - Atteinte polyart\u00e9rielle (\u2265 2 territoires art\u00e9riels symptomatiques)\n  - Art\u00e9riopathie oblit\u00e9rante des membres inf\u00e9rieurs symptomatique\n  - **Accident vasculaire c\u00e9r\u00e9bral r\u00e9cent (< 6 mois)**                                                                 | **\u2264 8 %**    |",
+          "---\n**Note:** Both documents explicitly state that for patients with **evolved macrovascular complications** (including the examples you provided), the **HbA1c target is \u2264 8%**."
+        ],
+        "summary": "The HbA1c target recommended for an adult with type 2 diabetes and an established macrovascular complication, such as myocardial infarction with heart failure, severe coronary disease, polyarterial disease, or recent stroke (within 6 months), is \u2264 8% according to the French Health Authority Agency (HAS) guidelines from 2024 and 2025.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus *IQWiG V24-11 (2025), Abschlussbericht* (S. 88\u201389):**\n> *\u201eBei Vorliegen makroangiopathischer Komplikationen sollte der HbA1c-Zielwert auf **7,0\u20137,5 % (53\u201358 mmol/mol)** angehoben werden.\u201c*",
+          "---\n**Hinweis:** Die Quelle betont eine *individuelle Risikoabsch\u00e4tzung* (z. B. Hypoglyk\u00e4mie-Risiko bei Niereninsuffizienz) und priorisiert Therapiesicherheit. F\u00fcr detaillierte Kontextfaktoren (z. B. Begleitmedikation, Lebenserwartung) siehe Originaldokument."
+        ],
+        "summary": "The recommended HbA1c target for an adult with type 2 diabetes and an established macrovascular complication, such as myocardial infarction with heart failure, severe coronary disease, polyarterial disease, or recent stroke, is 7.0-7.5% (53-58 mmol/mol), according to the clinical guideline IQWiG V24-11 (2025, Final Report). It is important to note that this recommendation considers individual risk assessment, prioritizes therapy safety, and may vary based on additional context factors like concomitant medication and life expectancy. For detailed contextual factors, please refer to the original document.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "While all jurisdictions emphasize individualized care and balancing risks, there are notable differences in the specific HbA1c targets recommended. The UK's NICE guidelines suggest a more relaxed target range (e.g., >48\u201353 mmol/mol) under certain conditions, whereas France and Germany provide more specific targets (\u2264 8% and 7.0-7.5% respectively). The emphasis on cardioprotective agents in the UK guidelines is a notable point of agreement, but the specific targets differ.",
+      "key_agreements": [
+        "Individualized care balancing benefits and risks",
+        "Consideration of hypoglycaemia risks and comorbidities",
+        "Emphasis on cardioprotective agents in the UK and implied in others through individualized care"
+      ],
+      "key_differences": [
+        "Specific HbA1c targets: UK (>48\u201353 mmol/mol under certain conditions), France (\u2264 8%), Germany (7.0-7.5%)",
+        "UK guidelines explicitly mention cardioprotective agents, while France and Germany focus more on HbA1c targets",
+        "Germany includes additional context factors like concomitant medication and life expectancy"
+      ]
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 56.3
+}

@@ -1,0 +1,14 @@
+{
+  "question_id": "q15_hba1c_measurement_frequency",
+  "question_text": "How frequently should HbA1c be measured in an adult with type 2 diabetes?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "high",
+  "difficulty": "easy",
+  "workflow_result": null,
+  "elapsed_seconds": 0,
+  "error": "Workflow failed with status: FAILED"
+}

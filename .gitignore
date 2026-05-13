@@ -28,6 +28,9 @@ Thumbs.db
 # UV
 uv.lock
 
+# Raw corpus downloads (large PDFs, fetched by scripts/fetch_corpus.py)
+data/raw/
+
 # MLX model cache (already cached elsewhere)
 *.safetensors
 *.gguf

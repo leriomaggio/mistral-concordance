@@ -12,7 +12,7 @@ from pathlib import Path
 from dotenv import load_dotenv
 from mistralai.client import Mistral
 
-load_dotenv()
+load_dotenv(override=True)
 
 DATA_DIR = Path(__file__).resolve().parent.parent / "data"
 
@@ -20,7 +20,7 @@ JURISDICTIONS = {
     "nice-uk": {
         "library_name": "nice-uk-t2d",
         "library_desc": "NICE NG28 Type 2 Diabetes guideline (UK)",
-        "doc_file": "nice_uk_t2d.txt",
+        "doc_file": "archive/nice_uk_t2d.txt",
         "agent_name": "NICE UK T2D Retrieval",
         "agent_instructions": (
             "You are a clinical guideline retrieval assistant for UK NICE guidelines. "
@@ -31,7 +31,7 @@ JURISDICTIONS = {
     "has-france": {
         "library_name": "has-france-t2d",
         "library_desc": "HAS Type 2 Diabetes guideline (France)",
-        "doc_file": "has_france_t2d.txt",
+        "doc_file": "archive/has_france_t2d.txt",
         "agent_name": "HAS France T2D Retrieval",
         "agent_instructions": (
             "You are a clinical guideline retrieval assistant for French HAS guidelines. "
@@ -42,7 +42,7 @@ JURISDICTIONS = {
     "iqwig-germany": {
         "library_name": "iqwig-germany-t2d",
         "library_desc": "IQWiG/G-BA NVL Type 2 Diabetes guideline (Germany)",
-        "doc_file": "iqwig_germany_t2d.txt",
+        "doc_file": "archive/iqwig_germany_t2d.txt",
         "agent_name": "IQWiG Germany T2D Retrieval",
         "agent_instructions": (
             "You are a clinical guideline retrieval assistant for German IQWiG/G-BA guidelines. "

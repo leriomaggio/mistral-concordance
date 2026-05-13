@@ -1,0 +1,67 @@
+{
+  "question_id": "q11_hba1c_relaxation_elderly_frail",
+  "question_text": "What HbA1c target relaxation is recommended in older or frail adults with type 2 diabetes, and is there a specified upper bound?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "partial",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "What HbA1c target relaxation is recommended in older or frail adults with type 2 diabetes, and is there a specified upper bound?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Excerpt from NICE NG28 (2026) on HbA1c target relaxation for older or frail adults with type 2 diabetes:**",
+          "> **1.5.9**\n> Consider relaxing the target HbA1c level (see recommendations 1.5.7 and 1.5.8 and NICE\u2019s patient decision aid on type 2 diabetes: agreeing someone\u2019s blood glucose (HbA1c) target) on a case-by-case basis and in discussion with adults with type 2 diabetes, with particular consideration for people who are older or frailer, if:\n> - they are unlikely to achieve longer-term risk-reduction benefits, for example, people with a reduced life expectancy\n> - tight blood glucose control would put them at high risk if they developed hypoglycaemia, for example, if they are at risk of falling, they have impaired awareness of hypoglycaemia, or they drive or operate machinery as part of their job\n> - intensive management would not be appropriate, for example if they have significant comorbidities.\n> **[2015, amended 2022]**",
+          "---\n**No explicit upper bound for HbA1c relaxation is specified in the provided context.** The guideline emphasizes **individualized, case-by-case assessment** without a fixed numerical threshold."
+        ],
+        "summary": "The NICE NG28 (2026) guideline recommends relaxing the HbA1c target on a case-by-case basis for older or frail adults with type 2 diabetes, taking into account factors such as their life expectancy, risk of hypoglycemia, and appropriateness of intensive management given comorbidities. However, no explicit upper bound for HbA1c relaxation is specified in the provided context, emphasizing an individualized approach rather than a fixed numerical threshold.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024-2025) on HbA1c target relaxation in older or frail adults with type 2 diabetes:**",
+          "1. **For \"vigorous\" older adults** (satisfactory life expectancy):\n   - **HbA1c target:** \u2264 7% **[has_has-rbp-dt2-2024, p. 41]**, **[has_has-gps-dt2-2025, p. 88]**",
+          "2. **For \"frail\" older adults** (intermediate health status, at risk of declining):\n   - **HbA1c target:** \u2264 8% **[has_has-rbp-dt2-2024, p. 41]**, **[has_has-gps-dt2-2025, p. 88]**",
+          "3. **For \"sick\" older adults** (dependent, poor health due to advanced chronic polypathology, disabilities, and social isolation):\n   - **HbA1c target:** \u2264 9%\n     *and/or*\n     **Pre-prandial capillary blood glucose:** 1\u20132 g/L **[has_has-rbp-dt2-2024, p. 41]**, **[has_has-gps-dt2-2025, p. 88]**",
+          "4. **Additional considerations for frail or sick older adults:**\n   - If the gap from the target is small (**< 0.5% absolute HbA1c difference**), **no glycemic medication** may be considered, with continued glycemic monitoring **[has_has-rbp-dt2-2024, p. 27]**, **[has_has-gps-dt2-2025, p. 65]**.\n   - **Regular reassessment** of glycemic targets is recommended to avoid overtreatment and iatrogenic risks (e.g., hypoglycemia) **[has_has-gps-dt2-2025, p. 65]**.",
+          "---\n*Sources: HAS (2024, 2025) \u2013 [has_has-rbp-dt2-2024], [has_has-gps-dt2-2025]*"
+        ],
+        "summary": "In older or frail adults with type 2 diabetes, HbA1c target relaxation is recommended based on the individual's health status. For \"vigorous\" older adults, the target remains \u2264 7%. For \"frail\" older adults, the target is relaxed to \u2264 8%. For \"sick\" older adults, the target is further relaxed to \u2264 9%, with the additional option of pre-prandial capillary blood glucose levels of 1\u20132 g/L. However, it's important to note that if the gap from the target is small (< 0.5% absolute HbA1c difference), no glycemic medication may be considered, with continued glycemic monitoring. Regular reassessment of glycemic targets is also recommended to avoid overtreatment and iatrogenic risks.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus den IQWiG/G-BA-Leitlinien (DMP-Anforderungen-Richtlinie, 2022):**",
+          "> *\u201eBei Patientenwunsch, bei fortgeschrittenem Alter, bei Multimorbidit\u00e4t, Hypoglyk\u00e4miegef\u00e4hrdung sowie bei Patientinnen und Patienten mit einer eher k\u00fcrzeren Lebenserwartung kann ein HbA1c-Ziel bis **8,5 % (69 mmol/mol)** bei gegebener Symptomfreiheit tolerabel sein. Die Symptomfreiheit, die in der Regel bei HbA1c-Werten bis 8,5 % (69 mmol/mol) gew\u00e4hrleistet ist, und die Vermeidung von akuten hyperglyk\u00e4mischen Entgleisungen und schweren Hypoglyk\u00e4mien bestimmen dann die Glukoseziele.\u201c*\n(Quelle: *gba_gba-dmp-dm2-2022.pdf*, S. 2)",
+          "---\n**Hinweis:** Die Obergrenze f\u00fcr \u00e4ltere/gebrechliche Patient:innen wird explizit mit **8,5 % (69 mmol/mol)** angegeben."
+        ],
+        "summary": "In the context of type 2 diabetes, a relaxation of the HbA1c (hemoglobin A1c) target to 8.5% (69 mmol/mol) is recommended for older or frail adults, particularly those with multiple health conditions, hypoglycemia risk, or a shorter life expectancy. This relaxation is contingent on maintaining symptom-free status, avoiding acute hyperglycemic derailments, and preventing severe hypoglycemia. The upper bound for HbA1c in older/frail patients is explicitly specified as 8.5% (69 mmol/mol).",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "While all jurisdictions agree on the need to relax HbA1c targets for older or frail adults with type 2 diabetes, they differ in their approaches to specifying upper bounds. NICE recommends an individualized approach without a fixed upper bound, HAS provides tiered targets based on health status, and IQWiG specifies a clear upper bound of 8.5%. These differences reflect varying levels of flexibility and specificity in their recommendations.",
+      "key_agreements": [
+        "All guidelines recommend relaxing HbA1c targets for older or frail adults with type 2 diabetes.",
+        "Individualized approaches are emphasized, considering factors like life expectancy, risk of hypoglycemia, and overall health status."
+      ],
+      "key_differences": [
+        "NICE does not specify an explicit upper bound for HbA1c relaxation.",
+        "HAS provides tiered targets based on the health status of the individual (\u2264 7% for 'vigorous,' \u2264 8% for 'frail,' and \u2264 9% for 'sick').",
+        "IQWiG specifies a clear upper bound of 8.5% (69 mmol/mol) for older or frail adults."
+      ]
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 50.0
+}

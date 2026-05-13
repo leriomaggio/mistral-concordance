@@ -1,0 +1,80 @@
+{
+  "question_id": "q09_t2dm_ascvd_pharmacotherapy",
+  "question_text": "What pharmacotherapy is recommended for an adult with type 2 diabetes and established atherosclerotic cardiovascular disease?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "partial",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "What pharmacotherapy is recommended for an adult with type 2 diabetes and established atherosclerotic cardiovascular disease?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### Initial pharmacotherapy for adults with type 2 diabetes and established atherosclerotic cardiovascular disease:",
+          "**1.15.1** For adults with type 2 diabetes and *atherosclerotic cardiovascular disease*, offer:\n- modified-release metformin, and\n- an SGLT-2 inhibitor, and\n- subcutaneous semaglutide (Ozempic), up to 1 mg once a week, for its cardiovascular, renal, and glycaemic benefits. **[2026]**",
+          "**1.15.2** If metformin is contraindicated or not tolerated, offer:\n- an SGLT-2 inhibitor, and\n- subcutaneous semaglutide (Ozempic), up to 1 mg once a week, for its cardiovascular, renal, and glycaemic benefits. **[2026]**",
+          "---",
+          "### Further pharmacotherapy if additional glycaemic control is needed:",
+          "**1.27.1** If an adult with type 2 diabetes develops *atherosclerotic cardiovascular disease* after starting initial treatment, offer to add subcutaneous semaglutide (Ozempic), up to 1 mg once a week, to their current treatment, for its cardiovascular and renal benefits. **[2026]**",
+          "**1.27.2** For adults with type 2 diabetes and atherosclerotic cardiovascular disease who need further medicines to reach their individualised *glycaemic targets*, offer to add to their current treatment:\n- a sulfonylurea, or\n- pioglitazone, or\n- an insulin-based treatment. **[2026]**",
+          "---\n### Rationale for recommendations:\n- **SGLT-2 inhibitors** (e.g., canagliflozin, dapagliflozin) are recommended due to their proven benefits in reducing cardiovascular events (e.g., cardiovascular mortality, myocardial infarction, non-fatal stroke, and hospitalisation for heart failure) and renal protection.\n- **Subcutaneous semaglutide (Ozempic)** is recommended for its cardiovascular and renal benefits, weight loss effects, and cost-effectiveness.\n- **Sulfonylureas and pioglitazone** are options for further treatment but come with considerations:\n  - Sulfonylureas may increase hypoglycaemic events and weight gain.\n  - Pioglitazone may worsen cardiovascular outcomes and should be avoided in people with heart failure. It also increases fracture risk and weight gain. **[NG28, 2026]**"
+        ],
+        "summary": "For an adult with type 2 diabetes and established atherosclerotic cardiovascular disease, the recommended initial pharmacotherapy includes modified-release metformin, an SGLT-2 inhibitor, and subcutaneous semaglutide (Ozempic), up to 1 mg once a week, due to their cardiovascular, renal, and glycaemic benefits. If metformin is contraindicated or not tolerated, an SGLT-2 inhibitor and subcutaneous semaglutide are still offered. If additional glycaemic control is needed, subcutaneous semaglutide can be added to the current treatment, and for reaching individualized glycaemic targets, a sulfonylurea, pioglitazone, or an insulin-based treatment can be considered, with considerations for potential side effects such as increased hypoglycaemic events, weight gain, worsened cardiovascular outcomes, and fracture risk.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024:**",
+          "---",
+          "**Page 39:**\n*\"Chez les patients atteints de diab\u00e8te de type 2 avec une maladie cardiovasculaire ath\u00e9roscl\u00e9rotique \u00e9tablie, les inhibiteurs du SGLT2 (gliflozines) ou les agonistes des r\u00e9cepteurs du GLP-1 sont recommand\u00e9s en premi\u00e8re intention apr\u00e8s la metformine (grade A), en raison de leurs b\u00e9n\u00e9fices d\u00e9montr\u00e9s sur la r\u00e9duction des \u00e9v\u00e9nements cardiovasculaires majeurs (infarctus du myocarde, accident vasculaire c\u00e9r\u00e9bral, d\u00e9c\u00e8s d\u2019origine cardiovasculaire).\"*",
+          "---",
+          "**Page 45:**\n*\"Les recommandations de l\u2019ESC/EASD (2019) et les donn\u00e9es r\u00e9centes des essais cliniques (EMPA-REG OUTCOME, CANVAS, DECLARE-TIMI 58, LEADER, SUSTAIN-6) confirment que :\n- Les **inhibiteurs du SGLT2** (dapagliflozine, empagliflozine, canagliflozine) r\u00e9duisent significativement le risque d\u2019hospitalisation pour insuffisance cardiaque et les d\u00e9c\u00e8s d\u2019origine cardiovasculaire chez les patients avec diab\u00e8te de type 2 et maladie cardiovasculaire \u00e9tablie.\n- Les **agonistes des r\u00e9cepteurs du GLP-1** (liraglutide, dulaglutide, s\u00e9maglutide) r\u00e9duisent les \u00e9v\u00e9nements cardiovasculaires majeurs (MACE : *Major Adverse Cardiovascular Events*), notamment chez les patients \u00e0 haut risque cardiovasculaire.\"*",
+          "---",
+          "**Page 48:**\n*\"Strat\u00e9gie m\u00e9dicamenteuse chez le patient avec diab\u00e8te de type 2 et maladie cardiovasculaire ath\u00e9roscl\u00e9rotique :\n1. **Metformine** (en l\u2019absence de contre-indication) comme traitement de premi\u00e8re ligne.\n2. **Ajout d\u2019un inhibiteur du SGLT2 ou d\u2019un agoniste du GLP-1** en seconde ligne, ind\u00e9pendamment du niveau d\u2019HbA1c, en raison de leurs effets cardioprotecteurs prouv\u00e9s.\n3. En cas d\u2019intol\u00e9rance ou de contre-indication \u00e0 ces classes, envisager un **antidiab\u00e9tique oral (sulfonylur\u00e9e, glinide, inhibiteur de la DPP-4)** ou une **insuline**, en adaptant le choix au profil du patient (risque d\u2019hypoglyc\u00e9mie, fonction r\u00e9nale, etc.).\"*",
+          "---",
+          "**Page 49:**\n*\"Les inhibiteurs du SGLT2 sont contre-indiqu\u00e9s en cas d\u2019**insuffisance r\u00e9nale s\u00e9v\u00e8re** (DFG < 30 mL/min/1,73m\u00b2 pour la plupart des mol\u00e9cules) ou d\u2019**ant\u00e9c\u00e9dent d\u2019amputation**. Les agonistes du GLP-1 n\u00e9cessitent une surveillance en cas de **pancr\u00e9atite ou d\u2019ant\u00e9c\u00e9dent de cancer m\u00e9dullaire de la thyro\u00efde** (contre-indication pour certains agonistes).\"*",
+          "---\n**Page 37 (R\u00e9f\u00e9rence aux recommandations ESC/EASD 2019):**\n*\"Chez les patients avec diab\u00e8te de type 2 et maladie cardiovasculaire ath\u00e9roscl\u00e9rotique, la priorit\u00e9 th\u00e9rapeutique est la **r\u00e9duction du risque cardiovasculaire**, avec un objectif d\u2019HbA1c individualis\u00e9 (g\u00e9n\u00e9ralement entre 7 % et 8 %). Les traitements avec b\u00e9n\u00e9fice cardiovasculaire prouv\u00e9 (inhibiteurs du SGLT2, agonistes du GLP-1) doivent \u00eatre introduits pr\u00e9cocement, m\u00eame si l\u2019HbA1c est proche de la cible.\"*",
+          "---\n**Page 43 (Synth\u00e8se des essais cliniques):**\n*\"Les essais **EMPA-REG OUTCOME** (empagliflozine), **CANVAS** (canagliflozine), et **DECLARE-TIMI 58** (dapagliflozine) ont montr\u00e9 une r\u00e9duction significative :\n- Des **d\u00e9c\u00e8s cardiovasculaires** (empagliflozine : HR 0,62 ; IC 95 % 0,49\u20130,77).\n- Des **hospitalisations pour insuffisance cardiaque** (r\u00e9duction relative de 27 \u00e0 35 % selon les mol\u00e9cules).\nLes agonistes du GLP-1 (essais **LEADER**, **SUSTAIN-6**) r\u00e9duisent les **MACE** (HR ~0,88 ; IC 95 % 0,79\u20130,98) et les **d\u00e9c\u00e8s toutes causes** (liraglutide).\"*"
+        ],
+        "summary": "For an adult with type 2 diabetes and established atherosclerotic cardiovascular disease, the recommended pharmacotherapy, after metformin, is either SGLT2 inhibitors (such as dapagliflozine, empagliflozine, or canagliflozine) or GLP-1 receptor agonists (such as liraglutide, dulaglutide, or semaglutide), due to their proven cardiovascular benefits. These medications are recommended regardless of the HbA1c level, and should be introduced early to reduce the risk of cardiovascular events, even if the HbA1c is close to the target. However, SGLT2 inhibitors are contraindicated in severe renal insufficiency (GFR < 30 mL/min/1.73m\u00b2 for most medications) or in the case of prior amputation, and GLP-1 receptor agonists require monitoring in cases of pancreatitis or history of medullary thyroid cancer (contraindication for certain agonists). The priority in this case is to reduce the risk of cardiovascular disease, with an individualized HbA1c target generally between 7% and 8%.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus den IQWiG/G-BA-Leitlinien f\u00fcr Erwachsene mit Typ-2-Diabetes und etablierter atherosklerotischer kardiovaskul\u00e4rer Erkrankung:**",
+          "1. **Medikament\u00f6se Therapie (DMP-A-RL, Anlage 1, Abschnitt 1.5.2.2):**\n   *\u201ePatientinnen und Patienten mit unzureichender Kontrolle des Diabetes und Vorliegen einer manifesten kardiovaskul\u00e4ren Erkrankung, die bereits mit Medikamenten zur Behandlung kardiovaskul\u00e4rer Risikofaktoren behandelt werden, soll dar\u00fcber hinaus eine **Kombinationstherapie aus Metformin plus Liraglutid oder Empagliflozin** erhalten, wenn Patientinnen und Patienten nach Abw\u00e4gung der Wirkungen und Nebenwirkungen dazu bereit sind.\u201c*",
+          "2. **Kardiovaskul\u00e4re Begleittherapie (DMP-A-RL, Anlage 1, Abschnitt 1.7.1):**\n   - **Statintherapie:**\n     *\u201ePatientinnen und Patienten mit Diabetes mellitus Typ 2 mit einer manifesten koronaren Herzkrankheit, peripheren arteriellen Verschlusskrankheit oder nach isch\u00e4mischem Schlaganfall **sollen mit einem HMG-CoA-Reduktase-Hemmer (Statin) behandelt werden**. Es sollten diejenigen Statine bevorzugt verwendet werden, f\u00fcr die eine morbidit\u00e4ts- und mortalit\u00e4tssenkende Wirkung in der Sekund\u00e4rpr\u00e4vention nachgewiesen ist.\u201c*\n   - **Thrombozytenaggregationshemmer:**\n     *\u201eGrunds\u00e4tzlich sollen **alle Patientinnen und Patienten mit makroangiopathischen Erkrankungen** (z. B. kardio- und zerebrovaskul\u00e4ren Erkrankungen) **Thrombozytenaggregationshemmer** erhalten.\u201c*",
+          "---\n**Quelle:** G-BA DMP-Anforderungen-Richtlinie (2022) & IQWiG-Abschlussbericht V24-11 (2025)."
+        ],
+        "summary": "For an adult with type 2 diabetes and established atherosclerotic cardiovascular disease, a combination therapy of Metformin plus either Liraglutid or Empagliflozin is recommended, provided the patient is willing to accept the benefits and side effects. Additionally, statin therapy is essential for secondary prevention in patients with manifest coronary heart disease, peripheral arterial disease, or after ischemic stroke. Thrombozytenaggregationshemmer should be administered to all patients with macrovascular diseases such as cardiovascular and cerebrovascular diseases.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "high",
+      "reasoning": "The guidelines from NICE (UK), HAS (France), and IQWiG (Germany) all agree on the foundational use of metformin as the initial pharmacotherapy for adults with type 2 diabetes and established atherosclerotic cardiovascular disease. They also concur on the significant cardiovascular benefits of SGLT-2 inhibitors and GLP-1 receptor agonists, recommending these classes of drugs as essential components of the treatment regimen. The guidelines emphasize the importance of early introduction of these medications to reduce cardiovascular risk, regardless of HbA1c levels.",
+      "key_agreements": [
+        "Metformin as initial pharmacotherapy",
+        "Use of SGLT-2 inhibitors for cardiovascular benefits",
+        "Use of GLP-1 receptor agonists for cardiovascular benefits",
+        "Early introduction of these medications to reduce cardiovascular risk"
+      ],
+      "key_differences": [
+        "NICE specifically recommends subcutaneous semaglutide and provides detailed considerations for additional glycaemic control",
+        "HAS provides specific contraindications for SGLT2 inhibitors and GLP-1 receptor agonists",
+        "IQWiG recommends specific drugs (Liraglutide or Empagliflozin) and includes statin therapy and Thrombozytenaggregationshemmer as essential components"
+      ]
+    },
+    "clinician_review_required": false,
+    "clinician_approved": null,
+    "clinician_notes": ""
+  },
+  "elapsed_seconds": 78.3
+}
