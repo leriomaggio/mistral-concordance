@@ -1,10 +1,11 @@
 """Deterministic evaluation metrics. No LLM-as-judge."""
 
-import re
 import os
-from collections import defaultdict
+import re
 
-from clinical_demo.eval.loader import EvalQuestion, ExpectedKeyPoint
+from mistralai.client import Mistral
+
+from clinical_demo.eval.loader import EvalQuestion
 
 # q15 IQWiG tolerance: accept either §1.3.3 or §1.5.2.1
 Q15_IQWIG_ALT_SECTIONS = {"§1.3.3", "§1.5.2.1"}
@@ -44,7 +45,6 @@ def _contains_quote(chunks: list[str], quote: str) -> tuple[bool, str | None]:
 def _embedding_similarity(quote: str, chunks: list[str], threshold: float = 0.85) -> tuple[bool, str | None]:
     """Fallback: check cosine similarity via Mistral embeddings API."""
     try:
-        from mistralai.client import Mistral
         client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
         all_texts = [quote] + chunks
@@ -113,7 +113,7 @@ def compute_retrieval_recall(
             quote = kp.citation.quote
 
             # Special case: not_addressed_explicitly — accept §1.5.9 retrieval
-            if kp.citation.presence == "not_addressed_explicitly":
+            if kp.presence == "not_addressed_explicitly":
                 section_ref = kp.citation.section
                 section_found = any(
                     section_ref.lower() in _normalize(c) for c in chunks

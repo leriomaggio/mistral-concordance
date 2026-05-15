@@ -6,6 +6,7 @@ Run with: uv run streamlit run src/clinical_demo/app.py
 import os
 import time
 
+import httpx
 import streamlit as st
 from dotenv import load_dotenv
 from mistralai.client import Mistral
@@ -65,8 +66,6 @@ def _fetch_history_events(execution_id: str) -> list[dict]:
     Used by poll_with_progress to track activity starts and completions
     and render per-jurisdiction progress messages in the Streamlit status widget.
     """
-    import httpx
-
     resp = httpx.get(
         f"https://api.mistral.ai/v1/workflows/executions/{execution_id}/history",
         headers={"Authorization": f"Bearer {os.environ['MISTRAL_API_KEY']}"},

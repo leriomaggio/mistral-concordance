@@ -17,7 +17,6 @@ class Citation(BaseModel):
     quote: str
     grade: str | None = None
     version_tag: str | None = None
-    presence: str | None = None
 
 
 class ExpectedKeyPoint(BaseModel):
@@ -25,6 +24,7 @@ class ExpectedKeyPoint(BaseModel):
 
     claim: str
     citation: Citation
+    presence: str | None = None
 
 
 class EvalQuestion(BaseModel):

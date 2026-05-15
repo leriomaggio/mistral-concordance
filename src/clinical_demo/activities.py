@@ -1,7 +1,10 @@
+import json
 from datetime import timedelta
 
 import mistralai.workflows as workflows
+from mistralai.client import Mistral
 from mistralai.workflows import Depends
+from mlx_lm import generate, load
 
 from clinical_demo.models import (
     ConcordanceAssessment,
@@ -19,8 +22,6 @@ _mlx_tokenizer = None
 def _get_mlx_model():
     global _mlx_model, _mlx_tokenizer
     if _mlx_model is None:
-        from mlx_lm import load
-
         _mlx_model, _mlx_tokenizer = load(
             "mlx-community/Mistral-7B-Instruct-v0.3-4bit"
         )
@@ -47,8 +48,6 @@ async def retrieve_from_library(
     Returns:
         RetrievedContext with the extracted text chunks and the source Library ID.
     """
-    from mistralai.client import Mistral
-
     jur = settings.get_jurisdiction(jurisdiction)
     client = Mistral(api_key=settings.mistral_api_key)
 
@@ -88,8 +87,6 @@ async def generate_locally(
     Returns:
         LocalGenerationResult with the summary text and model identifier.
     """
-    from mlx_lm import generate
-
     model, tokenizer = _get_mlx_model()
 
     context = "\n\n".join(context_chunks)
@@ -133,10 +130,6 @@ async def assess_concordance(
     Returns:
         ConcordanceAssessment with score, reasoning, agreements, and differences.
     """
-    import json
-
-    from mistralai.client import Mistral
-
     client = Mistral(api_key=settings.mistral_api_key)
 
     summaries_block = "\n\n".join(
