@@ -31,6 +31,7 @@ CONCORDANCE_COLORS = {
 
 
 def get_client() -> Mistral:
+    """Create a Mistral API client from the environment."""
     return Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
 

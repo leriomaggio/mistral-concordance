@@ -6,11 +6,15 @@ from pydantic import BaseModel
 
 
 class JurisdictionConfig(BaseModel):
+    """Library and agent IDs for a single jurisdiction."""
+
     library_id: str
     agent_id: str
 
 
 class Settings(BaseModel):
+    """Application-wide configuration, resolved from environment variables."""
+
     project_root: Path
     mistral_api_key: str
     mistral_model: str
@@ -20,13 +24,16 @@ class Settings(BaseModel):
 
     @property
     def data_dir(self) -> Path:
+        """Path to the data directory."""
         return self.project_root / "data"
 
     @property
     def eval_dir(self) -> Path:
+        """Path to the eval directory."""
         return self.project_root / "eval"
 
     def get_jurisdiction(self, key: str) -> JurisdictionConfig:
+        """Look up a jurisdiction's Library and agent config by key."""
         if key not in self.jurisdictions:
             raise ValueError(
                 f"Unknown jurisdiction '{key}'. "
@@ -51,6 +58,7 @@ def _find_project_root() -> Path:
 
 
 def get_settings() -> Settings:
+    """Build Settings from environment variables and .env file."""
     raw = os.environ.get("JURISDICTIONS_CONFIG", "{}")
     jurisdictions = {
         k: JurisdictionConfig(**v) for k, v in json.loads(raw).items()

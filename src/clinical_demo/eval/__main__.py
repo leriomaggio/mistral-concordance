@@ -20,6 +20,7 @@ from clinical_demo.settings import _find_project_root
 
 
 def main():
+    """Parse arguments, run the evaluation, and generate the report."""
     parser = argparse.ArgumentParser(description="Run evaluation harness")
     parser.add_argument(
         "--questions", "-q",

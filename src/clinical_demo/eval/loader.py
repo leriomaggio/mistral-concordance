@@ -8,6 +8,8 @@ from pydantic import BaseModel, ValidationError
 
 
 class Citation(BaseModel):
+    """Source reference for an expected key point."""
+
     source: str
     section: str
     page: int
@@ -19,11 +21,15 @@ class Citation(BaseModel):
 
 
 class ExpectedKeyPoint(BaseModel):
+    """A single ground-truth claim with its verbatim citation."""
+
     claim: str
     citation: Citation
 
 
 class EvalQuestion(BaseModel):
+    """A single evaluation question with expected key points and concordance."""
+
     id: str
     question: str
     jurisdictions: list[str]
@@ -35,6 +41,8 @@ class EvalQuestion(BaseModel):
 
 
 class EvalQuestionSet(BaseModel):
+    """The full evaluation question set with metadata."""
+
     metadata: dict
     questions: list[EvalQuestion]
 
