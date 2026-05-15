@@ -50,7 +50,11 @@ def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictio
 
 
 def _fetch_history_events(execution_id: str) -> list[dict]:
-    """Fetch raw Temporal history events via the Mistral REST API."""
+    """Fetch raw Temporal history events via the Mistral REST API.
+
+    Used by poll_with_progress to track activity starts and completions
+    and render per-jurisdiction progress messages in the Streamlit status widget.
+    """
     import httpx
 
     resp = httpx.get(
@@ -71,6 +75,7 @@ def poll_with_progress(client: Mistral, execution_id: str, status_container, jur
     shown_messages: set[str] = set()
 
     def show(msg: str):
+        """Write a progress message to the status container, deduplicating repeats."""
         if msg not in shown_messages:
             shown_messages.add(msg)
             status_container.write(msg)
@@ -162,7 +167,16 @@ def get_result(client: Mistral, execution_id: str):
     return execution.result
 
 
-# --- UI ---
+# ---------------------------------------------------------------------------
+# Streamlit UI layout
+#
+# The page has three sections:
+#   1. Sidebar: clinical question input, jurisdiction selector, run button.
+#   2. Main area (on run): triggers the workflow, shows live progress via
+#      history-event polling, handles HITL review if concordance is not high.
+#   3. Results display: concordance banner, per-jurisdiction tabs with
+#      summaries and retrieved chunks, clinician review status.
+# ---------------------------------------------------------------------------
 
 st.set_page_config(
     page_title="Clinical Guideline Navigator",
@@ -189,7 +203,7 @@ with st.sidebar:
     )
     run_button = st.button("Run Analysis", type="primary", disabled=not question or not selected)
 
-# Main area
+# Main area: trigger workflow, poll for progress, handle HITL or completion.
 if run_button:
     client = get_client()
 
@@ -215,7 +229,9 @@ if run_button:
             status_ui.update(label="Workflow failed", state="error")
             st.error("Workflow execution failed. Check the Executions tab for details.")
 
-# Display HITL review form
+# HITL review form: shown when concordance is partial or contradiction.
+# The clinician approves or rejects; the decision is sent back to the
+# paused workflow via update_workflow_execution.
 if st.session_state.get("waiting_for_review"):
     st.warning("Concordance requires clinician review. Please review and submit.")
 
@@ -241,7 +257,7 @@ if st.session_state.get("waiting_for_review"):
                 st.session_state["waiting_for_review"] = False
                 st.rerun()
 
-# Display results
+# Results display: concordance banner, per-jurisdiction tabs, review status.
 if st.session_state.get("result"):
     result = st.session_state["result"]
 
