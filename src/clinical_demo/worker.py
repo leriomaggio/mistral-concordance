@@ -2,7 +2,7 @@ import asyncio
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)
 
 import mistralai.workflows as workflows
 

@@ -10,7 +10,7 @@ import streamlit as st
 from dotenv import load_dotenv
 from mistralai.client import Mistral
 
-load_dotenv()
+load_dotenv(override=True)
 
 WORKFLOW_NAME = "clinical-guideline-review"
 DEPLOYMENT_NAME = os.environ.get("DEPLOYMENT_NAME", "clinical-guideline-demo")
