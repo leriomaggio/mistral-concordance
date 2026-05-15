@@ -36,7 +36,17 @@ def get_client() -> Mistral:
 
 
 def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictions: list[str]) -> str:
-    """Start a workflow execution and return the execution ID."""
+    """Start a workflow execution and return the execution ID.
+
+    Args:
+        client: Mistral API client.
+        question: Free-text clinical question.
+        condition: Clinical condition identifier (e.g. "type-2-diabetes").
+        jurisdictions: List of jurisdiction keys to query.
+
+    Returns:
+        The execution ID string for the started workflow.
+    """
     response = client.workflows.execute_workflow(
         workflow_identifier=WORKFLOW_NAME,
         deployment_name=DEPLOYMENT_NAME,
@@ -68,7 +78,22 @@ def _fetch_history_events(execution_id: str) -> list[dict]:
 
 
 def poll_with_progress(client: Mistral, execution_id: str, status_container, jurisdictions: list[str]):
-    """Poll execution status and show high-level progress per jurisdiction."""
+    """Poll execution status and show high-level progress per jurisdiction.
+
+    Reads the Temporal execution history on each poll cycle to detect
+    activity starts and completions. Renders per-jurisdiction retrieval
+    messages and a concordance completion message.
+
+    Args:
+        client: Mistral API client.
+        execution_id: The workflow execution to monitor.
+        status_container: Streamlit container to write progress messages into.
+        jurisdictions: Ordered list of jurisdiction keys (used to label progress).
+
+    Returns:
+        Final status string: "COMPLETED", "FAILED", "TERMINATED",
+        "CANCELED", or "WAITING_FOR_INPUT".
+    """
     seen_event_ids: set[str] = set()
     scheduled_activities: dict[str, str] = {}  # eventId -> activity name
     retrieve_count = 0  # tracks which jurisdiction we're on
@@ -136,7 +161,16 @@ def poll_with_progress(client: Mistral, execution_id: str, status_container, jur
 
 
 def get_pending_inputs(client: Mistral, execution_id: str):
-    """Query the workflow for pending HITL inputs."""
+    """Query the workflow for pending HITL inputs.
+
+    Args:
+        client: Mistral API client.
+        execution_id: The paused workflow execution.
+
+    Returns:
+        List of pending input dicts, each with a "task_id" and "input_schema".
+        Empty list if no inputs are pending.
+    """
     query_resp = client.workflows.executions.query_workflow_execution(
         execution_id=execution_id,
         name="__get_pending_inputs",
@@ -148,7 +182,15 @@ def get_pending_inputs(client: Mistral, execution_id: str):
 
 
 def submit_review(client: Mistral, execution_id: str, task_id: str, approved: bool, notes: str):
-    """Submit clinician review to resume the workflow."""
+    """Submit clinician review to resume the paused workflow.
+
+    Args:
+        client: Mistral API client.
+        execution_id: The paused workflow execution.
+        task_id: The pending input task ID from get_pending_inputs.
+        approved: Whether the clinician approved the concordance assessment.
+        notes: Free-text clinician notes.
+    """
     client.workflows.executions.update_workflow_execution(
         execution_id=execution_id,
         name="__submit_input",
@@ -160,7 +202,15 @@ def submit_review(client: Mistral, execution_id: str, task_id: str, approved: bo
 
 
 def get_result(client: Mistral, execution_id: str):
-    """Fetch the final workflow result."""
+    """Fetch the final workflow result.
+
+    Args:
+        client: Mistral API client.
+        execution_id: A completed workflow execution.
+
+    Returns:
+        The workflow result dict (matches WorkflowResult schema).
+    """
     execution = client.workflows.executions.get_workflow_execution(
         execution_id=execution_id
     )

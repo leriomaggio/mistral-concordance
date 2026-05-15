@@ -74,11 +74,17 @@ def compute_retrieval_recall(
 ) -> dict:
     """Compute retrieval recall per jurisdiction and overall.
 
-    Returns {
-        "per_jurisdiction": {"NICE": {"found": N, "total": M, "misses": [...]}, ...},
-        "overall_found": N,
-        "overall_total": M,
-    }
+    For each expected key point, checks whether any retrieved chunk contains
+    the verbatim quote (normalised substring match), falling back to embedding
+    similarity (cosine >= 0.85) if no substring match is found.
+
+    Args:
+        question: The eval question with expected key points.
+        result: The workflow result dict containing jurisdiction_results.
+
+    Returns:
+        Dict with "per_jurisdiction" (found, total, misses per jurisdiction),
+        "overall_found", and "overall_total".
     """
     jurisdiction_results = result.get("workflow_result", {}).get("jurisdiction_results", [])
 
@@ -167,7 +173,17 @@ def compute_citation_faithfulness(
 ) -> dict:
     """Check whether summary sentences are supported by retrieved chunks.
 
-    Returns {"per_jurisdiction": {"NICE": {"supported": N, "total": M}, ...}, ...}
+    Splits each summary into sentences, extracts substantive tokens and
+    numbers, and checks overlap against the retrieved chunks. A sentence
+    is supported if at least 50% of its extracted terms appear in the chunks.
+
+    Args:
+        question: The eval question (used for jurisdiction mapping).
+        result: The workflow result dict containing jurisdiction_results.
+
+    Returns:
+        Dict with "per_jurisdiction" (supported, total per jurisdiction),
+        "overall_supported", and "overall_total".
     """
     jurisdiction_results = result.get("workflow_result", {}).get("jurisdiction_results", [])
     jur_map = {"NICE": "nice-uk", "HAS": "has-france", "IQWIG": "iqwig-germany"}
@@ -238,7 +254,13 @@ def compute_concordance_accuracy(
 ) -> dict | None:
     """Exact match between predicted and expected concordance label.
 
-    Returns None for not_applicable questions.
+    Args:
+        question: The eval question with the expected concordance label.
+        result: The workflow result dict containing the concordance assessment.
+
+    Returns:
+        Dict with "expected", "predicted", and "correct" fields.
+        None if expected_concordance is "not_applicable".
     """
     if question.expected_concordance == "not_applicable":
         return None

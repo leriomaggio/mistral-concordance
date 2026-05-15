@@ -48,7 +48,19 @@ class EvalQuestionSet(BaseModel):
 
 
 def load_question_set(eval_dir: Path) -> EvalQuestionSet:
-    """Parse and validate the YAML question set. Raises on schema errors."""
+    """Parse and validate the YAML question set.
+
+    Args:
+        eval_dir: Path to the eval directory containing eval_questions_t2dm.yaml.
+
+    Returns:
+        Validated EvalQuestionSet with metadata and question list.
+
+    Raises:
+        FileNotFoundError: If the YAML file is missing.
+        ValueError: If any questions fail schema validation or the count
+            does not match the metadata declaration.
+    """
     path = eval_dir / "eval_questions_t2dm.yaml"
     if not path.exists():
         raise FileNotFoundError(f"Question set not found: {path}")

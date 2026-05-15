@@ -28,7 +28,16 @@ def _get_client() -> Mistral:
 
 
 def run_question(client: Mistral, question: EvalQuestion, deployment_name: str) -> dict:
-    """Trigger the workflow for a single eval question and wait for the result."""
+    """Trigger the workflow for a single eval question and wait for the result.
+
+    Args:
+        client: Mistral API client.
+        question: The eval question to run.
+        deployment_name: Workflows deployment name to route the execution to.
+
+    Returns:
+        Dict with question metadata, the workflow result, and elapsed time.
+    """
     workflow_jurisdictions = [JURISDICTION_MAP[j] for j in question.jurisdictions]
 
     start = time.time()
@@ -64,7 +73,16 @@ def run_eval(
     results_dir: Path,
     deployment_name: str,
 ) -> list[dict]:
-    """Run all questions sequentially and save per-question results."""
+    """Run all questions sequentially and save per-question results.
+
+    Args:
+        questions: List of eval questions to run.
+        results_dir: Directory to write per-question JSON results into.
+        deployment_name: Workflows deployment name.
+
+    Returns:
+        List of per-question result dicts (same structure as run_question).
+    """
     raw_dir = results_dir / "raw"
     raw_dir.mkdir(parents=True, exist_ok=True)
 

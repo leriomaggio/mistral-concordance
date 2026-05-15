@@ -17,7 +17,16 @@ def generate_report(
     results: list[dict],
     report_path: Path,
 ) -> str:
-    """Compute all metrics and write a markdown report. Returns the report text."""
+    """Compute all metrics and write a markdown evaluation report.
+
+    Args:
+        questions: The eval questions that were run.
+        results: Per-question result dicts from the runner (same order as questions).
+        report_path: Path to write the markdown report to.
+
+    Returns:
+        The full report text as a string.
+    """
     rows = []
     total_retrieval_found = 0
     total_retrieval_total = 0

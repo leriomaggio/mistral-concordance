@@ -33,7 +33,17 @@ class Settings(BaseModel):
         return self.project_root / "eval"
 
     def get_jurisdiction(self, key: str) -> JurisdictionConfig:
-        """Look up a jurisdiction's Library and agent config by key."""
+        """Look up a jurisdiction's Library and agent config by key.
+
+        Args:
+            key: Jurisdiction identifier (e.g. "nice-uk", "has-france").
+
+        Returns:
+            JurisdictionConfig with library_id and agent_id.
+
+        Raises:
+            ValueError: If the key is not in the configured jurisdictions.
+        """
         if key not in self.jurisdictions:
             raise ValueError(
                 f"Unknown jurisdiction '{key}'. "
@@ -58,7 +68,12 @@ def _find_project_root() -> Path:
 
 
 def get_settings() -> Settings:
-    """Build Settings from environment variables and .env file."""
+    """Build Settings from environment variables and .env file.
+
+    Returns:
+        Fully resolved Settings with project root, API key, model name,
+        and per-jurisdiction Library/agent configuration.
+    """
     raw = os.environ.get("JURISDICTIONS_CONFIG", "{}")
     jurisdictions = {
         k: JurisdictionConfig(**v) for k, v in json.loads(raw).items()

@@ -31,7 +31,15 @@ class ClinicalGuidelineWorkflow(InteractiveWorkflow):
 
     @workflows.workflow.entrypoint
     async def run(self, query: ClinicalQuery) -> WorkflowResult:
-        """Run the full concordance pipeline for the given clinical query."""
+        """Run the full concordance pipeline for the given clinical query.
+
+        Args:
+            query: Clinical query with question text, jurisdictions, and eval_mode flag.
+
+        Returns:
+            WorkflowResult with per-jurisdiction results, concordance assessment,
+            and clinician review status.
+        """
         jurisdiction_results: list[JurisdictionResult] = []
 
         for jurisdiction in query.jurisdictions:
