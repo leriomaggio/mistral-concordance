@@ -1,0 +1,56 @@
+{
+  "question_id": "q17_has_etp_role_in_t2dm_management",
+  "question_text": "What does HAS recommend regarding the role of therapeutic patient education (ETP) in the management of adults with type 2 diabetes?",
+  "jurisdictions": [
+    "HAS"
+  ],
+  "expected_concordance": "not_applicable",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "What does HAS recommend regarding the role of therapeutic patient education (ETP) in the management of adults with type 2 diabetes?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines on the role of therapeutic patient education (ETP) in the management of adults with type 2 diabetes:**",
+          "---",
+          "**From *HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025*:**",
+          "1. **Objectives of ETP (Section 4.4.1):**\n   *\"L\u2019\u00e9ducation th\u00e9rapeutique est compl\u00e9mentaire de la strat\u00e9gie th\u00e9rapeutique. Elle s\u2019inscrit dans le parcours de soins du patient et a pour objectif de le rendre plus autonome en facilitant son adh\u00e9sion aux traitements prescrits et en am\u00e9liorant sa qualit\u00e9 de vie.\"*\n   *\"Elle conf\u00e8re un r\u00f4le actif au patient en d\u00e9veloppant (en lien avec son entourage) des comp\u00e9tences d\u2019autogestion de sa maladie, des comp\u00e9tences d\u2019autosoins pour r\u00e9aliser lui-m\u00eame les gestes li\u00e9s aux soins et \u00e0 la pr\u00e9vention des complications \u00e9vitables, et des comp\u00e9tences d\u2019adaptation \u00e0 la maladie et \u00e0 ses cons\u00e9quences sur la vie quotidienne.\"*",
+          "2. **Implementation and Timing (Section 4.4.2):**\n   *\"Elle peut \u00eatre propos\u00e9e d\u00e8s l\u2019annonce du diagnostic ou \u00e0 tout autre moment de l\u2019\u00e9volution de la maladie en fonction des besoins \u00e9ducatifs du patient et de son acceptation.\"*\n   *\"L\u2019ETP s\u2019appuie sur les quatre \u00e9tapes suivantes :*\n   - *\u00c9valuer les besoins \u00e9ducatifs avec le patient (diagnostic \u00e9ducatif, bilan \u00e9ducatif partag\u00e9).*\n   - *Identifier avec le patient les objectifs \u00e9ducatifs et d\u00e9finir un programme personnalis\u00e9 d\u2019ETP (comp\u00e9tences \u00e0 acqu\u00e9rir, priorit\u00e9s d\u2019apprentissage).*\n   - *Planifier et mettre en \u0153uvre les s\u00e9ances d\u2019ETP (individuelles, collectives, ou en alternance).*\n   - *R\u00e9aliser une \u00e9valuation des comp\u00e9tences acquises et proposer un suivi \u00e9ducatif adapt\u00e9.\"*",
+          "3. **Integration in Care Pathways (Section 4.4.3):**\n   *\"Proposer une ETP au patient (et \u00e0 son entourage) permettant l\u2019acquisition des comp\u00e9tences suivantes :*\n   - *R\u00e9aliser l\u2019autosurveillance glyc\u00e9mique.*\n   - *Adapter son alimentation et son activit\u00e9 physique.*\n   - *G\u00e9rer les situations d\u2019urgence (ex. hypoglyc\u00e9mie).*\n   - *Pr\u00e9venir les complications (ex. soins des pieds, sant\u00e9 bucco-dentaire).\"*",
+          "*\"Refaire le point avec le patient : l\u2019inviter \u00e0 s\u2019exprimer, l\u2019interroger sur ses difficult\u00e9s d\u2019observance et \u00e9valuer les besoins de renforcement en ETP.\"*",
+          "4. **Role of Peer Support and Multidisciplinary Teams:**\n   *\"La formation \u2018B\u00e9n\u00e9vole patient expert\u2019 permet aux participants de d\u00e9velopper leurs comp\u00e9tences pour accompagner les personnes vivant avec le diab\u00e8te, dans le cadre de l\u2019ETP aux c\u00f4t\u00e9s des professionnels.\"*\n   *\"Proposer au patient de se rapprocher de programmes d\u2019accompagnement existants (ex. service Sophia, associations agr\u00e9\u00e9es, r\u00e9seaux diab\u00e8te).\"*",
+          "---",
+          "**From *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024*:**",
+          "1. **Recommendations (Grade C/AE):**\n   | **Grade** | **Recommendation** |\n   |----------|-------------------|\n   | **AE**   | *Il est recommand\u00e9 que la prise en charge \u00e9ducative soit globale et int\u00e8gre toutes ses composantes (autogestion, adaptation, autosoins).* |\n   | **C**    | *Favoriser l\u2019acc\u00e8s \u00e0 une \u00e9ducation structur\u00e9e d\u00e8s le diagnostic, personnalis\u00e9e et port\u00e9e par une \u00e9quipe multidisciplinaire.* |\n   | **C**    | *L\u2019ETP am\u00e9liore la qualit\u00e9 de vie, l\u2019auto-efficacit\u00e9 et l\u2019\u00e9quilibre glyc\u00e9mique en associant programmes nutritionnels et activit\u00e9 physique.* |\n   | **AE**   | *Les programmes structur\u00e9s d\u2019ETP et une posture \u00e9ducative cr\u00e9ent une alliance th\u00e9rapeutique fondamentale pour obtenir des r\u00e9sultats.* |\n   | **AE**   | *L\u2019\u00e9quipe en charge de l\u2019ETP doit s\u2019adapter au mode de vie, aux habitudes et aux facteurs culturels/socio-\u00e9conomiques du patient.* |",
+          "2. **Pedagogical Approach:**\n   *\"Les modifications progressives et durables des habitudes de vie s\u2019appuient sur une d\u00e9marche p\u00e9dagogique (ETP), mise en \u0153uvre par des professionnels form\u00e9s. Les comp\u00e9tences d\u2019am\u00e9lioration des habitudes de vie et d\u2019adaptation sont indissociables et n\u00e9cessitent un accompagnement pour gagner en autonomie.\"*\n   *\"Une ETP permet aux patients d\u2019acqu\u00e9rir, renforcer et maintenir des comp\u00e9tences d\u2019autosoins et d\u2019adaptation, compl\u00e9mentaires de la strat\u00e9gie th\u00e9rapeutique.\"*",
+          "3. **Addressing Inequalities:**\n   *\"Il existe des in\u00e9galit\u00e9s d\u2019acc\u00e8s \u00e0 l\u2019ETP ; le d\u00e9ploiement de programmes pris en charge par l\u2019assurance maladie devrait \u00eatre favoris\u00e9 pour inclure les plus pr\u00e9caires.\"*",
+          "---\n**Source Documents:**\n- *HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025* ([has_has-gps-dt2-2025.pdf](cf858e93-ef75-453d-b58a-5362ef745d70)).\n- *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024* ([has_has-rbp-dt2-2024.pdf](5ba1b0ef-6318-4a3d-84b0-93729ee45fd1))."
+        ],
+        "summary": "According to the HAS guidelines, therapeutic patient education (ETP) plays a crucial role in the management of adults with type 2 diabetes. It is complementary to the therapeutic strategy and aims to make patients more autonomous by facilitating their adherence to prescribed treatments and improving their quality of life. ETP involves the development of self-management skills for the disease, self-care skills to perform self-care tasks, and adaptation skills to cope with the disease and its impact on daily life. ETP can be proposed from the time of diagnosis or at any stage of the disease, depending on the patient's educational needs and acceptance. It is implemented through four stages: evaluating educational needs, identifying and defining educational objectives and a personalized ETP program, planning and implementing ETP sessions, and evaluating acquired competencies and proposing appropriate follow-up. ETP is integrated into care pathways to help patients perform self-monitoring of blood glucose, adapt their diet and physical activity, manage emergency situations, and prevent complications. The guidelines recommend a comprehensive, personalized, and multidisciplinary approach to ETP, and they emphasize the importance of adapting to the patient's lifestyle, habits, and cultural/socio-economic factors. Structured ETP programs and a therapeutic approach are considered fundamental for achieving results.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "high",
+      "reasoning": "The HAS guidelines consistently emphasize the critical role of therapeutic patient education (ETP) in managing type 2 diabetes, highlighting its complementary nature to therapeutic strategies and its aim to enhance patient autonomy and quality of life. The guidelines detail the stages of ETP implementation and stress the importance of a personalized, multidisciplinary approach that adapts to the patient's lifestyle and socio-economic factors.",
+      "key_agreements": [
+        "ETP is crucial in managing type 2 diabetes and complements therapeutic strategies.",
+        "ETP aims to increase patient autonomy and improve quality of life.",
+        "ETP involves developing self-management, self-care, and adaptation skills.",
+        "ETP can be initiated at any stage of the disease based on patient needs.",
+        "ETP is implemented through four stages: evaluating needs, defining objectives, planning sessions, and evaluating competencies.",
+        "ETP is integrated into care pathways for self-monitoring, diet, physical activity, emergency management, and complication prevention.",
+        "A comprehensive, personalized, and multidisciplinary approach to ETP is recommended.",
+        "ETP should adapt to the patient's lifestyle, habits, and cultural/socio-economic factors.",
+        "Structured ETP programs and a therapeutic approach are fundamental for achieving results."
+      ],
+      "key_differences": []
+    },
+    "clinician_review_required": false,
+    "clinician_approved": null,
+    "clinician_notes": ""
+  },
+  "elapsed_seconds": 44.2
+}

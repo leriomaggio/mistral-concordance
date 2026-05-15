@@ -1,0 +1,73 @@
+{
+  "question_id": "q14_structured_patient_education_at_diagnosis",
+  "question_text": "Is structured patient education / therapeutic patient education recommended for adults with type 2 diabetes at the time of diagnosis?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "high",
+  "difficulty": "easy",
+  "workflow_result": {
+    "query": "Is structured patient education / therapeutic patient education recommended for adults with type 2 diabetes at the time of diagnosis?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Type 2 diabetes in adults: management (NG28)**",
+          "**1.2 Structured education programmes**",
+          "1.2.1 Offer structured education to adults with type 2 diabetes and their family members or carers (as appropriate) at the time of diagnosis, with annual reinforcement and review. Explain to people that structured education is an integral part of diabetes care. **[2009]**",
+          "---",
+          "1.2.2 Ensure that any structured education programme for adults with type 2 diabetes:",
+          "- is evidence-based, and suits the needs of the person\n- has specific aims and learning objectives, and supports the person and their family members and carers to develop attitudes, beliefs, knowledge and skills to self-manage diabetes\n- has a structured curriculum that is theory driven, evidence-based and resource-effective, has supporting materials and is written down\n- is delivered by trained educators who:\n  - have an understanding of educational theory appropriate to the age and needs of the person\n  - are trained and competent to deliver the principles and content of the programme\n- is quality assured, and reviewed by trained, competent, independent assessors who measure it against criteria that ensure consistency\n- has outcomes that are audited regularly. **[2015]**",
+          "---\n1.2.3 Ensure that education programmes for adults with type 2 diabetes provide the necessary resources to support the educators, and that educators are properly trained and given time to develop and maintain their skills. **[2009]**",
+          "---\n1.2.4 Offer adults with type 2 diabetes group education programmes as the preferred option. Provide an alternative of equal standard for people who are unable or prefer not to take part in group education. **[2009]**",
+          "---\n1.2.5 Ensure that education programmes for adults with type 2 diabetes meet the cultural, linguistic, cognitive and literacy needs of people in the local area. **[2009]**",
+          "---\n1.2.6 Ensure that all members of the diabetes healthcare team are familiar with the education programmes available locally for adults with type 2 diabetes, and that these programmes are integrated with the rest of the care pathway. **[2009]**",
+          "---\n1.2.7 Ensure that adults with type 2 diabetes and their family members and carers (as appropriate) have the opportunity to contribute to the design and provision of local education programmes for adults with type 2 diabetes. **[2009]**"
+        ],
+        "summary": "Yes, structured patient education is recommended for adults with type 2 diabetes at the time of diagnosis, with annual reinforcement and review. This education should be evidence-based, tailored to the individual's needs, and delivered by trained educators. Group education is the preferred option, but alternatives of equal standard should be provided for those unable or preferring not to participate in group settings. The education program should be culturally, linguistically, and literacy-sensitive, and integrated with the overall care pathway. Patients and their families or carers should also have the opportunity to contribute to the design and provision of these programs.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines on therapeutic patient education (ETP) for adults with type 2 diabetes at diagnosis:**",
+          "1. **HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025**\n   - *\"Elle peut \u00eatre propos\u00e9e d\u00e8s l\u2019annonce du diagnostic ou \u00e0 tout autre moment de l\u2019\u00e9volution de la maladie en fonction des besoins \u00e9ducatifs du patient et de son acceptation.\"*",
+          "2. **HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024**\n   - *\"Il faut favoriser l\u2019acc\u00e8s \u00e0 une \u00e9ducation structur\u00e9e d\u00e8s le diagnostic, personnalis\u00e9e, port\u00e9e par une \u00e9quipe multidisciplinaire afin que le patient vivant avec un DT2 puisse acqu\u00e9rir des comp\u00e9tences d\u2019autogestion de sa maladie, comp\u00e9tences qu\u2019il faudra v\u00e9rifier et renforcer au cours du suivi.\"* **(Grade C, Recommandation R.41)**."
+        ],
+        "summary": "Yes, structured patient education or therapeutic patient education is recommended for adults with type 2 diabetes at the time of diagnosis, according to the HAS guidelines. This education should be personalized, accessible, and led by a multidisciplinary team. The goal is to help the patient acquire self-management skills for their diabetes, which will need to be verified and reinforced during follow-up. This recommendation is supported by a Grade C recommendation (R.41).",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**gba_gba-dmp-dm2-2022.pdf (G-BA, 2022, S. 19):**",
+          "> Jede Patientin und jeder Patient mit Diabetes mellitus Typ 2 soll Zugang zu einem strukturierten, evaluierten, zielgruppenspezifischen und publizierten Schulungs- und Behandlungsprogramm erhalten."
+        ],
+        "summary": "Yes, structured patient education/therapeutic patient education is recommended for adults with type 2 diabetes at the time of diagnosis, according to the clinical guideline excerpts provided. The guideline suggests that every patient with type 2 diabetes should have access to a structured, evaluated, patient-specific, and published educational and treatment program.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "high",
+      "reasoning": "All three jurisdictions (NICE-UK, HAS-France, and IQWiG-Germany) agree that structured patient education or therapeutic patient education is recommended for adults with type 2 diabetes at the time of diagnosis. They all emphasize the importance of personalized, accessible, and evidence-based education programs. The guidelines also highlight the need for reinforcement and review of the education provided.",
+      "key_agreements": [
+        "Structured patient education is recommended at the time of diagnosis.",
+        "Education should be personalized and tailored to individual needs.",
+        "Education programs should be evidence-based and accessible.",
+        "Reinforcement and review of education are necessary."
+      ],
+      "key_differences": [
+        "NICE specifically mentions the preference for group education with alternatives for those who cannot participate.",
+        "HAS emphasizes the role of a multidisciplinary team in delivering education.",
+        "IQWiG highlights the importance of the education program being published and evaluated."
+      ]
+    },
+    "clinician_review_required": false,
+    "clinician_approved": null,
+    "clinician_notes": ""
+  },
+  "elapsed_seconds": 43.9
+}

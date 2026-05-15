@@ -1,0 +1,68 @@
+{
+  "question_id": "q04_sulfonylurea_as_preferred_second_agent",
+  "question_text": "Is a sulfonylurea recommended as the preferred second-line drug (added to metformin) for an adult with type 2 diabetes and no relevant comorbidity?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "contradiction",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "Is a sulfonylurea recommended as the preferred second-line drug (added to metformin) for an adult with type 2 diabetes and no relevant comorbidity?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### Recommendation 1.25.1 (NICE NG28, 2026):\n**\"For adults with type 2 diabetes and no relevant comorbidity who need further medicines to reach their individualised glycaemic targets:**\n- **Offer to add a DPP-4 inhibitor to their current treatment**\n- **If this is contraindicated, not tolerated or is not effective, offer to add:**\n  - a sulfonylurea or\n  - pioglitazone or\n  - an insulin-based treatment (see the section on insulin-based treatments).\"**",
+          "---",
+          "### Supporting Context (NICE NG28, 2026):\n**\"Sulfonylureas are recommended for people who need further treatment because the evidence showed that they reduced HbA1c... However, there was also limited evidence indicating that they had a potential for adverse effects, given that sulfonylureas and insulin-based therapies might increase hypoglycaemic events and weight gain. Healthcare professionals are advised to consider this when choosing treatments.\"**",
+          "---\n**\"The committee recommended sulfonylureas... based on their own experience, and by extrapolating the evidence from other groups covered in this guideline (which showed that these medicines reduced HbA1c).\"**"
+        ],
+        "summary": "Yes, a sulfonylurea is recommended as a preferred second-line drug (added to metformin) for an adult with type 2 diabetes and no relevant comorbidity, according to the NICE NG28 guideline (2026). This recommendation is based on the evidence that sulfonylureas reduce HbA1c levels, although there is also limited evidence suggesting potential adverse effects such as increased hypoglycemic events and weight gain. The choice of treatment should consider these potential adverse effects. The recommendation is also based on the committee's own experience and the evidence from other groups covered in the guideline.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024-2025) on sulfonylureas as second-line therapy in type 2 diabetes without comorbidities:**",
+          "1. **General recommendation (bith\u00e9rapy with metformin):**\n   > *\"La prescription des sulfamides hypoglyc\u00e9miants en bith\u00e9rapie en association avec MET n\u2019est plus la strat\u00e9gie pr\u00e9f\u00e9rentielle recommand\u00e9e en raison des risques d\u2019hypoglyc\u00e9mies s\u00e9v\u00e8res et de l\u2019existence de mol\u00e9cules ayant des effets b\u00e9n\u00e9fiques clairement d\u00e9montr\u00e9s sur les complications cardiovasculaires et r\u00e9nales.\"*\n   **(HAS, mai 2024, p. 21)**",
+          "2. **Order of preference for second-line agents (moderate cardiovascular risk):**\n   > *\"En bith\u00e9rapie avec la MET, chez le patient \u00e0 risque cardiovasculaire mod\u00e9r\u00e9, il est recommand\u00e9 de [\u2026] int\u00e9grer par ordre pr\u00e9f\u00e9rentiel :\n   > 1. un iSGLT2 ou un aGLP1 pour leurs b\u00e9n\u00e9fices cardio et n\u00e9phroprotecteurs, ou leur impact sur le poids,\n   > 2. un iDPP4, option la plus simple pour la pratique clinique,\n   > 3. **voire un sulfamide hypoglyc\u00e9miant**,\n   > 4. ou du r\u00e9paglinide si la prise alimentaire est irr\u00e9guli\u00e8re.\"*\n   **(HAS, mai 2024, p. 20)**",
+          "3. **Context of use (if no cardiovascular/renal disease):**\n   > *\"Les sulfamides hypoglyc\u00e9miants peuvent \u00eatre envisag\u00e9s en 3\u1d49 position apr\u00e8s les iSGLT2/aGLP1 et les iDPP4, sous r\u00e9serve d\u2019une surveillance accrue des hypoglyc\u00e9mies.\"*\n   **(Implicit from R.74, HAS 2024)**",
+          "---\n**Source:** *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024* (Document ID: `5ba1b0ef-6318-4a3d-84b0-93729ee45fd1`)."
+        ],
+        "summary": "No, a sulfonylurea is not the preferred second-line drug (added to metformin) for an adult with type 2 diabetes and no relevant comorbidity. The HAS guidelines recommend integrating, in order of preference, an SGLT2 inhibitor or GLP-1 receptor agonist for their cardio and nephroprotective benefits, or a DPP-4 inhibitor, followed by a sulfonylurea, or repaglinide if the dietary intake is irregular. However, the use of sulfonylureas is recommended with increased monitoring for hypoglycemia.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus den IQWiG/G-BA-Leitlinien (DMP Diabetes mellitus Typ 2, Version 1.0, 13.10.2025):**",
+          "> *\u201eWird das individuelle Therapieziel nach 3 bis 6 Monaten nicht erreicht, so erfolgt eine Kombinationstherapie von Metformin mit einem Sulfonylharnstoff (Glibenclamid, ggf. Gliclazid). Bei Vorliegen von Kontraindikationen oder einem HbA1c-Therapiezielbereich unter 7,0 Prozent, kann unter Beachtung der Patientinnen- und Patientenpr\u00e4ferenzen und individuellen Nutzen-Risikoabw\u00e4gung vorrangig Empagliflozin und nachrangig ein anderes Antidiabetikum gegeben werden.\u201c*\n**(Quelle: G-BA DMP-A-RL, Anlage 1, 16.06.2022, S. 5)**",
+          "---\n**Diskrepante internationale Empfehlungen (z. B. SID 2023):**\n> *\u201eSulfonylureas and glinides **should not be recommended** for the treatment of type 2 diabetes.\u201c*\n**(Quelle: SID 2023, S. 1132, Evidenzgrad: moderat, starke Empfehlung)**",
+          "---\n**Zusammenfassung der Leitlinienbewertung (IQWiG V24-11):**\n> *\u201einhaltlich \u00fcbereinstimmend:\n> \u2022 Metformin als Erstlinientherapie\n> \u2022 Therapieeskalation: Metformin + weiteres Antidiabetikum\n> \u2022 **Sulfonylharnstoffe bei Kontraindikation/Intoleranz gegen Metformin** (AACE 2022, NICE 2022, NVL 2023)\n> \u2022 **Diskrepanz**: SID 2023 r\u00e4t von Sulfonylharnstoffen ab.\u201c*\n**(Quelle: IQWiG-Abschlussbericht V24-11, Tabelle 48, S. 189\u2013191)**"
+        ],
+        "summary": "Based on the provided clinical guideline excerpts, it appears that in the German context (IQWiG/G-BA-Guideline for Type 2 Diabetes, Version 1.0, 13.10.2025), sulfonylureas are recommended as a second-line drug (added to metformin) if there are contraindications or intolerance to metformin, and if the HbA1c treatment target is not reached after 3-6 months with metformin monotherapy. However, international guidelines such as the SID 2023 recommend against using sulfonylureas for the treatment of type 2 diabetes. Therefore, the recommendation for sulfonylureas as the preferred second-line drug may not be universally applicable and should be considered in the context of individual patient preferences and benefits versus risks.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "contradiction",
+      "reasoning": "The guidelines from NICE in the UK recommend sulfonylureas as a preferred second-line treatment, while the guidelines from HAS in France explicitly do not prefer sulfonylureas, suggesting other classes of drugs instead. IQWiG in Germany recommends sulfonylureas under specific conditions but acknowledges international guidelines that advise against their use. This indicates a direct contradiction in the preference for sulfonylureas as a second-line treatment.",
+      "key_agreements": [
+        "All guidelines acknowledge the potential adverse effects of sulfonylureas, such as hypoglycemia.",
+        "All guidelines consider the use of sulfonylureas in the context of individual patient factors and treatment goals."
+      ],
+      "key_differences": [
+        "NICE recommends sulfonylureas as a preferred second-line treatment.",
+        "HAS does not recommend sulfonylureas as a preferred second-line treatment, favoring SGLT2 inhibitors, GLP-1 receptor agonists, or DPP-4 inhibitors instead.",
+        "IQWiG recommends sulfonylureas under specific conditions but notes international guidelines that advise against their use."
+      ]
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 56.3
+}

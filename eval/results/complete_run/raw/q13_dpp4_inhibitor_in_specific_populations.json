@@ -1,0 +1,74 @@
+{
+  "question_id": "q13_dpp4_inhibitor_in_specific_populations",
+  "question_text": "Is a DPP-4 inhibitor recommended for an adult with type 2 diabetes and heart failure, or for an adult with type 2 diabetes and chronic kidney disease who needs further medicines?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "contradiction",
+  "difficulty": "hard",
+  "workflow_result": {
+    "query": "Is a DPP-4 inhibitor recommended for an adult with type 2 diabetes and heart failure, or for an adult with type 2 diabetes and chronic kidney disease who needs further medicines?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### **Heart Failure (Any Ejection Fraction)**\n**Recommendation 1.26.1 (NG28, 2026):**\n> *\"For adults with type 2 diabetes and heart failure who need further medicines to reach their individualised glycaemic targets:*\n> *- offer to add a **DPP-4 inhibitor** to their current treatment*\n> *- if this is contraindicated, not tolerated or not effective, offer to add:*\n>   *- a sulfonylurea or*\n>   *- an insulin-based treatment.\"*",
+          "**Rationale:**\n> *\"Evidence was available for individual population groups: people with heart failure, chronic kidney disease and at higher risk of developing cardiovascular disease. The evidence for all groups showed similar results, that **DPP-4 inhibitors were effective at reducing HbA1c and relatively safe**. Based on this evidence, and their own clinical and lived experience, the committee recommended that a **DPP-4 inhibitor should be the first choice for people with heart failure who need further medicines**.\"*",
+          "---",
+          "### **Chronic Kidney Disease (CKD)**\n**Recommendation 1.30.1 (NG28, 2026):**\n> *\"For adults with type 2 diabetes and chronic kidney disease who need further medicines to reach their individualised glycaemic targets:*\n> *- **consider adding a DPP-4 inhibitor***\n> *- if they are already taking a DPP-4 inhibitor or if a DPP-4 inhibitor is contraindicated, not tolerated or not effective, consider adding:*\n>   *- pioglitazone or*\n>   *- a sulfonylurea (if their eGFR is above 30 ml/min/1.73 m\u00b2) or*\n>   *- an insulin-based treatment.\"*",
+          "**Rationale (eGFR-Specific):**\n- **eGFR 20\u201330 ml/min/1.73 m\u00b2:**\n  > *\"Adding a **DPP-4 inhibitor was recommended**, because it is effective at reducing HbA1c and relatively safe for people with an eGFR between 20 ml/min/1.73 m\u00b2 and 30 ml/min/1.73 m\u00b2.\"*",
+          "- **eGFR < 20 ml/min/1.73 m\u00b2:**\n  > *\"**DPP-4 inhibitors are effective at reducing HbA1c and have fewer adverse effects than other comparable options**.\"*",
+          "---\n**Source:** *NICE NG28 (2026) \u2013 Type 2 Diabetes in Adults: Management* [[View Full Guideline](bdd45470-46f6-4b55-947f-b6026ecbe95d)]."
+        ],
+        "summary": "Yes, a DPP-4 inhibitor is recommended for both adults with type 2 diabetes and heart failure who need further medicines to reach their individualized glycaemic targets, and for adults with type 2 diabetes and chronic kidney disease who need further medicines, provided that it is not contraindicated, not tolerated, or not effective. In the case of chronic kidney disease, the recommendation is more nuanced, with a DPP-4 inhibitor being the first choice for those with heart failure, and still a consideration for others, especially when the eGFR is between 20 ml/min/1.73 m\u00b2 and 30 ml/min/1.73 m\u00b2. In cases where the eGFR is below 20 ml/min/1.73 m\u00b2, DPP-4 inhibitors remain effective and relatively safe compared to other options.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Pour un adulte avec diab\u00e8te de type 2 et insuffisance cardiaque :**",
+          "- *\"Tout patient DT2 et ayant une insuffisance cardiaque doit b\u00e9n\u00e9ficier d\u2019un iSGLT2 en l\u2019absence de contre-indication ou de mauvaise tol\u00e9rance et quel que soit le taux d\u2019HbA1c pour diminuer la mortalit\u00e9 et le risque d\u2019hospitalisation pour insuffisance cardiaque. En cas d\u2019intol\u00e9rance ou de contre-indication, les aGLP-1 sont une alternative aux iSGLT2 en association avec la metformine, mais doivent \u00eatre \u00e9vit\u00e9s en cas d\u2019insuffisance cardiaque instable ou d\u2019hospitalisation pour insuffisance cardiaque.\"* **(has_has-gps-dt2-2025, p. 55)**",
+          "- *\"La sitagliptine peut \u00eatre utilis\u00e9e en cas d\u2019insuffisance cardiaque si n\u00e9cessaire pour am\u00e9liorer le contr\u00f4le glyc\u00e9mique car les donn\u00e9es ne montrent pas de surrisque d\u2019hospitalisation pour insuffisance cardiaque associ\u00e9 \u00e0 cette mol\u00e9cule.\"* **(has_has-rbp-dt2-2024, p. 31)**",
+          "---",
+          "**Pour un adulte avec diab\u00e8te de type 2 et maladie r\u00e9nale chronique (insuffisance r\u00e9nale chronique) :**",
+          "- *\"En pr\u00e9sence d\u2019une maladie r\u00e9nale chronique chez un patient sous traitement optimal (IEC/ARAII), il est recommand\u00e9 de prescrire ou au moins d\u2019envisager, si le d\u00e9bit de filtration glom\u00e9rulaire le permet, la prescription d\u2019un iSGLT2, ind\u00e9pendamment de l\u2019HbA1c et des autres TMH, quitte \u00e0 r\u00e9duire les autres hypoglyc\u00e9miants pour pr\u00e9venir le risque d\u2019hypoglyc\u00e9mie si besoin.\"* **(has_has-rbp-dt2-2024, p. 32)**",
+          "- *\"En pr\u00e9sence d\u2019une maladie r\u00e9nale chronique chez un patient sous traitement optimal (IEC/ARAII) et d\u2019\u00e9chec ou intol\u00e9rance \u00e0 un iSGLT2, il peut \u00eatre propos\u00e9 de privil\u00e9gier un arGLP1 comme TMH, ind\u00e9pendamment de l\u2019HbA1c et des autres traitements normoglyc\u00e9miants, quitte \u00e0 r\u00e9duire les autres hypoglyc\u00e9miants pour pr\u00e9venir le risque d\u2019hypoglyc\u00e9mie si besoin.\"* **(has_has-rbp-dt2-2024, p. 32)**",
+          "- *\"En cas d\u2019intol\u00e9rance ou de contre-indication \u00e0 la metformine, il est recommand\u00e9 de prescrire une des autres alternatives possibles adapt\u00e9e aux autres param\u00e8tres du patient (statut cardiovasculaire, r\u00e9nal, cardiaque, \u00e2ge, etc.) et selon ordre de pr\u00e9f\u00e9rence : iSGLT2 ou un aGLP1 pour leurs effets cardio et n\u00e9phroprotecteurs, ou leur impact pond\u00e9ral ; iDPP4, option la plus simple pour la pratique clinique en l\u2019absence d\u2019insuffisance cardiaque, de maladie cardiovasculaire art\u00e9rioscl\u00e9reuse \u00e9tablie, de n\u00e9phropathie diab\u00e9tique ou d\u2019un haut risque cardiovasculaire.\"* **(has_has-rbp-dt2-2024, p. 19)**"
+        ],
+        "summary": "A DPP-4 inhibitor is recommended for an adult with type 2 diabetes and chronic kidney disease who needs further medicines, especially if there is no history of heart failure, cardiovascular disease, or established heart disease. In the absence of these conditions, a DPP-4 inhibitor is a suitable option, often preferred over other hypoglycemic agents due to its simpler use in clinical practice and potential benefits for weight management and renal protection. However, in the presence of heart failure or unstable cardiac conditions, SGLT2 inhibitors or GLP-1 receptor agonists may be more appropriate due to their additional cardio-protective effects.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**4.4.4.4 Antidiabetika ohne gesicherte g\u00fcnstige Beeinflussung klinischer Endpunkte (V1.5.4):**\n- *\u201eDPP-4-Inhibitoren (Dipeptidyl-Peptidase-4-Inhibitoren, Gliptine)\u201c* werden in der aktuellen DMP-A-RL unter den Antidiabetika **ohne gesicherte g\u00fcnstige Beeinflussung klinischer Endpunkte** aufgef\u00fchrt.\n- Es wurden *\u201ekeine zur DMP-A-RL inhaltlich diskrepanten Empfehlungen\u201c* identifiziert, die DPP-4-Hemmer f\u00fcr die spezifischen Patientengruppen (Herzinsuffizienz oder chronische Nierenkrankheit) bevorzugen.",
+          "---\n**4.4.4.2.3 Patient:innen mit Herzinsuffizienz (LVEF < 40 %):**\n- Die DMP-A-RL empfiehlt **prim\u00e4r SGLT2-Inhibitoren** (Dapagliflozin/Empagliflozin) in Kombination mit Metformin.\n- DPP-4-Hemmer werden **nicht** als bevorzugte Option genannt.",
+          "---\n**Chronische Nierenkrankheit (eGFR < 45 ml/min oder AKR > 30 mg/g):**\n- In den Leitlinien (z. B. *VADoD 2023*) wird bei Kontraindikation f\u00fcr SGLT2-Hemmer ein **GLP-1-RA mit nachgewiesener Nierenprotektion** empfohlen.\n- DPP-4-Hemmer werden **nicht** als priorisierte Alternative genannt.",
+          "---\n**Zusammenfassung der Evidenzlage:**\nDPP-4-Hemmer gelten in den analysierten Leitlinien **nicht** als Mittel der ersten Wahl f\u00fcr Patient:innen mit Typ-2-Diabetes und:\n- Herzinsuffizienz (mit oder ohne reduzierter Ejektionsfraktion),\n- chronischer Nierenkrankheit.",
+          "*(Quelle: IQWiG-Abschlussbericht V24-11, DMP Diabetes mellitus Typ 2, 13.10.2025)*"
+        ],
+        "summary": "No, according to the provided clinical guidelines, DPP-4 inhibitors are not recommended as a first-line treatment for adults with type 2 diabetes and heart failure (with or without reduced ejection fraction) or for adults with type 2 diabetes and chronic kidney disease who require additional medication. Instead, SGLT2 inhibitors are preferred for heart failure patients, and GLP-1 receptor agonists with proven renal protection are recommended for chronic kidney disease patients when SGLT2 inhibitors are contraindicated.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "While there is some agreement on the use of DPP-4 inhibitors for adults with type 2 diabetes and chronic kidney disease, there are notable differences in the recommendations for those with heart failure. NICE (UK) recommends DPP-4 inhibitors for both conditions, albeit with nuances, while HAS (France) prefers other options in the presence of heart failure. IQWiG (Germany) does not recommend DPP-4 inhibitors as a first-line treatment for either condition, favoring SGLT2 inhibitors and GLP-1 receptor agonists instead.",
+      "key_agreements": [
+        "DPP-4 inhibitors are considered for adults with type 2 diabetes and chronic kidney disease who need further medicines."
+      ],
+      "key_differences": [
+        "NICE (UK) recommends DPP-4 inhibitors for adults with type 2 diabetes and heart failure, while HAS (France) and IQWiG (Germany) prefer other treatments for this group.",
+        "IQWiG (Germany) does not recommend DPP-4 inhibitors as a first-line treatment for either condition, unlike NICE (UK) and HAS (France).",
+        "HAS (France) and IQWiG (Germany) emphasize the use of SGLT2 inhibitors or GLP-1 receptor agonists for their cardio-protective effects in heart failure patients."
+      ]
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 65.5
+}

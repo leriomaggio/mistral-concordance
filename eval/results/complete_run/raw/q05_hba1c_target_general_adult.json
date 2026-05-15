@@ -1,0 +1,68 @@
+{
+  "question_id": "q05_hba1c_target_general_adult",
+  "question_text": "What HbA1c target is recommended for a general adult with type 2 diabetes who has no relevant comorbidity and is on glucose-lowering therapy?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "partial",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "What HbA1c target is recommended for a general adult with type 2 diabetes who has no relevant comorbidity and is on glucose-lowering therapy?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Excerpt from NICE NG28 (2026, amended 2026):**",
+          "> **\"1.5.7 For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia (see the section on initial medicines), support them to aim for an HbA1c level of 48 mmol/mol (6.5%). For adults on a medicine associated with hypoglycaemia, support them to aim for an HbA1c level of 53 mmol/mol (7.0%).\"**"
+        ],
+        "summary": "The recommended HbA1c target for a general adult with type 2 diabetes who is on glucose-lowering therapy and is at risk of hypoglycaemia, according to the NICE NG28 (2026, amended 2026), is 53 mmol/mol (7.0%).",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024-2025) on HbA1c targets for adults with type 2 diabetes without relevant comorbidities:**",
+          "---",
+          "**Source:** *has_has-rbp-dt2-2024.pdf* (May 2024, p. 41)\n**Table: Objectifs glyc\u00e9miques cibles selon le profil du patient**",
+          "| **Profil du patient**                          | **HbA1c cible** |\n|-----------------------------------------------|-----------------|\n| **Cas g\u00e9n\u00e9ral** \u2013 La plupart des patients avec DT2 | **\u2264 7 %**       |",
+          "---",
+          "**Source:** *has_has-gps-dt2-2025.pdf* (June 2025, p. 88)\n**Table: Objectifs glyc\u00e9miques cibles selon le profil du patient DT2**",
+          "| **Profil du patient**                          | **HbA1c cible** |\n|-----------------------------------------------|-----------------|\n| **Cas g\u00e9n\u00e9ral** \u2013 La plupart des patients avec DT2 | **\u2264 7 %**       |",
+          "---"
+        ],
+        "summary": "The HAS guidelines for adults with type 2 diabetes without relevant comorbidities recommend a HbA1c target of \u2264 7% (\u2264 52.2 mmol/mol) for those on glucose-lowering therapy, as stated consistently in the guidelines from May 2024 and June 2025.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus den IQWiG/G-BA-Leitlinien (Stand 16.06.2022, DMP-A-RL, Anlage 1):**",
+          "> *\u201eDas Ziel der antihyperglyk\u00e4mischen Therapie, gemessen am HbA1c-Bereich, ist individuell festzulegen. Hierbei muss unter Ber\u00fccksichtigung der eingesetzten therapeutischen Ma\u00dfnahmen ein positives Verh\u00e4ltnis zwischen Nutzen (Risikoreduzierung von Komplikationen) und Schaden (insbesondere schwere Hypoglyk\u00e4mien) zu erwarten sein:\n>\n> - **Unter Ber\u00fccksichtigung der individuellen Therapieziele sind in der Regel Glukosewerte entsprechend einem HbA1c-Bereich von 6,5 % bis 7,5 % (48 mmol/mol bis 58 mmol/mol) anzustreben.** Worauf man in diesem Korridor abzielt, h\u00e4ngt unter anderem vom Alter und der Komorbidit\u00e4t der Patientin oder des Patienten ab.\n> - Eine Absenkung auf HbA1c-Werte unter 6,5 % (48 mmol/mol) kann insbesondere bei j\u00fcngeren Patientinnen und Patienten im fr\u00fchen Krankheitsverlauf erfolgen, so lange die Therapie mit lebensstilmodifizierenden Ma\u00dfnahmen oder/und Metformin durchgef\u00fchrt wird, da bei der Behandlung mit Metformin ein Nutzen in Bezug auf patientenrelevante Endpunkte belegt ist und kein erh\u00f6htes Risiko f\u00fcr bedeutende Nebenwirkungen (Hypoglyk\u00e4mien) besteht.\u201c*\n>\n> *(Quelle: gba_gba-dmp-dm2-2022.pdf, S. 3)*",
+          "---\n**Best\u00e4tigung im IQWiG-Abschlussbericht V24-11 (13.10.2025):**\n> *\u201eUnter Ber\u00fccksichtigung der individuellen Therapieziele sind in der Regel Glukosewerte entsprechend einem HbA1c-Bereich von 6,5 % bis 7,5 %, 48 mmol/mol bis 58 mmol/mol anzustreben.\u201c*\n>\n> *(Quelle: iqwig_iqwig-v24-11.pdf, S. 28)*"
+        ],
+        "summary": "The recommended HbA1c target for a general adult with type 2 diabetes who has no relevant comorbidity and is on glucose-lowering therapy, typically with metformin, is an HbA1c level between 6.5% (48 mmol/mol) and 7.5% (58 mmol/mol). However, the specific aim within this range may vary depending on factors such as the patient's age.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "While all jurisdictions agree on a general HbA1c target range for adults with type 2 diabetes on glucose-lowering therapy, there are notable differences in the specific targets. NICE and HAS provide precise targets, whereas IQWIG offers a broader range, allowing for more flexibility based on individual patient factors.",
+      "key_agreements": [
+        "All guidelines recommend an HbA1c target around 7% for general adults with type 2 diabetes on glucose-lowering therapy.",
+        "The guidelines acknowledge the importance of individualized care and considerations for patient-specific factors."
+      ],
+      "key_differences": [
+        "NICE recommends a specific target of 7.0% (53 mmol/mol).",
+        "HAS recommends a target of \u2264 7% (\u2264 52.2 mmol/mol).",
+        "IQWIG suggests a broader range between 6.5% (48 mmol/mol) and 7.5% (58 mmol/mol)."
+      ]
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 43.9
+}
