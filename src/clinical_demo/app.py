@@ -11,6 +11,8 @@ import streamlit as st
 from dotenv import load_dotenv
 from mistralai.client import Mistral
 
+from clinical_demo.telemetry import render_telemetry
+
 load_dotenv(override=True)
 
 WORKFLOW_NAME = "clinical-guideline-review"
@@ -266,6 +268,7 @@ if run_button:
         if final_status == "COMPLETED":
             status_ui.update(label="Workflow completed", state="complete")
             st.session_state["result"] = get_result(client, execution_id)
+            st.session_state["execution_id"] = execution_id
             st.session_state["waiting_for_review"] = False
 
         elif final_status == "WAITING_FOR_INPUT":
@@ -356,3 +359,8 @@ if st.session_state.get("result"):
             st.markdown(f"**Notes:** {notes}")
     else:
         st.markdown("**Clinician review:** Not required (high concordance)")
+
+    # Execution telemetry: collapsed by default, shown after every completed run.
+    if st.session_state.get("execution_id"):
+        st.divider()
+        render_telemetry(get_client(), st.session_state["execution_id"])
