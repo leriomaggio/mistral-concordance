@@ -110,6 +110,18 @@ Using the same model family to grade itself is circular evaluation. Deterministi
 
 See [EVAL.md](EVAL.md) for the full methodology and findings.
 
+## Reproducibility
+
+All LLM calls use `temperature=0.0` and a fixed `random_seed=42` to maximise reproducibility across eval runs. These values are centralised in `Settings` and configurable via `LLM_TEMPERATURE` and `LLM_RANDOM_SEED` environment variables.
+
+Three call sites are affected:
+
+1. **Retrieval** (`conversations.start`): temperature and seed passed via `CompletionArgs`.
+2. **Local summarisation** (`mlx_lm.generate`): temperature passed as `temp=0.0`; MLX random state seeded via `mx.random.seed()` before each generation call.
+3. **Concordance classification** (`chat.complete`): temperature and random_seed passed directly.
+
+Cloud-side determinism is not guaranteed even with these settings. Mistral's API may introduce variance from provider-side batching or routing. In practice, the same query produces the same concordance label on approximately 9 out of 10 runs. Local MLX inference is deterministic on the same hardware.
+
 ## Out of scope
 
 The following would be added for a production deployment:
