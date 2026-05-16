@@ -9,7 +9,9 @@ from mlx_lm import generate, load
 from mlx_lm.sample_utils import make_sampler
 
 from clinical_demo.models import (
+    DIMENSIONS,
     ConcordanceAssessment,
+    DimensionResult,
     JurisdictionResult,
     LocalGenerationResult,
     RetrievedContext,
@@ -130,16 +132,44 @@ async def generate_locally(
     )
 
 
+def _aggregate_dimensions(dimensions: dict[str, DimensionResult]) -> str:
+    """Stage B: deterministic aggregation of per-dimension assessments.
+
+    Aggregation rule:
+        all agree or not_applicable           -> high
+        any disagree                          -> contradiction
+        mix of agree / partial_agree / n/a    -> partial
+
+    Args:
+        dimensions: Dict mapping dimension name to DimensionResult.
+
+    Returns:
+        Concordance label: "high", "partial", or "contradiction".
+    """
+    assessments = [d.assessment for d in dimensions.values()]
+    if not assessments:
+        return "partial"
+    if any(a == "disagree" for a in assessments):
+        return "contradiction"
+    if all(a in ("agree", "not_applicable") for a in assessments):
+        return "high"
+    return "partial"
+
+
 @workflows.activity()
 async def assess_concordance(
     question: str,
     results: list[JurisdictionResult],
     settings: Settings = Depends(get_settings),
 ) -> ConcordanceAssessment:
-    """Cross-reference per-jurisdiction summaries using Mistral Medium 3.5.
+    """Two-stage concordance assessment.
 
-    Sends all summaries to the cloud model with a structured JSON output
-    schema and returns the parsed concordance assessment.
+    Stage A: LLM (Mistral Medium) produces per-dimension assessments across
+    five dimensions (drug_class, named_molecules, patient_stratification,
+    recommendation_strength, contraindications).
+
+    Stage B: Deterministic Python rule aggregates per-dimension assessments
+    into the final concordance label.
 
     Temperature and random_seed are set via settings for reproducibility.
     Cloud-side determinism is not guaranteed even with temperature=0 and
@@ -151,13 +181,15 @@ async def assess_concordance(
         settings: Injected application settings (provides model name and API key).
 
     Returns:
-        ConcordanceAssessment with score, reasoning, agreements, and differences.
+        ConcordanceAssessment with per-dimension results and aggregated score.
     """
     client = Mistral(api_key=settings.mistral_api_key)
 
     summaries_block = "\n\n".join(
         f"[{r.jurisdiction}]\n{r.summary}" for r in results
     )
+
+    dimensions_schema = ", ".join(f'"{d}"' for d in DIMENSIONS)
 
     response = client.chat.complete(
         model=settings.mistral_model,
@@ -169,20 +201,36 @@ async def assess_concordance(
                 "role": "system",
                 "content": (
                     "You are a clinical guideline analyst. You compare treatment "
-                    "recommendations across national guidelines and assess their "
-                    "concordance.\n\n"
+                    "recommendations across national guidelines.\n\n"
+                    "Assess concordance across five dimensions. For each dimension, "
+                    "assign one of: agree, partial_agree, disagree, not_applicable.\n\n"
+                    "Dimensions:\n"
+                    "- drug_class: do the guidelines recommend the same drug class(es) "
+                    "at this stage? Include sequencing (mono vs combo, line-of-therapy).\n"
+                    "- named_molecules: do they name the same specific molecules?\n"
+                    "- patient_stratification: do they use the same eligibility criteria "
+                    "(LVEF threshold, age, eGFR, BMI, etc.)?\n"
+                    "- recommendation_strength: are the recommendation strengths "
+                    "comparable (HAS grade A/B/C/AE, NICE offer/consider, G-BA soll/sollte/kann)?\n"
+                    "- contraindications: do they flag the same safety warnings "
+                    "and contraindications?\n\n"
                     "Respond with a JSON object matching this schema exactly:\n"
                     "{\n"
-                    '  "score": "high" | "partial" | "low" | "contradiction",\n'
-                    '  "reasoning": "one paragraph explaining the assessment",\n'
-                    '  "key_agreements": ["list of points where guidelines agree"],\n'
-                    '  "key_differences": ["list of points where guidelines differ"]\n'
+                    '  "dimensions": {\n'
+                    f"    // one entry per dimension: {dimensions_schema}\n"
+                    '    "<dimension_name>": {{\n'
+                    '      "assessment": "agree" | "partial_agree" | "disagree" | "not_applicable",\n'
+                    '      "reasoning": "one sentence explaining this dimension\'s assessment"\n'
+                    "    }}\n"
+                    "  },\n"
+                    '  "key_agreements": ["points where guidelines agree"],\n'
+                    '  "key_differences": ["points where guidelines differ"]\n'
                     "}\n\n"
-                    "Score definitions:\n"
-                    "- high: all jurisdictions substantially agree\n"
-                    "- partial: broad agreement with notable differences in detail\n"
-                    "- low: significant differences in recommendations\n"
-                    "- contradiction: directly conflicting recommendations"
+                    "Assessment definitions:\n"
+                    "- agree: all jurisdictions substantially align on this dimension\n"
+                    "- partial_agree: broad alignment with notable differences in detail\n"
+                    "- disagree: materially different positions on this dimension\n"
+                    "- not_applicable: this dimension is not relevant to the question"
                 ),
             },
             {
@@ -190,7 +238,7 @@ async def assess_concordance(
                 "content": (
                     f"Clinical question: {question}\n\n"
                     f"Per-jurisdiction summaries:\n\n{summaries_block}\n\n"
-                    "Assess the concordance across these jurisdictions."
+                    "Assess concordance across the five dimensions."
                 ),
             },
         ],
@@ -199,4 +247,26 @@ async def assess_concordance(
     raw = response.choices[0].message.content or "{}"
     parsed = json.loads(raw)
 
-    return ConcordanceAssessment(**parsed)
+    # Parse per-dimension results from Stage A
+    raw_dims = parsed.get("dimensions", {})
+    dimensions = {}
+    for dim_name in DIMENSIONS:
+        if dim_name in raw_dims:
+            d = raw_dims[dim_name]
+            dimensions[dim_name] = DimensionResult(
+                assessment=d.get("assessment", "not_applicable"),
+                reasoning=d.get("reasoning", ""),
+            )
+        else:
+            dimensions[dim_name] = DimensionResult(assessment="not_applicable")
+
+    # Stage B: deterministic aggregation
+    score = _aggregate_dimensions(dimensions)
+
+    return ConcordanceAssessment(
+        score=score,
+        reasoning=f"Aggregated from per-dimension assessments via deterministic rule.",
+        key_agreements=parsed.get("key_agreements", []),
+        key_differences=parsed.get("key_differences", []),
+        dimensions=dimensions,
+    )

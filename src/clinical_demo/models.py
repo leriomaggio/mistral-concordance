@@ -1,6 +1,18 @@
+"""Pydantic models for workflow inputs, outputs, and concordance assessment."""
+
 from typing import Literal
 
 from pydantic import BaseModel, Field
+
+DimensionAssessment = Literal["agree", "partial_agree", "disagree", "not_applicable"]
+
+DIMENSIONS = [
+    "drug_class",
+    "named_molecules",
+    "patient_stratification",
+    "recommendation_strength",
+    "contraindications",
+]
 
 
 class ClinicalQuery(BaseModel):
@@ -37,13 +49,30 @@ class JurisdictionResult(BaseModel):
     model_used: str
 
 
+class DimensionResult(BaseModel):
+    """Per-dimension concordance assessment from Stage A (LLM)."""
+
+    assessment: DimensionAssessment
+    reasoning: str = ""
+
+
 class ConcordanceAssessment(BaseModel):
-    """Cross-jurisdictional concordance analysis from Mistral Medium 3.5."""
+    """Cross-jurisdictional concordance analysis.
+
+    Stage A (LLM) produces per-dimension assessments. Stage B (deterministic
+    rule) aggregates them into the final score.
+
+    Aggregation rule:
+        all agree or not_applicable           -> high
+        any disagree                          -> contradiction
+        mix of agree / partial_agree / n/a    -> partial
+    """
 
     score: Literal["high", "partial", "low", "contradiction"]
     reasoning: str = Field(description="Why this score was assigned")
     key_agreements: list[str] = Field(default_factory=list)
     key_differences: list[str] = Field(default_factory=list)
+    dimensions: dict[str, DimensionResult] = Field(default_factory=dict)
 
 
 class ClinicianReview(BaseModel):
