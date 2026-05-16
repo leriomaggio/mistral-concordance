@@ -24,7 +24,11 @@ import httpx
 import streamlit as st
 from mistralai.client import Mistral
 
-STUDIO_EXECUTION_URL = "https://console.mistral.ai/workflows/executions/{execution_id}"
+STUDIO_EXECUTION_URL = (
+    "https://console.mistral.ai/build/workflows/{workflow_name}"
+    "?executionId={execution_id}"
+)
+WORKFLOW_NAME = "clinical-guideline-review"
 
 MAX_FETCH_ATTEMPTS = 2
 FETCH_RETRY_DELAY = 0.5
@@ -84,7 +88,10 @@ class ExecutionTelemetry:
     @property
     def studio_url(self) -> str:
         """URL to view this execution in Mistral AI Studio."""
-        return STUDIO_EXECUTION_URL.format(execution_id=self.execution_id)
+        return STUDIO_EXECUTION_URL.format(
+            workflow_name=WORKFLOW_NAME,
+            execution_id=self.execution_id,
+        )
 
 
 def _parse_timestamp(ts: str) -> datetime | None:
@@ -238,7 +245,10 @@ def render_telemetry(client: Mistral, execution_id: str) -> None:
         client: Mistral API client.
         execution_id: The workflow execution to display telemetry for.
     """
-    studio_url = STUDIO_EXECUTION_URL.format(execution_id=execution_id)
+    studio_url = STUDIO_EXECUTION_URL.format(
+        workflow_name=WORKFLOW_NAME,
+        execution_id=execution_id,
+    )
 
     try:
         telemetry = fetch_execution_telemetry(client, execution_id)

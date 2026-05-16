@@ -64,8 +64,9 @@ class TestExecutionTelemetry:
 
     def test_studio_url(self):
         t = ExecutionTelemetry(execution_id="test123")
-        assert "test123" in t.studio_url
-        assert "console.mistral.ai" in t.studio_url
+        assert "executionId=test123" in t.studio_url
+        assert "console.mistral.ai/build/workflows/" in t.studio_url
+        assert "clinical-guideline-review" in t.studio_url
 
 
 class TestParseTimestamp:
