@@ -6,6 +6,7 @@ Run with: uv run streamlit run src/clinical_demo/app.py
 import os
 import time
 
+import httpx
 import streamlit as st
 from dotenv import load_dotenv
 from mistralai.client import Mistral
@@ -31,11 +32,22 @@ CONCORDANCE_COLORS = {
 
 
 def get_client() -> Mistral:
+    """Create a Mistral API client from the environment."""
     return Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
 
 def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictions: list[str]) -> str:
-    """Start a workflow execution and return the execution ID."""
+    """Start a workflow execution and return the execution ID.
+
+    Args:
+        client: Mistral API client.
+        question: Free-text clinical question.
+        condition: Clinical condition identifier (e.g. "type-2-diabetes").
+        jurisdictions: List of jurisdiction keys to query.
+
+    Returns:
+        The execution ID string for the started workflow.
+    """
     response = client.workflows.execute_workflow(
         workflow_identifier=WORKFLOW_NAME,
         deployment_name=DEPLOYMENT_NAME,
@@ -49,9 +61,11 @@ def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictio
 
 
 def _fetch_history_events(execution_id: str) -> list[dict]:
-    """Fetch raw Temporal history events via the Mistral REST API."""
-    import httpx
+    """Fetch raw Temporal history events via the Mistral REST API.
 
+    Used by poll_with_progress to track activity starts and completions
+    and render per-jurisdiction progress messages in the Streamlit status widget.
+    """
     resp = httpx.get(
         f"https://api.mistral.ai/v1/workflows/executions/{execution_id}/history",
         headers={"Authorization": f"Bearer {os.environ['MISTRAL_API_KEY']}"},
@@ -63,13 +77,29 @@ def _fetch_history_events(execution_id: str) -> list[dict]:
 
 
 def poll_with_progress(client: Mistral, execution_id: str, status_container, jurisdictions: list[str]):
-    """Poll execution status and show high-level progress per jurisdiction."""
+    """Poll execution status and show high-level progress per jurisdiction.
+
+    Reads the Temporal execution history on each poll cycle to detect
+    activity starts and completions. Renders per-jurisdiction retrieval
+    messages and a concordance completion message.
+
+    Args:
+        client: Mistral API client.
+        execution_id: The workflow execution to monitor.
+        status_container: Streamlit container to write progress messages into.
+        jurisdictions: Ordered list of jurisdiction keys (used to label progress).
+
+    Returns:
+        Final status string: "COMPLETED", "FAILED", "TERMINATED",
+        "CANCELED", or "WAITING_FOR_INPUT".
+    """
     seen_event_ids: set[str] = set()
     scheduled_activities: dict[str, str] = {}  # eventId -> activity name
     retrieve_count = 0  # tracks which jurisdiction we're on
     shown_messages: set[str] = set()
 
     def show(msg: str):
+        """Write a progress message to the status container, deduplicating repeats."""
         if msg not in shown_messages:
             shown_messages.add(msg)
             status_container.write(msg)
@@ -130,7 +160,16 @@ def poll_with_progress(client: Mistral, execution_id: str, status_container, jur
 
 
 def get_pending_inputs(client: Mistral, execution_id: str):
-    """Query the workflow for pending HITL inputs."""
+    """Query the workflow for pending HITL inputs.
+
+    Args:
+        client: Mistral API client.
+        execution_id: The paused workflow execution.
+
+    Returns:
+        List of pending input dicts, each with a "task_id" and "input_schema".
+        Empty list if no inputs are pending.
+    """
     query_resp = client.workflows.executions.query_workflow_execution(
         execution_id=execution_id,
         name="__get_pending_inputs",
@@ -142,7 +181,15 @@ def get_pending_inputs(client: Mistral, execution_id: str):
 
 
 def submit_review(client: Mistral, execution_id: str, task_id: str, approved: bool, notes: str):
-    """Submit clinician review to resume the workflow."""
+    """Submit clinician review to resume the paused workflow.
+
+    Args:
+        client: Mistral API client.
+        execution_id: The paused workflow execution.
+        task_id: The pending input task ID from get_pending_inputs.
+        approved: Whether the clinician approved the concordance assessment.
+        notes: Free-text clinician notes.
+    """
     client.workflows.executions.update_workflow_execution(
         execution_id=execution_id,
         name="__submit_input",
@@ -154,14 +201,31 @@ def submit_review(client: Mistral, execution_id: str, task_id: str, approved: bo
 
 
 def get_result(client: Mistral, execution_id: str):
-    """Fetch the final workflow result."""
+    """Fetch the final workflow result.
+
+    Args:
+        client: Mistral API client.
+        execution_id: A completed workflow execution.
+
+    Returns:
+        The workflow result dict (matches WorkflowResult schema).
+    """
     execution = client.workflows.executions.get_workflow_execution(
         execution_id=execution_id
     )
     return execution.result
 
 
-# --- UI ---
+# ---------------------------------------------------------------------------
+# Streamlit UI layout
+#
+# The page has three sections:
+#   1. Sidebar: clinical question input, jurisdiction selector, run button.
+#   2. Main area (on run): triggers the workflow, shows live progress via
+#      history-event polling, handles HITL review if concordance is not high.
+#   3. Results display: concordance banner, per-jurisdiction tabs with
+#      summaries and retrieved chunks, clinician review status.
+# ---------------------------------------------------------------------------
 
 st.set_page_config(
     page_title="Clinical Guideline Navigator",
@@ -188,7 +252,7 @@ with st.sidebar:
     )
     run_button = st.button("Run Analysis", type="primary", disabled=not question or not selected)
 
-# Main area
+# Main area: trigger workflow, poll for progress, handle HITL or completion.
 if run_button:
     client = get_client()
 
@@ -214,7 +278,9 @@ if run_button:
             status_ui.update(label="Workflow failed", state="error")
             st.error("Workflow execution failed. Check the Executions tab for details.")
 
-# Display HITL review form
+# HITL review form: shown when concordance is partial or contradiction.
+# The clinician approves or rejects; the decision is sent back to the
+# paused workflow via update_workflow_execution.
 if st.session_state.get("waiting_for_review"):
     st.warning("Concordance requires clinician review. Please review and submit.")
 
@@ -240,7 +306,7 @@ if st.session_state.get("waiting_for_review"):
                 st.session_state["waiting_for_review"] = False
                 st.rerun()
 
-# Display results
+# Results display: concordance banner, per-jurisdiction tabs, review status.
 if st.session_state.get("result"):
     result = st.session_state["result"]
 

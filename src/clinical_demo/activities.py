@@ -1,7 +1,10 @@
+import json
 from datetime import timedelta
 
 import mistralai.workflows as workflows
+from mistralai.client import Mistral
 from mistralai.workflows import Depends
+from mlx_lm import generate, load
 
 from clinical_demo.models import (
     ConcordanceAssessment,
@@ -19,8 +22,6 @@ _mlx_tokenizer = None
 def _get_mlx_model():
     global _mlx_model, _mlx_tokenizer
     if _mlx_model is None:
-        from mlx_lm import load
-
         _mlx_model, _mlx_tokenizer = load(
             "mlx-community/Mistral-7B-Instruct-v0.3-4bit"
         )
@@ -37,9 +38,16 @@ async def retrieve_from_library(
 
     Uses the conversations API which handles DocumentLibraryTool execution
     automatically and returns the final answer in a single round-trip.
-    """
-    from mistralai.client import Mistral
 
+    Args:
+        question: The clinical question to search for.
+        jurisdiction: Jurisdiction key (e.g. "nice-uk"). Resolved to Library/agent
+            config via settings.
+        settings: Injected application settings.
+
+    Returns:
+        RetrievedContext with the extracted text chunks and the source Library ID.
+    """
     jur = settings.get_jurisdiction(jurisdiction)
     client = Mistral(api_key=settings.mistral_api_key)
 
@@ -70,9 +78,15 @@ async def retrieve_from_library(
 async def generate_locally(
     question: str, context_chunks: list[str]
 ) -> LocalGenerationResult:
-    """Generate a one-paragraph summary using local Mistral 7B via MLX."""
-    from mlx_lm import generate
+    """Generate a one-paragraph summary using local Mistral 7B via MLX.
 
+    Args:
+        question: The clinical question being answered.
+        context_chunks: Retrieved guideline text chunks to summarise.
+
+    Returns:
+        LocalGenerationResult with the summary text and model identifier.
+    """
     model, tokenizer = _get_mlx_model()
 
     context = "\n\n".join(context_chunks)
@@ -105,13 +119,17 @@ async def assess_concordance(
 ) -> ConcordanceAssessment:
     """Cross-reference per-jurisdiction summaries using Mistral Medium 3.5.
 
-    Returns a concordance score (high/partial/low/contradiction) with
-    reasoning, key agreements, and key differences.
+    Sends all summaries to the cloud model with a structured JSON output
+    schema and returns the parsed concordance assessment.
+
+    Args:
+        question: The original clinical question.
+        results: Per-jurisdiction summaries to cross-reference.
+        settings: Injected application settings (provides model name and API key).
+
+    Returns:
+        ConcordanceAssessment with score, reasoning, agreements, and differences.
     """
-    import json
-
-    from mistralai.client import Mistral
-
     client = Mistral(api_key=settings.mistral_api_key)
 
     summaries_block = "\n\n".join(

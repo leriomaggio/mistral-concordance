@@ -1,10 +1,11 @@
 """Deterministic evaluation metrics. No LLM-as-judge."""
 
-import re
 import os
-from collections import defaultdict
+import re
 
-from clinical_demo.eval.loader import EvalQuestion, ExpectedKeyPoint
+from mistralai.client import Mistral
+
+from clinical_demo.eval.loader import EvalQuestion
 
 # q15 IQWiG tolerance: accept either §1.3.3 or §1.5.2.1
 Q15_IQWIG_ALT_SECTIONS = {"§1.3.3", "§1.5.2.1"}
@@ -44,7 +45,6 @@ def _contains_quote(chunks: list[str], quote: str) -> tuple[bool, str | None]:
 def _embedding_similarity(quote: str, chunks: list[str], threshold: float = 0.85) -> tuple[bool, str | None]:
     """Fallback: check cosine similarity via Mistral embeddings API."""
     try:
-        from mistralai.client import Mistral
         client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
         all_texts = [quote] + chunks
@@ -74,11 +74,17 @@ def compute_retrieval_recall(
 ) -> dict:
     """Compute retrieval recall per jurisdiction and overall.
 
-    Returns {
-        "per_jurisdiction": {"NICE": {"found": N, "total": M, "misses": [...]}, ...},
-        "overall_found": N,
-        "overall_total": M,
-    }
+    For each expected key point, checks whether any retrieved chunk contains
+    the verbatim quote (normalised substring match), falling back to embedding
+    similarity (cosine >= 0.85) if no substring match is found.
+
+    Args:
+        question: The eval question with expected key points.
+        result: The workflow result dict containing jurisdiction_results.
+
+    Returns:
+        Dict with "per_jurisdiction" (found, total, misses per jurisdiction),
+        "overall_found", and "overall_total".
     """
     jurisdiction_results = result.get("workflow_result", {}).get("jurisdiction_results", [])
 
@@ -107,7 +113,7 @@ def compute_retrieval_recall(
             quote = kp.citation.quote
 
             # Special case: not_addressed_explicitly — accept §1.5.9 retrieval
-            if kp.citation.presence == "not_addressed_explicitly":
+            if kp.presence == "not_addressed_explicitly":
                 section_ref = kp.citation.section
                 section_found = any(
                     section_ref.lower() in _normalize(c) for c in chunks
@@ -167,7 +173,17 @@ def compute_citation_faithfulness(
 ) -> dict:
     """Check whether summary sentences are supported by retrieved chunks.
 
-    Returns {"per_jurisdiction": {"NICE": {"supported": N, "total": M}, ...}, ...}
+    Splits each summary into sentences, extracts substantive tokens and
+    numbers, and checks overlap against the retrieved chunks. A sentence
+    is supported if at least 50% of its extracted terms appear in the chunks.
+
+    Args:
+        question: The eval question (used for jurisdiction mapping).
+        result: The workflow result dict containing jurisdiction_results.
+
+    Returns:
+        Dict with "per_jurisdiction" (supported, total per jurisdiction),
+        "overall_supported", and "overall_total".
     """
     jurisdiction_results = result.get("workflow_result", {}).get("jurisdiction_results", [])
     jur_map = {"NICE": "nice-uk", "HAS": "has-france", "IQWIG": "iqwig-germany"}
@@ -238,7 +254,13 @@ def compute_concordance_accuracy(
 ) -> dict | None:
     """Exact match between predicted and expected concordance label.
 
-    Returns None for not_applicable questions.
+    Args:
+        question: The eval question with the expected concordance label.
+        result: The workflow result dict containing the concordance assessment.
+
+    Returns:
+        Dict with "expected", "predicted", and "correct" fields.
+        None if expected_concordance is "not_applicable".
     """
     if question.expected_concordance == "not_applicable":
         return None

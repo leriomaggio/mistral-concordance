@@ -1,14 +1,18 @@
 [project]
-name = "clinical-demo"
+name = "concordance"
 version = "0.1.0"
-description = "Mistral Workflows clinical guideline navigation demo"
+description = "Cross-jurisdictional clinical guideline disagreement detection, built on Mistral AI Studio."
 readme = "README.md"
+license = "MIT"
 requires-python = ">=3.12,<3.15"
+authors = [
+    { name = "Valerio Maggio", email = "valeriomaggio@gmail.com" },
+]
 dependencies = [
     "mistralai-workflows[mistralai]>=3.4.0",
     "mlx-lm>=0.22.0",
     "python-dotenv>=1.0.0",
-    "pyyaml>=6.0.3",
+    "pyyaml>=6.0",
     "streamlit>=1.57.0",
 ]
 
@@ -17,6 +21,7 @@ worker = "clinical_demo.worker:main"
 
 [tool.uv]
 dev-dependencies = [
+    "pytest>=9.0.3",
     "ruff>=0.11.0",
 ]
 
