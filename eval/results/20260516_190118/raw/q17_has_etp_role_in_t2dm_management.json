@@ -1,0 +1,68 @@
+{
+  "question_id": "q17_has_etp_role_in_t2dm_management",
+  "question_text": "What does HAS recommend regarding the role of therapeutic patient education (ETP) in the management of adults with type 2 diabetes?",
+  "jurisdictions": [
+    "HAS"
+  ],
+  "expected_concordance": "not_applicable",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "What does HAS recommend regarding the role of therapeutic patient education (ETP) in the management of adults with type 2 diabetes?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS Guidelines on the Role of Therapeutic Patient Education (ETP) in Type 2 Diabetes Management:**",
+          "---",
+          "**From *HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025*:**",
+          "1. **Objectives of ETP (Section 4.4.1):**\n   > *\"L\u2019\u00e9ducation th\u00e9rapeutique est compl\u00e9mentaire de la strat\u00e9gie th\u00e9rapeutique. Elle s\u2019inscrit dans le parcours de soins du patient et a pour objectif de le rendre plus autonome en facilitant son adh\u00e9sion aux traitements prescrits et en am\u00e9liorant sa qualit\u00e9 de vie (L. 1161-1 du CSP). Elle conf\u00e8re un r\u00f4le actif au patient en d\u00e9veloppant (en lien avec son entourage) des comp\u00e9tences d\u2019autogestion de sa maladie, des comp\u00e9tences d\u2019autosoins pour r\u00e9aliser lui-m\u00eame les gestes li\u00e9s aux soins et \u00e0 la pr\u00e9vention des complications \u00e9vitables, et des comp\u00e9tences d\u2019adaptation \u00e0 la maladie et \u00e0 ses cons\u00e9quences sur la vie quotidienne.\"*",
+          "2. **Implementation of ETP (Section 4.4.2):**\n   > *\"Elle peut \u00eatre propos\u00e9e d\u00e8s l\u2019annonce du diagnostic ou \u00e0 tout autre moment de l\u2019\u00e9volution de la maladie en fonction des besoins \u00e9ducatifs du patient et de son acceptation. Quels que soient les professionnels qui la d\u00e9livrent, l\u2019ETP s\u2019appuie sur les quatre \u00e9tapes suivantes :*\n   - **\u00c9valuer les besoins \u00e9ducatifs avec le patient** (diagnostic \u00e9ducatif, bilan \u00e9ducatif partag\u00e9).\n   - **Identifier avec le patient les objectifs \u00e9ducatifs** et d\u00e9finir un programme personnalis\u00e9 d\u2019ETP avec des priorit\u00e9s d\u2019apprentissage.\n   - **Planifier et mettre en \u0153uvre les s\u00e9ances d\u2019ETP** (individuelles, collectives, ou en alternance).\n   - **R\u00e9aliser une \u00e9valuation des comp\u00e9tences acquises** et proposer un suivi \u00e9ducatif adapt\u00e9.\"",
+          "3. **Key Competencies Developed Through ETP:**\n   > *\"Les th\u00e8mes indicatifs pour l\u2019ETP incluent l\u2019autosurveillance glyc\u00e9mique, la gestion de l\u2019activit\u00e9 physique, l\u2019alimentation, la pr\u00e9vention des complications (ex. : sant\u00e9 des pieds, signes d\u2019AVC/SCA), et l\u2019adaptation psychosociale. Un document d\u2019accompagnement pour les patients est propos\u00e9 en annexe (Annexe 5).\"*",
+          "4. **Organizational Modalities (Section 4.4.3):**\n   > *\"L\u2019ETP doit \u00eatre structur\u00e9e, personnalis\u00e9e, et port\u00e9e par une \u00e9quipe pluridisciplinaire. Les technologies (ex. : t\u00e9l\u00e9sant\u00e9) peuvent compl\u00e9ter les s\u00e9ances en pr\u00e9sentiel. L\u2019alliance th\u00e9rapeutique avec le patient est fondamentale pour obtenir des r\u00e9sultats durables.\"*",
+          "5. **Role of Peer Support:**\n   > *\"La formation des b\u00e9n\u00e9voles 'patients experts' permet d\u2019accompagner les personnes vivant avec un diab\u00e8te, en partenariat avec les professionnels de sant\u00e9, pour renforcer l\u2019autonomie et l\u2019engagement dans les programmes d\u2019ETP.\"*",
+          "---",
+          "**From *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024*:**",
+          "1. **Recommendations on ETP (Grade C/AE):**\n   > *\"| GRADE | Recommandation |\n   | --- | --- |\n   | **AE** | **R.39**: Il est recommand\u00e9 que la prise en charge \u00e9ducative soit globale et int\u00e8gre toutes ses composantes (autogestion, adaptation, autosoins). |\n   | **C** | **R.40**: Favoriser le d\u00e9ploiement de programmes d\u2019ETP accessibles, notamment pour les populations pr\u00e9caires. |\n   | **C** | **R.41**: Proposer une \u00e9ducation structur\u00e9e **d\u00e8s le diagnostic**, personnalis\u00e9e et port\u00e9e par une \u00e9quipe multidisciplinaire, pour acqu\u00e9rir des comp\u00e9tences d\u2019autogestion (nutrition, activit\u00e9 physique, pr\u00e9vention des complications). |\n   | **C** | **R.42**: L\u2019ETP am\u00e9liore la qualit\u00e9 de vie, l\u2019auto-efficacit\u00e9, et l\u2019\u00e9quilibre glyc\u00e9mique en associant programmes nutritionnels et activit\u00e9 physique. |\n   | **AE** | **R.43**: Les programmes structur\u00e9s d\u2019ETP et une posture \u00e9ducative cr\u00e9ent une alliance th\u00e9rapeutique essentielle pour obtenir des r\u00e9sultats. |\n   | **AE** | **R.44**: L\u2019\u00e9quipe doit s\u2019adapter au mode de vie, aux habitudes culturelles et socio-\u00e9conomiques du patient pour favoriser cette alliance.*\"",
+          "2. **Pedagogical Approach:**\n   > *\"Les modifications durables des habitudes de vie s\u2019appuient sur une d\u00e9marche p\u00e9dagogique (ETP), mise en \u0153uvre par des professionnels form\u00e9s. Les comp\u00e9tences d\u2019am\u00e9lioration des habitudes de vie (nutrition, activit\u00e9 physique) et d\u2019adaptation psychosociale sont indissociables et n\u00e9cessitent un accompagnement progressif vers l\u2019autonomie.\"*",
+          "3. **Addressing Inequalities:**\n   > *\"Il existe des in\u00e9galit\u00e9s d\u2019acc\u00e8s \u00e0 l\u2019ETP selon les territoires. Les programmes doivent \u00eatre adapt\u00e9s pour inclure les populations les plus pr\u00e9caires (grade C).\"*",
+          "---\n**Source Documents:**\n- *HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025* ([has_has-gps-dt2-2025.pdf](cf858e93-ef75-453d-b58a-5362ef745d70))\n- *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024* ([has_has-rbp-dt2-2024.pdf](5ba1b0ef-6318-4a3d-84b0-93729ee45fd1))"
+        ],
+        "summary": "According to the HAS guidelines, therapeutic patient education (ETP) plays a complementary role in the management of adults with type 2 diabetes, aiming to make patients more autonomous by facilitating their adherence to prescribed treatments and improving their quality of life. ETP should be offered from the diagnosis and throughout the disease progression, based on the patient's educational needs and acceptance. It involves evaluating educational needs, identifying and prioritizing educational objectives, planning and implementing educational sessions, and assessing acquired competencies. Key competencies developed through ETP include self-monitoring of blood glucose, physical activity management, nutrition, prevention of avoidable complications, and psychosocial adaptation. ETP should be structured, personalized, and led by a multidisciplinary team. Peer support from trained patient experts can also reinforce patient autonomy and engagement in ETP programs. ETP is recommended to be integrated into the overall care strategy, with a focus on addressing inequalities in access to ETP for vulnerable populations.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "high",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [],
+      "key_differences": [],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "not_applicable",
+          "reasoning": "The question pertains to therapeutic patient education, not drug classes."
+        },
+        "named_molecules": {
+          "assessment": "not_applicable",
+          "reasoning": "The question does not involve specific drug molecules."
+        },
+        "patient_stratification": {
+          "assessment": "not_applicable",
+          "reasoning": "The question focuses on the role of ETP across all patients with type 2 diabetes."
+        },
+        "recommendation_strength": {
+          "assessment": "not_applicable",
+          "reasoning": "The summary does not provide a specific recommendation strength."
+        },
+        "contraindications": {
+          "assessment": "not_applicable",
+          "reasoning": "The question does not address contraindications."
+        }
+      }
+    },
+    "clinician_review_required": false,
+    "clinician_approved": null,
+    "clinician_notes": ""
+  },
+  "elapsed_seconds": 43.9
+}

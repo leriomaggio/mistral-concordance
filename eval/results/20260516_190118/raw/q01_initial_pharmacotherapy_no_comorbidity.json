@@ -1,0 +1,88 @@
+{
+  "question_id": "q01_initial_pharmacotherapy_no_comorbidity",
+  "question_text": "What initial pharmacotherapy is recommended for an adult with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidity who newly requires drug treatment?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "contradiction",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "What initial pharmacotherapy is recommended for an adult with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidity who newly requires drug treatment?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### **Initial pharmacotherapy for adults with type 2 diabetes and no relevant comorbidities (no cardiovascular, renal, or heart-failure comorbidity):**",
+          "**Recommendations 1.13.1 and 1.13.2 (NICE NG28, 2026):**\n- **\"Offer modified-release metformin and an SGLT-2 inhibitor as the standard initial treatment.\"**\n- **\"If metformin is contraindicated or not tolerated, offer monotherapy with an SGLT-2 inhibitor.\"**",
+          "**Rationale:**\n- *\"The committee agreed that combining metformin with an SGLT-2 inhibitor is the most clinically effective therapy option, and that this should be the standard initial treatment for people with no relevant comorbidities.\"*\n- *\"Modified-release metformin is preferred over standard-release due to similar efficacy, better gastrointestinal tolerability, and potential for improved adherence.\"*"
+        ],
+        "summary": "The recommended initial pharmacotherapy for an adult with type 2 diabetes and no relevant comorbidities (no cardiovascular, renal, or heart-failure comorbidity) who newly requires drug treatment is a combination of modified-release metformin and an SGLT-2 inhibitor. This is based on the NICE NG28 guideline from 2026, which suggests that this combination is the most clinically effective therapy option and should be the standard initial treatment for such patients. If metformin is contraindicated or not tolerated, monotherapy with an SGLT-2 inhibitor is offered as an alternative. The preference for modified-release metformin over standard-release is due to similar efficacy, better gastrointestinal tolerability, and potential for improved adherence.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024-2025) on initial pharmacotherapy for adults with type 2 diabetes without cardiovascular, renal, or heart-failure comorbidities:**",
+          "1. **General recommendation (monotherapy):**\n   *\"En l\u2019absence de signes cliniques (syndrome polyuro-polydipsique, amaigrissement), d\u2019hyperglyc\u00e9mie s\u00e9v\u00e8re ou autres situations particuli\u00e8res, le traitement est d\u00e9but\u00e9 par une monoth\u00e9rapie (grade C).\"*\n   *\"La metformine reste \u00e0 ce jour le traitement recommand\u00e9 en 1\u02b3\u1d49 intention en raison de son anciennet\u00e9, de son faible co\u00fbt, de son profil de tol\u00e9rance ainsi que de ses effets sur l\u2019HbA1c (grade C).\"*\n   *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, p. 19)*",
+          "2. **Context of use:**\n   *\"La prise en charge m\u00e9dicamenteuse est propos\u00e9e quand la mise en place des MTMV [mesures th\u00e9rapeutiques non m\u00e9dicamenteuses] n\u2019a pas permis d\u2019atteindre les objectifs d\u00e9finis initialement avec le malade et en tenant compte du statut cardiovasculaire et r\u00e9nal du malade.\"*\n   *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, p. 16)*",
+          "3. **No cardiovascular/renal comorbidity:**\n   The guidelines emphasize that **iSGLT2 or aGLP-1** (with proven CV/renal benefits) are prioritized *only if such comorbidities exist*. For patients **without** these comorbidities, **metformin remains the first-line recommendation** unless contraindicated.",
+          "---\n*Note: Excerpts are verbatim from the HAS guidelines (2024-2025).* For full context, refer to the source documents."
+        ],
+        "summary": "For an adult with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidities who newly requires drug treatment, the initial pharmacotherapy recommended is metformin, as it remains the first-line treatment due to its longstanding use, low cost, good tolerance profile, and effects on HbA1c. This recommendation is based on the HAS guidelines (2024-2025) and is subject to the absence of clinical signs, severe hyperglycemia, or special situations. However, if the patient has cardiovascular or renal comorbidities, iSGLT2 or aGLP-1 with proven CV/renal benefits may be prioritized.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus den IQWiG/G-BA-Leitlinien (DMP-Anforderungen-Richtlinie, Stand 16.06.2022, und IQWiG-Abschlussbericht V24-11, 13.10.2025):**",
+          "---",
+          "**\u201eBei diesen Patientinnen und Patienten sollte, wenn eine medikament\u00f6se Prim\u00e4rtherapie erforderlich ist, eine Monotherapie mit Metformin begonnen werden. Sulfonylharnstoffe (Glibenclamid, Gliclazid) k\u00f6nnen als Alternative bei Unvertr\u00e4glichkeiten gegen\u00fcber Metformin eingesetzt werden. Eine \u00dcberlegenheit f\u00fcr Insulin als Ersttherapie gegen\u00fcber diesen oralen Antidiabetika in Monotherapie ist nicht belegt. Bei hohem Ausgangsglukose- und HbA1c-Wert und erforderlicher starker Wirkung kann auch im Rahmen der Ersttherapie der Einsatz von Insulin notwendig sein.\u201c**",
+          "---\n*Quelle: G-BA DMP-A-RL (2022), Abschnitt **1.5.2.1**, und IQWiG V24-11 (2025), Abschnitt **4.4.4.2.1**.*"
+        ],
+        "summary": "For an adult with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidities who newly requires drug treatment, the recommended initial pharmacotherapy, if a medication-based primary therapy is necessary, is a monotherapy with Metformin. Sulfonylureas like Glibenclamide or Gliclazide can be used as alternatives if there is intolerance to Metformin. The use of insulin as the first therapy over these oral antidiabetics in monotherapy is not supported by evidence of superiority. However, in cases of high initial glucose and HbA1c levels and the need for strong efficacy, the use of insulin may be necessary even in the initial therapy phase.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "Metformin is the recommended initial pharmacotherapy.",
+        "Guidelines address adults with type 2 diabetes without relevant cardiovascular, renal, or heart-failure comorbidities."
+      ],
+      "key_differences": [
+        "NICE recommends a combination of modified-release metformin and an SGLT-2 inhibitor, while others recommend metformin monotherapy.",
+        "Specific molecules beyond metformin are not consistently named across all guidelines."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "partial_agree",
+          "reasoning": "All guidelines recommend metformin as initial therapy, but NICE suggests combination therapy with SGLT-2 inhibitors while others recommend metformin monotherapy."
+        },
+        "named_molecules": {
+          "assessment": "partial_agree",
+          "reasoning": "Metformin is consistently named, but NICE specifies modified-release metformin and includes SGLT-2 inhibitors, while others do not specify particular molecules beyond metformin."
+        },
+        "patient_stratification": {
+          "assessment": "agree",
+          "reasoning": "All guidelines address adults with type 2 diabetes without relevant cardiovascular, renal, or heart-failure comorbidities."
+        },
+        "recommendation_strength": {
+          "assessment": "agree",
+          "reasoning": "All guidelines strongly recommend metformin as the initial pharmacotherapy."
+        },
+        "contraindications": {
+          "assessment": "partial_agree",
+          "reasoning": "Contraindications for metformin are implied but not explicitly stated in all guidelines."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 56.7
+}

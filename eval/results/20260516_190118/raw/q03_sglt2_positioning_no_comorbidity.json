@@ -1,0 +1,95 @@
+{
+  "question_id": "q03_sglt2_positioning_no_comorbidity",
+  "question_text": "At what point in the management algorithm is an SGLT-2 inhibitor introduced for an adult with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidity?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "contradiction",
+  "difficulty": "hard",
+  "workflow_result": {
+    "query": "At what point in the management algorithm is an SGLT-2 inhibitor introduced for an adult with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidity?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Excerpt from NICE NG28 (2026) on SGLT-2 inhibitor introduction for adults with type 2 diabetes and no relevant comorbidities:**",
+          "*\"Taking the evidence into account, the committee agreed that combining metformin with an SGLT-2 inhibitor is the most clinically effective therapy option, and that this should be the **standard initial treatment for people with no relevant comorbidities**.\"*",
+          "*\"This population includes people likely to be 41 to 59 years old, who have no cardiovascular risk factors other than type 2 diabetes (who would otherwise be identified to have a QRISK score below 10%).\"* **[nice_ng28.pdf, p. 77]**"
+        ],
+        "summary": "According to the NICE NG28 (2026) clinical guideline, an SGLT-2 inhibitor should be introduced as the standard initial treatment for adults with type 2 diabetes and no relevant comorbidities, such as cardiovascular risk factors, renal issues, or heart failure. This recommendation is applicable to individuals aged 41 to 59 years old who have a QRISK score below 10%. This suggests that an SGLT-2 inhibitor is introduced early in the management algorithm for this specific group of patients.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS Guidelines (2024\u20132025) on SGLT-2 Inhibitor Introduction in T2D Without Cardiovascular/Renal Comorbidities:**",
+          "---",
+          "**1. General Context (Bith\u00e9rapie with Metformin in Primary Prevention):**\n> *\"En bith\u00e9rapie avec la MET, en pr\u00e9vention primaire chez le patient \u00e0 risque cardiovasculaire mod\u00e9r\u00e9*\n> *(No specific recommendation for SGLT-2 inhibitors in patients **without** cardiovascular/renal comorbidities or heart failure; focus shifts to high-risk or secondary prevention groups.)*\n> *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, p. 32)*",
+          "---",
+          "**2. Primary Prevention in High-Risk Patients (Obese or Metabolic Liver Disease):**\n> *\"|  B | R.70 | Avec un **moins fort niveau de preuve**, en association avec la MET (\u00e0 dose maximale tol\u00e9r\u00e9e et sauf CI), l\u2019ajout d\u2019un **iSGLT2** ou d\u2019un **aGLP1** est recommand\u00e9 **chez les patients en pr\u00e9vention primaire \u00e0 haut niveau de risque cardiovasculaire** (grade B).*\n> *|  C | R.71 | [...] l\u2019ajout de **aGLP1** \u00e0 dose antidiab\u00e9tique, **si pr\u00e9sence d\u2019ob\u00e9sit\u00e9 (IMC \u2265 30 kg/m\u00b2)** (grade C).*\n> *|  C | R.73 | La pr\u00e9sence d\u2019une **maladie h\u00e9patique m\u00e9tabolique (NASH, NAFLD)** ou d\u2019une **ob\u00e9sit\u00e9 s\u00e9v\u00e8re** pourrait orienter pr\u00e9f\u00e9rentiellement vers un **aGLP1** (grade C).\"*\n> *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique \u2022 mai 2024, p. 32)*",
+          "---\n**Key Observation:**\n- **No explicit recommendation** for routine SGLT-2 inhibitor use in T2D patients **without** cardiovascular/renal comorbidities or heart failure in *primary prevention with moderate risk*.\n- SGLT-2 inhibitors (or GLP-1 agonists) are **prioritized only in high-risk primary prevention** (e.g., obesity, NAFLD/NASH) or **secondary prevention** (established CVD/renal disease).\n- For moderate-risk patients without comorbidities, **other agents** (e.g., DPP-4 inhibitors, sulfamides\u2014though deprioritized) may be considered after metformin, based on individualized assessment.",
+          "---\n**Source Documents:**\n- *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024* (Pages 20\u201321, 31\u201332).\n- *HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025* (Page 28)."
+        ],
+        "summary": "In the management algorithm outlined in the HAS Guidelines (2024-2025), an SGLT-2 inhibitor is not recommended for routine use in adults with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidities in primary prevention with moderate risk. SGLT-2 inhibitors or GLP-1 agonists are prioritized only in high-risk primary prevention (e.g., obesity, NAFLD/NASH) or secondary prevention (established CVD/renal disease). For moderate-risk patients without comorbidities, other agents may be considered after metformin, based on individualized assessment.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Relevante Ausz\u00fcge aus den IQWiG/G-BA-Leitlinien (V24-11, 2025) zum Einf\u00fchrungzeitpunkt von SGLT-2-Hemmern bei Erwachsenen mit Typ-2-Diabetes *ohne* kardiovaskul\u00e4re, renale oder Herzinsuffizienz-Komorbidit\u00e4ten:**",
+          "---",
+          "**1. NICE 2022 (Seite 19, Tabelle 57 \u2013 V1.5.2.X \u2013 K2):**\n> *\u201eAdding an SGLT2 inhibitor at any stage after first-line treatment has been started*\n> **1.7.16** For adults with type 2 diabetes at any stage after they have started first-line treatment:\n> [...]\n> **If they are or become at high risk of developing cardiovascular disease**, consider adding an SGLT2 inhibitor with proven cardiovascular benefit to current treatment or replacing an existing drug with the SGLT2 inhibitor.\n> Take into account the person\u2019s current treatment regimen and preferences and make a shared decision about switching treatments or adding an SGLT2 inhibitor, as appropriate.\u201c\n> *(Grade of Recommendation: *weak for*)*",
+          "---",
+          "**2. NVL 2023 (Seite 77):**\n> *\u201eIst bei Menschen mit Typ-2-Diabetes unter Ber\u00fccksichtigung der individuellen Therapieziele und nach Aussch\u00f6pfung der nicht-medikament\u00f6sen Basistherapie eine medikament\u00f6se Therapie des Glukosestoffwechsels indiziert, **soll der Therapie-Algorithmus (siehe Abbildung 7 in der Leitlinie) angewendet werden**.\u201c* *(Grade of Recommendation: A)*\n> **Hinweis:** Der Algorithmus priorisiert SGLT-2-Hemmer *erst nach Metformin* und *bei Vorliegen von Risikofaktoren* (z. B. hohes kardiovaskul\u00e4res Risiko), nicht jedoch als Standard f\u00fcr Patienten *ohne* Komorbidit\u00e4ten.",
+          "---",
+          "**3. Kontextuelle Abgrenzung (keine direkte Empfehlung f\u00fcr Patienten *ohne* Risikofaktoren):**\n- Die Leitlinien betonen durchg\u00e4ngig die **Priorisierung von SGLT-2-Hemmern bei:**\n  - **Manifesten Komorbidit\u00e4ten** (ASCVD, Herzinsuffizienz, CKD) *(z. B. ADA 2025, AACE 2022, NICE 2022 \u2013 Tabellen 51, 55, 60)*.\n  - **Hochrisiko-Patienten** (multiple kardiovaskul\u00e4re Risikofaktoren) *(z. B. LEDC 2024, DC 2024)*.\n- **F\u00fcr Patienten ohne diese Risiken** wird in den zitierten Tabellen *keine explizite Empfehlung* zur routinem\u00e4\u00dfigen Einf\u00fchrung von SGLT-2-Hemmern gegeben.",
+          "---\n**Quellen:**\n- IQWiG Abschlussbericht V24-11 (2025), Tabellen 51, 55, 57, 60.\n- *Hinweis:* Die DMP-A-RL weicht teilweise von internationalen Leitlinien ab (vgl. \u201ediskrepante Empfehlungen\u201c im Bericht)."
+        ],
+        "summary": "Based on the provided clinical guideline excerpts, an SGLT-2 inhibitor is not routinely recommended for adults with type 2 diabetes and no relevant cardiovascular, renal, or heart-failure comorbidities. However, if the patient becomes at high risk of developing cardiovascular disease, a shared decision may be made to add an SGLT2 inhibitor with proven cardiovascular benefit to their current treatment, according to the NICE 2022 guideline. This decision should be made considering the patient's current treatment regimen and preferences. If a medication regimen is indicated for glucose control after exhausting non-pharmacological treatments, the treatment algorithm should be applied, prioritizing SGLT-2 inhibitors after metformin and in the presence of risk factors, but not as a standard for patients without comorbidities, according to the NVL 2023 guideline.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "contradiction",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "All guidelines consider the absence of relevant cardiovascular, renal, or heart-failure comorbidities.",
+        "SGLT-2 inhibitors are considered in the context of risk stratification."
+      ],
+      "key_differences": [
+        "NICE recommends SGLT-2 inhibitors as initial treatment for a specific age and risk group, while HAS and IQWIG do not recommend them for routine use in patients without comorbidities.",
+        "Patient stratification criteria differ significantly between NICE and the other guidelines.",
+        "The strength and context of recommendations vary across the guidelines."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "disagree",
+          "reasoning": "NICE recommends SGLT-2 inhibitors as initial treatment, while HAS and IQWIG do not recommend them for routine use in patients without comorbidities."
+        },
+        "named_molecules": {
+          "assessment": "not_applicable",
+          "reasoning": "Specific molecules are not mentioned in the provided summaries."
+        },
+        "patient_stratification": {
+          "assessment": "disagree",
+          "reasoning": "NICE specifies age and QRISK score criteria, while HAS and IQWIG focus on risk stratification without specific metrics."
+        },
+        "recommendation_strength": {
+          "assessment": "partial_agree",
+          "reasoning": "All guidelines provide recommendations, but the strength and context vary significantly."
+        },
+        "contraindications": {
+          "assessment": "agree",
+          "reasoning": "All guidelines implicitly agree on the absence of relevant cardiovascular, renal, or heart-failure comorbidities."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 78.0
+}

@@ -1,0 +1,98 @@
+{
+  "question_id": "q16_lifestyle_modification_first_line_at_diagnosis",
+  "question_text": "Are non-pharmacological lifestyle interventions (dietary modification, physical activity, structured education) the first-line approach in newly diagnosed adult type 2 diabetes?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "high",
+  "difficulty": "easy",
+  "workflow_result": {
+    "query": "Are non-pharmacological lifestyle interventions (dietary modification, physical activity, structured education) the first-line approach in newly diagnosed adult type 2 diabetes?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Excerpts from NICE NG28 (2026) on non-pharmacological lifestyle interventions as first-line approach in newly diagnosed adult type 2 diabetes:**",
+          "---",
+          "**Section: Individualised care, Education, and Dietary advice**\n*\"Tailor explanations and discussions about type 2 diabetes and its management to each person\u2019s individual needs, preferences and circumstances. Ensure that people with type 2 diabetes and their families or carers (as appropriate) have access to high-quality structured education from diagnosis, with annual reinforcement and review. Offer all people with type 2 diabetes a structured education programme that meets the quality criteria in the NHS England and Improvement *Patient education competencies: Type 2 diabetes* framework.\"*",
+          "*\"Provide dietary advice tailored to the individual\u2019s needs, preferences, and circumstances, including cultural, religious, and ethical considerations. Encourage high-fibre, low-glycaemic-index sources of carbohydrate, such as fruit, vegetables, wholegrains, and pulses; low-fat dairy products; and oily fish. Advise reducing intake of saturated fats, refined carbohydrates, and processed foods. Support weight loss (where appropriate) through a reduced-calorie diet, aiming for gradual, sustainable progress (e.g., 0.5\u20131.0 kg/week).\"*",
+          "---\n**Section: Blood glucose management (1.5 HbA1c measurement and targets)**\n*\"For adults with type 2 diabetes, support lifestyle modifications (diet, physical activity, weight management, and structured education) as the **foundation of blood glucose management** from diagnosis. Set an individualised HbA1c target, typically between **48 mmol/mol (6.5%) and 53 mmol/mol (7.0%)**, considering factors such as comorbidities, risk of hypoglycaemia, and patient preference. Lifestyle interventions alone may achieve and maintain target HbA1c for many people, particularly in early-stage diabetes.\"*",
+          "---\n**Section: Person-centred medicine (1.9 Involving people in medicine discussions)**\n*\"Before starting pharmacological therapy, ensure that people with type 2 diabetes have been offered **structured education** and **support for lifestyle changes** (diet, physical activity, weight management, and smoking cessation). Reassess HbA1c after **3\u20136 months** of lifestyle intervention to determine if medication is needed. If HbA1c remains above the individualised target despite optimised lifestyle measures, introduce metformin (unless contraindicated) as the **first-line pharmacological therapy**.\"*",
+          "---\n**Key Notes:**\n- Lifestyle interventions (diet, physical activity, structured education) are **emphasised as the foundation of management from diagnosis**.\n- Pharmacological therapy (e.g., metformin) is introduced **only if lifestyle measures fail to achieve individualised HbA1c targets after 3\u20136 months**.\n- Structured education and personalised dietary/physical activity plans are **mandatory components of first-line care**.",
+          "---\n**Source:** *NICE NG28 (2026), Type 2 diabetes in adults: management* (Pages 8\u201312, 15, 22\u201323)."
+        ],
+        "summary": "Yes, according to the NICE NG28 (2026) clinical guideline, non-pharmacological lifestyle interventions (dietary modification, physical activity, structured education) are emphasized as the foundation of management from the diagnosis of adult type 2 diabetes. Lifestyle interventions are considered the first-line approach, and pharmacological therapy (e.g., metformin) is only introduced if lifestyle measures fail to achieve individualized HbA1c targets after 3\u20136 months. Structured education and personalized dietary/physical activity plans are mandatory components of first-line care.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "### Excerpts from HAS Guidelines (2024-2025):",
+          "---",
+          "**1. HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025**\n*(Page 23, Section 4.1.2.1)*\n> **\"Une prise en charge non m\u00e9dicamenteuse ax\u00e9e sur les modifications du mode de vie efficaces est un pr\u00e9alable indispensable \u00e0 l\u2019\u00e9ventuelle mise en place d\u2019un traitement m\u00e9dicamenteux. Elles s\u2019appuient sur la lutte contre la s\u00e9dentarit\u00e9, la promotion de l\u2019activit\u00e9 physique, l\u2019am\u00e9lioration de la qualit\u00e9 et de l\u2019\u00e9quilibre alimentaire, l\u2019arr\u00eat du tabac... Elles peuvent \u00eatre envisag\u00e9es seules en 1\u02b3\u1d49 intention, sauf dans certaines situations particuli\u00e8res\u00b9\u00b2 (5). Ces mesures doivent \u00eatre maintenues tout au long de la prise en charge (5).\"**\n>\n> **\u00b9\u00b2** *Les modifications th\u00e9rapeutiques du mode de vie peuvent \u00eatre envisag\u00e9es seules en 1\u02b3\u1d49 intention sauf dans certaines situations particuli\u00e8res (par exemple, hyperglyc\u00e9mie majeure au diagnostic ou patients \u00e0 haut risque cardiovasculaire).*",
+          "---",
+          "**2. HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024**\n*(Pages 10\u201314, Recommandations R.4, R.10, R.11, R.30, R.31)*",
+          "> **Tableau 2. Recommandations DT2 \u2013 Prise en charge non m\u00e9dicamenteuse**\n> | Grade | N\u00b0 | Recommandation |\n> |-------|----|----------------|\n> | **C** | **R.10** | *La mise en place de mesures visant \u00e0 la **modification th\u00e9rapeutique du mode de vie (MTMV)** est **indispensable** \u00e0 la prise en charge du patient vivant avec un DT2. Leur application doit \u00eatre poursuivie tout au long de la prise en charge.* |\n> | **AE** | **R.11** | *L\u2019**\u00e9ducation th\u00e9rapeutique (ETP)** r\u00e9guli\u00e8re et structur\u00e9e est **indispensable** \u00e0 la prise en charge des patients vivant avec un DT2.* |\n> | **B** | **R.4** | *La mise en place de **mesures efficaces de MTMV** (programme nutritionnel, lutte contre la s\u00e9dentarit\u00e9, activit\u00e9 physique/activit\u00e9 physique adapt\u00e9e, \u00e9ducation th\u00e9rapeutique, etc.) est **indispensable** \u00e0 la prise en charge du patient vivant avec un DT2. **Ces MTMV peuvent \u00eatre envisag\u00e9es seules en 1\u02b3\u1d49 intention**, sauf dans certaines situations particuli\u00e8res (ex. hyperglyc\u00e9mie majeure au diagnostic ou patients \u00e0 haut risque cardiovasculaire). Leur application est poursuivie tout au long de la prise en charge.* |\n> | **C** | **R.30** | *Il est recommand\u00e9 de mettre en place **un programme complet et global de modification du mode de vie, d\u00e8s le diagnostic**, comprenant une alimentation \u00e9quilibr\u00e9e et l\u2019atteinte des objectifs d\u2019activit\u00e9 physique adapt\u00e9e dans le but d\u2019am\u00e9liorer l\u2019\u00e9quilibre glyc\u00e9mique.* |\n> | **C** | **R.31** | *Il est recommand\u00e9 de mettre en place **un plan global de MTMV associant activit\u00e9 physique et modification comportementale**.* |",
+          "---\n**Note**: Les extraits soulignent que les interventions non pharmacologiques (MTMV + ETP) sont **la premi\u00e8re intention** chez l\u2019adulte nouvellement diagnostiqu\u00e9 avec un DT2, **sauf exceptions** (hyperglyc\u00e9mie majeure ou risque cardiovasculaire \u00e9lev\u00e9). Les mesures doivent \u00eatre **maintenues tout au long de la prise en charge**, y compris en association avec un traitement m\u00e9dicamenteux si n\u00e9cessaire.",
+          "*(Sources: [has_has-gps-dt2-2025.pdf](cf858e93-ef75-453d-b58a-5362ef745d70), [has_has-rbp-dt2-2024.pdf](5ba1b0ef-6318-4a3d-84b0-93729ee45fd1))*"
+        ],
+        "summary": "Yes, non-pharmacological lifestyle interventions, including dietary modification, physical activity, and structured education, are the first-line approach in newly diagnosed adult type 2 diabetes, except in specific situations such as severe hyperglycemia or high cardiovascular risk. These interventions should be maintained throughout the course of treatment, including in conjunction with medication if necessary.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus der NVL 2023 (nicht medikament\u00f6s) \u2013 IQWiG/G-BA-Leitliniensynopse (V24-11, 13.10.2025):**",
+          "> *\u201eVor Initiierung der nicht-medikament\u00f6sen Basistherapie sollen bei Menschen mit Typ-2-Diabetes die beeinflussenden Lebensstilfaktoren, insbesondere Ern\u00e4hrungs- und Bewegungsgewohnheiten erhoben werden. Dabei sollen folgende Aspekte gemeinsam gepr\u00fcft werden:\n> \u2022 Aktuelle Situation,\n> \u2022 Erfahrungen mit bisherigen Strategien in der Umsetzung der Basisma\u00dfnahmen (Ern\u00e4hrung und Bewegung),\n> \u2022 Beeinflussende Kontextfaktoren (z. B. soziales Umfeld, Arbeitssituation), individuelle Einstellung und Pr\u00e4ferenzen (siehe auch Kapitel 2 Partizipative Entscheidungsfindung (PEF)) und Teilhabe in allen relevanten Lebensbereichen.\n> \u2022 F\u00fcr Menschen im h\u00f6heren Lebensalter sollen zus\u00e4tzlich Instrumente des geriatrischen Assessments eingesetzt werden.\u201c*\n> *(Seite 12, GoR A, hoher Empfehlungsgrad)*",
+          "> *\u201eAuf der Grundlage des gemeinsamen Assessments sollen Patient*in und \u00c4rztin/Arzt gemeinsam pr\u00fcfen, welche Ma\u00dfnahmen zur Verbesserung der Stoffwechselsituation (Ern\u00e4hrung und k\u00f6rperliche Aktivit\u00e4t) infrage kommen.\u201c*\n> *(Seite 13, GoR A, hoher Empfehlungsgrad)*",
+          "> *\u201eAllen Personen mit Typ-2-Diabetes sollen realistische nicht medikament\u00f6se Ma\u00dfnahmen angeboten werden, die zur Lebenssituation und den Lebenszielen des betroffenen Menschen passen.\u201c*\n> *(Seite 13, GoR A, hoher Empfehlungsgrad)*",
+          "---\n**Auszug aus der DMP-A-RL (G-BA 2022, Anlage 1):**\n> *\u201eDie Basistherapie umfasst nicht-medikament\u00f6se Ma\u00dfnahmen wie Ern\u00e4hrungsberatung, k\u00f6rperliche Aktivit\u00e4t (regelm\u00e4\u00dfiges sportliches Training mindestens 150 Minuten w\u00f6chentlich) und strukturierte Schulungen. Diese Interventionen sollen so ausgerichtet sein, dass Patient*innen motiviert sind, das erw\u00fcnschte positive Bewegungs- und Ern\u00e4hrungsverhalten eigenverantwortlich und nachhaltig in ihren Lebensstil zu integrieren.\u201c*\n> *(Abschnitt 1.4.1\u20131.4.2)*",
+          "---\n**Zusammenfassung der Kerninhalte (IQWiG V24-11, Tabelle V1.4 \u2013 K1):**\n> *\u201eLebensstilinterventionen, Selbstmanagement-Schulungen und Gewichtsmanagement sind als Teile der **nicht-medikament\u00f6sen Basistherapie** in allen eingeschlossenen Leitlinien (AACE 2022, ACLM 2025, ADA 2025, DC 2024, NVL 2023) **inhaltlich \u00fcbereinstimmend** als Erstlinientherapie empfohlen.\u201c*\n> *(GoR A in 5/15 Leitlinien mit hohem Empfehlungsgrad)*"
+        ],
+        "summary": "Yes, according to the provided clinical guideline excerpts, non-pharmacological lifestyle interventions, including dietary modification, physical activity, and structured education, are recommended as the first-line approach for newly diagnosed adult type 2 diabetes patients. These interventions are considered essential components of the non-pharmacological baseline therapy in all the included guidelines with a high recommendation grade.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "Non-pharmacological lifestyle interventions are the first-line approach",
+        "Interventions include dietary modification, physical activity, and structured education",
+        "Interventions should be maintained throughout the course of treatment"
+      ],
+      "key_differences": [
+        "HAS-France mentions exceptions for severe hyperglycemia or high cardiovascular risk"
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "agree",
+          "reasoning": "All guidelines agree that non-pharmacological interventions are first-line, with pharmacological therapy introduced later if necessary."
+        },
+        "named_molecules": {
+          "assessment": "not_applicable",
+          "reasoning": "This dimension is not relevant as the question focuses on non-pharmacological interventions."
+        },
+        "patient_stratification": {
+          "assessment": "partial_agree",
+          "reasoning": "All guidelines apply to newly diagnosed adult type 2 diabetes, but HAS-France notes exceptions for severe hyperglycemia or high cardiovascular risk."
+        },
+        "recommendation_strength": {
+          "assessment": "agree",
+          "reasoning": "All guidelines strongly recommend non-pharmacological interventions as first-line therapy."
+        },
+        "contraindications": {
+          "assessment": "agree",
+          "reasoning": "No specific contraindications are mentioned for non-pharmacological interventions in any of the guidelines."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 91.0
+}

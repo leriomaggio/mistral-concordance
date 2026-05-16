@@ -1,0 +1,84 @@
+{
+  "question_id": "q05_hba1c_target_general_adult",
+  "question_text": "What HbA1c target is recommended for a general adult with type 2 diabetes who has no relevant comorbidity and is on glucose-lowering therapy?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "partial",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "What HbA1c target is recommended for a general adult with type 2 diabetes who has no relevant comorbidity and is on glucose-lowering therapy?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Excerpt from NICE NG28 (2026, amended 2026):**",
+          "*\"1.5.7 For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia (see the section on initial medicines), support them to aim for an **HbA1c level of 48 mmol/mol (6.5%)**. For adults on a medicine associated with hypoglycaemia, support them to aim for an **HbA1c level of 53 mmol/mol (7.0%)**.\"* **[nice_ng28.pdf, p. 16]**"
+        ],
+        "summary": "For an adult with type 2 diabetes who is on glucose-lowering therapy associated with hypoglycaemia, the recommended HbA1c target, according to NICE NG28 (2026, amended 2026), is 53 mmol/mol (7.0%).",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS Guidelines (2024-2025) on HbA1c Targets for General Adults with Type 2 Diabetes:**",
+          "1. **HAS (2024) \u2013 *Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2***:\n   - *\"Cas g\u00e9n\u00e9ral | La plupart des patients avec DT2 | **\u2264 7 %**\"*\n   *(Source: Table in [has_has-rbp-dt2-2024.pdf](5ba1b0ef-6318-4a3d-84b0-93729ee45fd1), p. 41)*",
+          "2. **HAS (2025) \u2013 *Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2***:\n   - *\"Cas g\u00e9n\u00e9ral | La plupart des patients avec DT2 | **\u2264 7 %**\"*\n   *(Source: Table in [has_has-gps-dt2-2025.pdf](cf858e93-ef75-453d-b58a-5362ef745d70), p. 88)*",
+          "---\n*Note: Both documents explicitly state the **\u2264 7 %** target for the general adult population without relevant comorbidities.*"
+        ],
+        "summary": "The HAS Guidelines (2024-2025) recommend a HbA1c target of \u2264 7% for a general adult with type 2 diabetes who has no relevant comorbidities and is on glucose-lowering therapy. This recommendation is consistent across both the \"Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2\" (2024) and the \"Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2\" (2025).",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**G-BA (DMP-Anforderungen-Richtlinie, 16.06.2022):**\n> *\u201eUnter Ber\u00fccksichtigung der individuellen Therapieziele sind in der Regel Glukosewerte entsprechend einem **HbA1c-Bereich von 6,5 % bis 7,5 % (48\u201358 mmol/mol)** anzustreben. Worauf man in diesem Korridor abzielt, h\u00e4ngt unter anderem vom Alter und der Komorbidit\u00e4t der Patientin oder des Patienten ab.\u201c*\n**(Quelle: gba_gba-dmp-dm2-2022.pdf, S. 2\u20133)**",
+          "---\n**IQWiG (Abschlussbericht V24-11, 13.10.2025):**\n> *\u201eZur Erreichung der individuellen Therapieziele [\u2026] sind in der Regel Glukosewerte entsprechend einem **HbA1c-Bereich von 6,5 % bis 7,5 % (48\u201358 mmol/mol)** anzustreben.\u201c*\n**(Quelle: iqwig_iqwig-v24-11.pdf, S. 28)**"
+        ],
+        "summary": "The recommended HbA1c target for a general adult with type 2 diabetes who has no relevant comorbidity and is on glucose-lowering therapy, according to both the German Institute for Quality and Efficiency in Health Care (IQWiG) and the German Federal Joint Committee (G-BA), is an HbA1c level between 6.5% (48 mmol/mol) and 7.5% (58 mmol/mol).",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "high",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "All guidelines provide HbA1c targets for general adults with type 2 diabetes without relevant comorbidities."
+      ],
+      "key_differences": [
+        "NICE recommends a specific HbA1c target of 53 mmol/mol (7.0%).",
+        "HAS recommends a HbA1c target of \u2264 7%.",
+        "IQWiG and G-BA recommend an HbA1c target range between 6.5% (48 mmol/mol) and 7.5% (58 mmol/mol)."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "not_applicable",
+          "reasoning": "The question pertains to HbA1c targets, not drug classes."
+        },
+        "named_molecules": {
+          "assessment": "not_applicable",
+          "reasoning": "The question does not involve specific drug molecules."
+        },
+        "patient_stratification": {
+          "assessment": "agree",
+          "reasoning": "All guidelines address general adults with type 2 diabetes without relevant comorbidities."
+        },
+        "recommendation_strength": {
+          "assessment": "not_applicable",
+          "reasoning": "The question focuses on HbA1c targets, not recommendation strengths."
+        },
+        "contraindications": {
+          "assessment": "not_applicable",
+          "reasoning": "The question does not involve contraindications."
+        }
+      }
+    },
+    "clinician_review_required": false,
+    "clinician_approved": null,
+    "clinician_notes": ""
+  },
+  "elapsed_seconds": 43.9
+}

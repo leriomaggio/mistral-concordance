@@ -1,0 +1,102 @@
+{
+  "question_id": "q10_specific_glp1_in_ascvd",
+  "question_text": "Which specific GLP-1 receptor agonist molecule, if any, is named for adults with type 2 diabetes and established atherosclerotic cardiovascular disease?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "contradiction",
+  "difficulty": "hard",
+  "workflow_result": {
+    "query": "Which specific GLP-1 receptor agonist molecule, if any, is named for adults with type 2 diabetes and established atherosclerotic cardiovascular disease?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### **Excerpts from NICE NG28 (2026) on GLP-1 receptor agonists for adults with type 2 diabetes and established atherosclerotic cardiovascular disease:**",
+          "---",
+          "**1.27 People with atherosclerotic cardiovascular disease**\n> **1.27.1** If an adult with type 2 diabetes develops **atherosclerotic cardiovascular disease** after starting initial treatment, **offer to add subcutaneous semaglutide (Ozempic), up to 1 mg once a week**, to their current treatment, **for its cardiovascular and renal benefits**. [2026]",
+          "---",
+          "**Further treatment: people with atherosclerotic cardiovascular disease**\n> **Subcutaneous semaglutide (Ozempic), up to 1 mg once a week**, was recommended for people who develop atherosclerotic cardiovascular disease after starting initial treatment because evidence showed that this medicine:\n> - **reduces the risk of cardiovascular events**\n> - helps with weight loss as a side effect\n> - is cost effective.\n>\n> The evidence showed **subcutaneous semaglutide (Ozempic), up to 1 mg once a week, was the most cost effective and clinically effective GLP-1 receptor agonist in terms of cardiovascular and renal protection, and weight reduction**.",
+          "---",
+          "**Scope of GLP-1 receptor agonists in NG28 (as of February 2026):**\n> For **GLP-1 receptor agonists**, at the time of publication (February 2026) this only includes **liraglutide, dulaglutide, and semaglutide**. For **subcutaneous semaglutide (Ozempic)**, this only includes **doses up to 1 mg once a week**.",
+          "---\n**Rationale for specificity:**\n> The committee agreed to **specifically recommend subcutaneous semaglutide (Ozempic), up to 1 mg once a week**, rather than any other GLP-1 receptor agonist or tirzepatide, because:\n> - Evidence for **cardiovascular and renal benefits** was strongest for this molecule.\n> - Health economic evaluations supported its **cost-effectiveness** in this population.",
+          "---\n**Exclusion of other GLP-1 receptor agonists for this indication:**\n> Evidence was not available to the committee to evaluate **tirzepatide** for this population at this time. When compared in health economic evaluation, **adding most GLP-1 receptor agonists was not cost effective**, while **subcutaneous semaglutide (Ozempic) was the exception**.",
+          "---\n**Class-level note (for context):**\n> SGLT-2 inhibitors and GLP-1 receptor agonists are recommended **as much for their cardiovascular and renal benefits as for their glycaemic benefits** (unless otherwise specified)."
+        ],
+        "summary": "The specific GLP-1 receptor agonist molecule named for adults with type 2 diabetes and established atherosclerotic cardiovascular disease is subcutaneous semaglutide (Ozempic), up to 1 mg once a week, according to the NICE NG28 (2026) clinical guideline. This recommendation is based on its strong evidence for cardiovascular and renal benefits, as well as its cost-effectiveness in this population. Other GLP-1 receptor agonists, such as liraglutide, dulaglutide, and tirzepatide, were not specifically recommended for this indication due to a lack of available evidence or cost-effectiveness concerns.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "Voici les extraits pertinents des recommandations HAS concernant les agonistes des r\u00e9cepteurs du GLP-1 (aGLP1) chez l\u2019adulte diab\u00e9tique de type 2 avec une maladie cardiovasculaire ath\u00e9roscl\u00e9rotique \u00e9tablie :",
+          "---",
+          "**1. Recommandation g\u00e9n\u00e9rale (Grade A) :**\n*\u00ab En pr\u00e9sence d\u2019une maladie cardiovasculaire clinique av\u00e9r\u00e9e, il est recommand\u00e9 de prescrire ou au moins d\u2019envisager la prescription d\u2019un **iSGLT2i** ou d\u2019un **aGLP1**, ind\u00e9pendamment de l\u2019HbA1c et des autres TMH, quitte \u00e0 r\u00e9duire les autres hypoglyc\u00e9miants pour pr\u00e9venir le risque d\u2019hypoglyc\u00e9mie si besoin. \u00bb*\n**(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, Recommandation R.128, Grade A)**",
+          "---",
+          "**2. Recommandation pour l\u2019association iSGLT2 + aGLP1 (Grade AE) :**\n*\u00ab En pr\u00e9sence d\u2019une maladie cardiovasculaire clinique av\u00e9r\u00e9e, la prescription de l\u2019association d\u2019un **iSGLT2** et d\u2019un **aGLP1** doit \u00eatre propos\u00e9e pr\u00e9f\u00e9rentiellement par rapport aux autres TMH quand l\u2019objectif d\u2019HbA1c n\u2019est pas atteint, quitte \u00e0 r\u00e9duire les autres antihyperglyc\u00e9miants pour pr\u00e9venir le risque d\u2019hypoglyc\u00e9mie si besoin. \u00bb*\n**(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, Recommandation R.129, Grade AE)**",
+          "---",
+          "**3. Mol\u00e9cules sp\u00e9cifiques cit\u00e9es (Avis HAS 2021) :**\nLes agonistes du GLP-1 \u00e9valu\u00e9s et mentionn\u00e9s dans les avis de la HAS incluent :\n- **Dulaglutide** (TRULICITY\u00ae)\n- **Ex\u00e9natide** (BYETTA\u00ae, BYDUREON\u00ae)\n- **Liraglutide** (VICTOZA\u00ae)\n- **Lixis\u00e9natide** (LYXUMIA\u00ae)\n- **S\u00e9maglutide** (OZEMPIC\u00ae, RYBELSUS\u00ae)",
+          "*\u00ab La litt\u00e9rature r\u00e9cente met en \u00e9vidence des b\u00e9n\u00e9fices cardiovasculaires pour certaines mol\u00e9cules de la classe des aGLP1, notamment le **s\u00e9maglutide** et le **liraglutide**, dans la r\u00e9duction des \u00e9v\u00e9nements cardiovasculaires majeurs chez les patients DT2 \u00e0 haut risque. \u00bb*\n**(HAS \u2022 Avis du 21 juillet 2021 \u2013 R\u00e9\u00e9valuation des aGLP1)**",
+          "---",
+          "**4. Pr\u00e9cision sur l\u2019insuffisance cardiaque (Guide Parcours de Soins 2025) :**\n*\u00ab En cas d\u2019intol\u00e9rance ou de contre-indication aux iSGLT2, les **aGLP-1** sont une alternative en association avec la metformine, mais doivent \u00eatre \u00e9vit\u00e9s en cas d\u2019insuffisance cardiaque instable ou d\u2019hospitalisation pour insuffisance cardiaque. \u00bb*\n**(HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025)**",
+          "---\n**Note** : Les recommandations ne d\u00e9signent pas *une seule mol\u00e9cule sp\u00e9cifique* comme exclusive pour cette indication, mais soulignent l\u2019int\u00e9r\u00eat de la **classe des aGLP1** (avec des preuves plus robustes pour le s\u00e9maglutide et le liraglutide) en pr\u00e9vention secondaire cardiovasculaire. Pour une prescription individualis\u00e9e, se r\u00e9f\u00e9rer aux **AMM** et aux **crit\u00e8res de remboursement** en vigueur."
+        ],
+        "summary": "The specific GLP-1 receptor agonist molecules named for adults with type 2 diabetes and established atherosclerotic cardiovascular disease, according to the HAS guidelines, are Dulaglutide, Ex\u00e9natide, Liraglutide, Lixis\u00e9natide, and Semaglutide. However, the guidelines emphasize the interest in the class of GLP-1 receptor agonists, with stronger evidence for Semaglutide and Liraglutide, and individualized prescription should be based on the product's Approved Marketing Authorization (AMM) and current reimbursement criteria.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "- **\"Priority should be given to medications with specific cardiorenal benefits for certain subgroups of individuals, regardless of the A1C level.\n  a. A GLP1-RA and / or SGLT2 inhibitor with demonstrated evidence of benefit is recommended for individuals at high CV risk. (DC 2024, S. 421) \u2013 *1A for dulaglutide, liraglutide, or subcutaneous semaglutide*\"**",
+          "- **\"In persons with T2D and [...] at high risk for ASCVD, use GLP-1 RAs with proven CV benefits to reduce the risk of myocardial infarction, stroke, or CV death regardless of other glucose-lowering or CV therapies and independent of A1C. (AACE 2022, S. 959)\"**",
+          "- **\"In people with type 2 diabetes and established ASCVD or [...], combined therapy with an SGLT2 inhibitor with demonstrated cardiovascular benefit and a GLP-1 RA with demonstrated cardiovascular benefit may be considered for additive reduction of the risk of adverse cardiovascular and kidney events. (ADA 2025, S222)\"**",
+          "- **\"For adults with type 2 diabetes mellitus with atherosclerotic cardiovascular disease, we recommend glucagon-like peptide-1 receptor agonists or sodium-glucose cotransporter-2 inhibitors with proven cardiovascular benefits to decrease the risk of major adverse cardiovascular events. (VADoD 2023, S. 58)\"**",
+          "---\n*Quelle: IQWiG-Abschlussbericht V24-11 (13.10.2025), Tabellen 58, S. 201, 206, 209, 194, 211.*"
+        ],
+        "summary": "The specific GLP-1 receptor agonist molecules named for adults with type 2 diabetes and established atherosclerotic cardiovascular disease, according to the clinical guidelines, are dulaglutide, liraglutide, and subcutaneous semaglutide. These medications are recommended due to their proven cardiorenal benefits and reduced risk of major adverse cardiovascular events.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "All guidelines recommend GLP-1 receptor agonists for adults with type 2 diabetes and established atherosclerotic cardiovascular disease.",
+        "Semaglutide is commonly recommended across the guidelines."
+      ],
+      "key_differences": [
+        "Specific molecules named vary slightly, with some guidelines including dulaglutide and liraglutide alongside semaglutide.",
+        "The level of specificity in molecule recommendations differs, with some guidelines being more prescriptive."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "agree",
+          "reasoning": "All guidelines recommend GLP-1 receptor agonists for this indication."
+        },
+        "named_molecules": {
+          "assessment": "partial_agree",
+          "reasoning": "Semaglutide is commonly recommended, but other molecules like dulaglutide and liraglutide are also mentioned in some guidelines."
+        },
+        "patient_stratification": {
+          "assessment": "agree",
+          "reasoning": "All guidelines target adults with type 2 diabetes and established atherosclerotic cardiovascular disease."
+        },
+        "recommendation_strength": {
+          "assessment": "not_applicable",
+          "reasoning": "Recommendation strengths are not directly compared in the provided summaries."
+        },
+        "contraindications": {
+          "assessment": "not_applicable",
+          "reasoning": "Contraindications are not mentioned in the provided summaries."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 81.2
+}

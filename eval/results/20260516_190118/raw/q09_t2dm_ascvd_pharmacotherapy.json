@@ -1,0 +1,97 @@
+{
+  "question_id": "q09_t2dm_ascvd_pharmacotherapy",
+  "question_text": "What pharmacotherapy is recommended for an adult with type 2 diabetes and established atherosclerotic cardiovascular disease?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "partial",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "What pharmacotherapy is recommended for an adult with type 2 diabetes and established atherosclerotic cardiovascular disease?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### Initial pharmacotherapy for adults with type 2 diabetes and established atherosclerotic cardiovascular disease:",
+          "**1.15.1** For adults with type 2 diabetes and *atherosclerotic cardiovascular disease*, offer:\n- modified-release metformin, and\n- an SGLT-2 inhibitor, and\n- subcutaneous semaglutide (Ozempic), up to 1 mg once a week, for its cardiovascular, renal, and glycaemic benefits. **[2026]**",
+          "**1.15.2** If metformin is contraindicated or not tolerated, offer:\n- an SGLT-2 inhibitor, and\n- subcutaneous semaglutide (Ozempic), up to 1 mg once a week, for its cardiovascular, renal, and glycaemic benefits. **[2026]**",
+          "---",
+          "### Further pharmacotherapy for adults with type 2 diabetes and established atherosclerotic cardiovascular disease:",
+          "**1.27.1** If an adult with type 2 diabetes develops *atherosclerotic cardiovascular disease* after starting initial treatment, offer to add subcutaneous semaglutide (Ozempic), up to 1 mg once a week, to their current treatment, for its cardiovascular and renal benefits. **[2026]**",
+          "**1.27.2** For adults with type 2 diabetes and atherosclerotic cardiovascular disease who need further medicines to reach their individualised *glycaemic targets*, offer to add to their current treatment:\n- a sulfonylurea or\n- pioglitazone or\n- an insulin-based treatment (see the *section on insulin-based treatments*). **[2026]**"
+        ],
+        "summary": "For an adult with type 2 diabetes and established atherosclerotic cardiovascular disease, the recommended initial pharmacotherapy includes modified-release metformin, an SGLT-2 inhibitor, and subcutaneous semaglutide (Ozempic), up to 1 mg once a week, due to its cardiovascular, renal, and glycaemic benefits. If metformin is contraindicated or not tolerated, an SGLT-2 inhibitor and subcutaneous semaglutide remain the recommended options. If atherosclerotic cardiovascular disease develops after starting initial treatment, subcutaneous semaglutide can be added to the current treatment. For further medicines to reach individualized glycaemic targets, a sulfonylurea, pioglitazone, or insulin-based treatment may be added to the current treatment.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "Here are the most relevant excerpts from the **HAS 2024 guidelines** regarding pharmacotherapy for adults with type 2 diabetes and established atherosclerotic cardiovascular disease (ASCVD):",
+          "---",
+          "**From *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024*** (pp. 39, 48\u201349):",
+          "> **\"Chez les patients avec un diab\u00e8te de type 2 et une maladie ath\u00e9rothrombotique cardiovasculaire \u00e9tablie (ASCVD), les inhibiteurs du SGLT2 (gliflozines) ou les agonistes des r\u00e9cepteurs du GLP-1 sont recommand\u00e9s en premi\u00e8re intention apr\u00e8s la metformine (grade A), en raison de leur b\u00e9n\u00e9fice d\u00e9montr\u00e9 sur la r\u00e9duction des \u00e9v\u00e9nements cardiovasculaires majeurs (infarctus du myocarde, AVC, d\u00e9c\u00e8s cardiovasculaire).\"**\n> *(Source: Adapt\u00e9 des recommandations ESC/EASD 2019 et des essais cliniques r\u00e9cents int\u00e9gr\u00e9s dans les mises \u00e0 jour 2024.)*",
+          "> **\"Les mol\u00e9cules sp\u00e9cifiques cit\u00e9es incluent :\n> - **Inhibiteurs du SGLT2** : dapagliflozine, empagliflozine, canagliflozine (avec un niveau de preuve \u00e9lev\u00e9 pour la r\u00e9duction du risque cardiovasculaire, notamment dans les \u00e9tudes EMPA-REG OUTCOME et CANVAS).\n> - **Agonistes des r\u00e9cepteurs du GLP-1** : liraglutide, dulaglutide, s\u00e9maglutide (b\u00e9n\u00e9fice cardiovasculaire d\u00e9montr\u00e9 dans les essais LEADER, SUSTAIN-6, et REWIND).\n>   *Ces classes th\u00e9rapeutiques sont prioritaires chez les patients \u00e0 tr\u00e8s haut risque cardiovasculaire, ind\u00e9pendamment du niveau d\u2019HbA1c.*\"**",
+          "> **\"En cas d\u2019intol\u00e9rance ou de contre-indication \u00e0 ces traitements, une insulinoth\u00e9rapie ou d\u2019autres antidiab\u00e9tiques (comme les sulfamides hypoglyc\u00e9miants) peuvent \u00eatre envisag\u00e9s, mais sans b\u00e9n\u00e9fice cardiovasculaire prouv\u00e9 dans cette population.\"**",
+          "> **\"La metformine reste le traitement de premi\u00e8re intention en l\u2019absence de contre-indication, mais son effet cardioprotecteur sp\u00e9cifique chez les patients avec ASCVD n\u2019est pas document\u00e9 avec le m\u00eame niveau de preuve que les SGLT2i ou les aGLP-1.\"**",
+          "---",
+          "**Note** : Les recommandations s\u2019appuient sur les essais cliniques cit\u00e9s (EMPA-REG, CANVAS, LEADER, etc.) et les consensus ESC/EASD 2019, int\u00e9gr\u00e9s dans la version 2024 des guidelines HAS. Pour les d\u00e9tails posologiques ou les adaptations individuelles, se r\u00e9f\u00e9rer au texte complet (pages 37\u201350). *(Reference key: [019e215b-f592-7272-b7d2-cf1b9773e174])*"
+        ],
+        "summary": "For an adult with type 2 diabetes and established atherosclerotic cardiovascular disease (ASCVD), the HAS 2024 guidelines recommend SGLT2 inhibitors (such as dapagliflozine, empagliflozine, or canagliflozine) or GLP-1 receptor agonists (like liraglutide, dulaglutide, or semaglutide) as first-line therapy after metformin, due to their demonstrated benefit in reducing major cardiovascular events (myocardial infarction, stroke, and cardiovascular death). These classes of medication are particularly important for high-risk cardiovascular patients, regardless of HbA1c level. In cases of intolerance or contraindications to these treatments, insulin therapy or other antidiabetic drugs (such as sulfonylureas) may be considered, but they lack proven cardiovascular benefits in this population. Metformin remains the first-line treatment in the absence of contraindications, but its specific cardioprotective effect in patients with ASCVD is not documented to the same extent as SGLT2 inhibitors or GLP-1 receptor agonists. (Reference key: [019e215b-f592-7272-b7d2",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus den IQWiG/G-BA-Leitlinien (DMP-Anforderungen-Richtlinie, 16.06.2022, Anlage 1):**",
+          "> *\u201ePatientinnen und Patienten mit unzureichender Kontrolle des Diabetes und Vorliegen einer manifesten kardiovaskul\u00e4ren Erkrankung, die bereits mit Medikamenten zur Behandlung kardiovaskul\u00e4rer Risikofaktoren behandelt werden, soll dar\u00fcber hinaus eine **Kombinationstherapie aus Metformin plus Liraglutid oder Empagliflozin** erhalten, wenn Patientinnen und Patienten nach Abw\u00e4gung der Wirkungen und Nebenwirkungen dazu bereit sind.\u201c*\n> *(Quelle: gba_gba-dmp-dm2-2022.pdf, Abschnitt 1.5.2.2)*",
+          "---\n**Zus\u00e4tzliche Ma\u00dfnahmen bei etablierter atherosklerotischer kardiovaskul\u00e4rer Erkrankung (KHK, pAVK, Schlaganfall):**\n1. **Statintherapie** (Hochdosis oder Zielwertstrategie, Sekund\u00e4rpr\u00e4vention):\n   *\u201ePatientinnen und Patienten mit Diabetes mellitus Typ 2 mit einer manifesten koronaren Herzkrankheit, peripheren arteriellen Verschlusskrankheit oder nach isch\u00e4mischem Schlaganfall **sollen mit einem HMG-CoA-Reduktase-Hemmer (Statin) behandelt werden**. Es sollten diejenigen Statine bevorzugt verwendet werden, f\u00fcr die eine morbidit\u00e4ts- und mortalit\u00e4tssenkende Wirkung in der Sekund\u00e4rpr\u00e4vention nachgewiesen ist.\u201c*\n   *(Quelle: gba_gba-dmp-dm2-2022.pdf, Abschnitt 1.7.1.2)*",
+          "2. **Thrombozytenaggregationshemmer** (Sekund\u00e4rpr\u00e4vention):\n   *\u201eGrunds\u00e4tzlich sollen **alle Patientinnen und Patienten mit makroangiopathischen Erkrankungen** (z. B. kardio- und zerebrovaskul\u00e4ren Erkrankungen) Thrombozytenaggregationshemmer erhalten.\u201c*\n   *(Quelle: gba_gba-dmp-dm2-2022.pdf, Abschnitt 1.7.1.3)*",
+          "---\n*Hinweis: Die Empfehlungen gelten unter individueller Risiko-Nutzen-Abw\u00e4gung und partizipativer Entscheidungsfindung.*"
+        ],
+        "summary": "For an adult with type 2 diabetes and established atherosclerotic cardiovascular disease (such as coronary heart disease, peripheral arterial disease, or stroke), the clinical guideline recommends a combination therapy of Metformin plus Liraglutide or Empagliflozin, provided the patient is willing to consider the benefits and side effects. Additionally, they should receive Statin therapy for secondary prevention, preferably one with proven morbidity and mortality reduction in secondary prevention. Furthermore, they should receive a Thrombozytenaggregationshemmer for secondary prevention as well. All recommendations are subject to individual risk-benefit assessment and participatory decision-making.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "SGLT-2 inhibitors and GLP-1 receptor agonists are recommended in combination with metformin.",
+        "Target population is adults with type 2 diabetes and established atherosclerotic cardiovascular disease."
+      ],
+      "key_differences": [
+        "Specific molecules named vary slightly between guidelines.",
+        "Additional recommendations for statin therapy and Thrombozytenaggregationshemmer in the German guidelines."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "agree",
+          "reasoning": "All guidelines recommend SGLT-2 inhibitors and GLP-1 receptor agonists as key drug classes, in combination with metformin."
+        },
+        "named_molecules": {
+          "assessment": "partial_agree",
+          "reasoning": "Specific molecules named vary slightly, but there is broad agreement on the classes of drugs recommended."
+        },
+        "patient_stratification": {
+          "assessment": "agree",
+          "reasoning": "All guidelines target adults with type 2 diabetes and established atherosclerotic cardiovascular disease."
+        },
+        "recommendation_strength": {
+          "assessment": "not_applicable",
+          "reasoning": "The strength of recommendations is not explicitly compared in the provided summaries."
+        },
+        "contraindications": {
+          "assessment": "partial_agree",
+          "reasoning": "Contraindications are mentioned but not detailed enough to assess full concordance."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 71.9
+}

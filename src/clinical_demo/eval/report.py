@@ -1,4 +1,4 @@
-"""Generate markdown evaluation report."""
+"""Generate markdown evaluation reports (level 1 and level 2)."""
 
 from collections import defaultdict
 from datetime import datetime
@@ -10,6 +10,8 @@ from clinical_demo.eval.metrics import (
     compute_citation_faithfulness,
     compute_retrieval_recall,
 )
+from clinical_demo.eval.metrics_v2 import compute_level2_aggregate
+from clinical_demo.models import DIMENSIONS
 
 
 def generate_report(
@@ -181,6 +183,121 @@ def generate_report(
         r_total = sum(int(r["retrieval"].split("/")[1]) for r in conc_rows if r["retrieval"] != "n/a")
         conc_ok = sum(1 for r in conc_rows if r["concordance_ok"] is True)
         lines.append(f"- **{conc_label}** ({len(conc_rows)} questions): retrieval {r_found}/{r_total}, concordance correct {conc_ok}/{len(conc_rows)}")
+
+    report_text = "\n".join(lines)
+    report_path.write_text(report_text)
+    return report_text
+
+
+def generate_report_v2(
+    questions: list[EvalQuestion],
+    results: list[dict],
+    report_path: Path,
+) -> str:
+    """Generate a v2 markdown report with both level-1 and level-2 metrics.
+
+    Includes per-dimension accuracy, consistency-flag highlighting, and
+    distribution tables. Calls generate_report internally for level-1
+    metrics, then appends level-2 sections.
+
+    Args:
+        questions: The eval questions (must include expected_dimensions).
+        results: Per-question workflow result dicts.
+        report_path: Path to write the markdown report to.
+
+    Returns:
+        The full report text as a string.
+    """
+    # Generate level-1 report first
+    l1_path = report_path.parent / "report_l1.md"
+    generate_report(questions, results, l1_path)
+
+    # Compute level-2
+    l2 = compute_level2_aggregate(questions, results)
+
+    lines = []
+    ts = datetime.now().strftime("%Y-%m-%d %H:%M")
+    lines.append(f"# Evaluation Report v2 (Level 1 + Level 2) -- {ts}")
+    lines.append("")
+
+    # Level-1 top-line (recompute inline for the combined report)
+    total_ret_found = 0
+    total_ret_total = 0
+    conc_correct = 0
+    conc_total = 0
+    for question, result in zip(questions, results):
+        if result.get("error") or not result.get("workflow_result"):
+            continue
+        recall = compute_retrieval_recall(question, result)
+        total_ret_found += recall["overall_found"]
+        total_ret_total += recall["overall_total"]
+        conc = compute_concordance_accuracy(question, result)
+        if conc is not None:
+            conc_total += 1
+            if conc["correct"]:
+                conc_correct += 1
+
+    lines.append("## Top-line metrics")
+    lines.append("")
+    lines.append(f"- **Level 1 concordance accuracy**: {conc_correct}/{conc_total}")
+    lines.append(f"- **Level 2 overall accuracy**: {l2['overall_matches']}/{l2['overall_total']} ({l2['overall_accuracy']:.1%})")
+    lines.append(f"- **Retrieval recall**: {total_ret_found}/{total_ret_total}")
+    lines.append(f"- **Questions skipped** (level 2): {l2['skipped']}")
+    lines.append(f"- **Questions errored**: {l2['errors']}")
+    lines.append("")
+
+    # Per-dimension accuracy table
+    lines.append("## Per-dimension accuracy")
+    lines.append("")
+    lines.append("| Dimension | Matches | Total | Accuracy |")
+    lines.append("|---|---|---|---|")
+    for dim in DIMENSIONS:
+        d = l2["per_dimension"][dim]
+        lines.append(f"| {dim} | {d['matches']} | {d['total']} | {d['accuracy']:.1%} |")
+    lines.append("")
+
+    # Per-question summary table
+    lines.append("## Per-question results")
+    lines.append("")
+    lines.append("| id | L1 expected | L1 predicted | L1 match | L2 accuracy | flag |")
+    lines.append("|---|---|---|---|---|---|")
+
+    for question, result in zip(questions, results):
+        if result.get("error") or not result.get("workflow_result"):
+            lines.append(f"| {question.id} | {question.expected_concordance} | ERROR | n/a | n/a | |")
+            continue
+
+        conc = compute_concordance_accuracy(question, result)
+        l1_pred = conc["predicted"] if conc else "n/a"
+        l1_match = str(conc["correct"]) if conc else "skip"
+
+        # Find this question's level-2 result
+        q_l2 = next((r for r in l2["per_question"] if r.get("question_id") == question.id), None)
+        if q_l2 and not q_l2.get("error"):
+            l2_acc = f"{q_l2['matches']}/{q_l2['total']}"
+        elif q_l2 and q_l2.get("error"):
+            l2_acc = "error"
+        else:
+            l2_acc = "skip"
+
+        flag = "yes" if (q_l2 and q_l2.get("consistency_flag")) else ""
+        lines.append(f"| {question.id} | {question.expected_concordance} | {l1_pred} | {l1_match} | {l2_acc} | {flag} |")
+
+    lines.append("")
+
+    # Consistency-flag questions
+    flagged = [q for q in l2["per_question"] if q.get("consistency_flag")]
+    if flagged:
+        lines.append("## Consistency-flag questions")
+        lines.append("")
+        lines.append("These questions have a divergence between the v1 holistic label and the rule-derived label from per-dimension aggregation.")
+        lines.append("")
+        for fq in flagged:
+            q = next(q for q in questions if q.id == fq["question_id"])
+            cf = q.consistency_flag
+            if cf:
+                lines.append(f"- **{fq['question_id']}**: v1 label = {cf.existing_label}, rule-derived = {cf.rule_derived_label}")
+        lines.append("")
 
     report_text = "\n".join(lines)
     report_path.write_text(report_text)

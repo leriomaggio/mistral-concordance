@@ -1,0 +1,94 @@
+{
+  "question_id": "q14_structured_patient_education_at_diagnosis",
+  "question_text": "Is structured patient education / therapeutic patient education recommended for adults with type 2 diabetes at the time of diagnosis?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "high",
+  "difficulty": "easy",
+  "workflow_result": {
+    "query": "Is structured patient education / therapeutic patient education recommended for adults with type 2 diabetes at the time of diagnosis?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### Structured patient education / therapeutic patient education recommended for adults with type 2 diabetes at the time of diagnosis:",
+          "**From NICE NG28 (2026):**\n- **\"1.2.1 Offer structured education to adults with type 2 diabetes and their family members or carers (as appropriate) at the time of diagnosis, with annual reinforcement and review. Explain to people that structured education is an integral part of diabetes care.\"**  **[2009]**",
+          "- **\"1.2.2 Ensure that any structured education programme for adults with type 2 diabetes:\n  - is evidence-based, and suits the needs of the person\n  - has specific aims and learning objectives, and supports the person and their family members and carers to develop attitudes, beliefs, knowledge and skills to self-manage diabetes\n  - has a structured curriculum that is theory driven, evidence-based and resource-effective, has supporting materials and is written down\n  - is delivered by trained educators who:\n    - have an understanding of educational theory appropriate to the age and needs of the person\n    - are trained and competent to deliver the principles and content of the programme\n  - is quality assured, and reviewed by trained, competent, independent assessors who measure it against criteria that ensure consistency\n  - has outcomes that are audited regularly.\"**  **[2015]**",
+          "- **\"1.2.3 Ensure that education programmes for adults with type 2 diabetes provide the necessary resources to support the educators, and that educators are properly trained and given time to develop and maintain their skills.\"**  **[2009]**",
+          "- **\"1.2.4 Offer adults with type 2 diabetes group education programmes as the preferred option. Provide an alternative of equal standard for people who are unable or prefer not to take part in group education.\"**  **[2009]**",
+          "- **\"1.2.5 Ensure that education programmes for adults with type 2 diabetes meet the cultural, linguistic, cognitive and literacy needs of people in the local area.\"**  **[2009]**",
+          "- **\"1.2.6 Ensure that all members of the diabetes healthcare team are familiar with the education programmes available locally for adults with type 2 diabetes, and that these programmes are integrated with the rest of the care pathway.\"**  **[2009]**",
+          "- **\"1.2.7 Ensure that adults with type 2 diabetes and their family members and carers (as appropriate) have the opportunity to contribute to the design and provision of local education programmes for adults with type 2 diabetes.\"**  **[2009]**"
+        ],
+        "summary": "Yes, structured patient education or therapeutic patient education is recommended for adults with type 2 diabetes at the time of diagnosis. This education should be evidence-based, tailored to the individual's needs, and delivered by trained educators. It should also be reinforced annually and reviewed regularly for quality assurance. Group education is the preferred option, but alternatives of equal standard should be provided for those unable or preferring not to participate in group settings. The education should be culturally, linguistically, and literacy-appropriate, and all members of the diabetes healthcare team should be familiar with the available education programs. Patients and their families or carers should also have the opportunity to contribute to the design and provision of these programs.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024-2025) on structured/therapeutic patient education at diagnosis of type 2 diabetes:**",
+          "1. **HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024**\n   - *Grade C, Recommendation R.41*:\n     > *\u00ab Il faut favoriser l\u2019acc\u00e8s \u00e0 une \u00e9ducation structur\u00e9e **d\u00e8s le diagnostic**, personnalis\u00e9e, port\u00e9e par une \u00e9quipe multidisciplinaire afin que le patient vivant avec un DT2 puisse acqu\u00e9rir des comp\u00e9tences d\u2019autogestion de sa maladie, comp\u00e9tences qu\u2019il faudra v\u00e9rifier et renforcer au cours du suivi. Les technologies peuvent \u00eatre un support utile en compl\u00e9ment. \u00bb*",
+          "- *Grade AE, Recommendation R.5*:\n     > *\u00ab L\u2019\u00e9ducation th\u00e9rapeutique du patient (ETP) mise en \u0153uvre par les professionnels de sant\u00e9 et associations **est recommand\u00e9e d\u00e8s le diagnostic de DT2** et tout au long de sa prise en charge. \u00bb*",
+          "- *Grade AE, Recommendation R.39*:\n     > *\u00ab Il est recommand\u00e9 que la prise en charge \u00e9ducative soit **globale** et int\u00e8gre toutes ses composantes. \u00bb*",
+          "2. **HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025**\n   - *Section 4.4. \u00c9ducation th\u00e9rapeutique du patient*:\n     > *\u00ab L\u2019\u00e9ducation th\u00e9rapeutique du patient (ETP) **fait partie de la prise en charge du DT2**. Elle est compl\u00e9mentaire de la strat\u00e9gie th\u00e9rapeutique et a pour objectif de rendre le patient plus autonome en facilitant son adh\u00e9sion aux traitements et en am\u00e9liorant sa qualit\u00e9 de vie. \u00bb*",
+          "- *Modalit\u00e9s pratiques*:\n     > *\u00ab **D\u00e9dier un temps sp\u00e9cifique** pour informer le patient des risques et des moyens de les \u00e9viter. [\u2026] **\u00c9valuer les besoins de renforcement en ETP d\u00e8s le diagnostic**, notamment pour :\n     - le suivi di\u00e9t\u00e9tique,\n     - l\u2019accompagnement pour l\u2019activit\u00e9 physique,\n     - l\u2019autosurveillance glyc\u00e9mique,\n     - l\u2019\u00e9ducation \u00e0 la sant\u00e9 des pieds. \u00bb*",
+          "---\n*Sources : [has_has-rbp-dt2-2024.pdf](5ba1b0ef-6318-4a3d-84b0-93729ee45fd1), [has_has-gps-dt2-2025.pdf](cf858e93-ef75-453d-b58a-5362ef745d70)*"
+        ],
+        "summary": "Yes, structured/therapeutic patient education is recommended for adults with type 2 diabetes at the time of diagnosis. According to the HAS guidelines, it is essential to provide personalized, multidisciplinary education to help the patient acquire self-management skills for their diabetes. This education is recommended throughout the management of type 2 diabetes and should be comprehensive, addressing all aspects of care. A specific time should be dedicated to inform the patient about the risks and ways to avoid them, and an evaluation of the need for reinforcement in patient education should be done immediately after diagnosis, particularly for dietary follow-up, physical activity support, blood glucose self-monitoring, and foot health education.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Jede Patientin und jeder Patient mit Diabetes mellitus Typ 2 soll Zugang zu einem strukturierten, evaluierten, zielgruppenspezifischen und publizierten Schulungs- und Behandlungsprogramm erhalten.**\n*(G-BA, DMP-Anforderungen-Richtlinie, \u00a7 4.2, 2022)* **[gba_gba-dm2-2022, S. 19]**"
+        ],
+        "summary": "Yes, structured patient education/therapeutic patient education is recommended for adults with type 2 diabetes at the time of diagnosis, according to the German National Association of Statutory Health Insurance Funds (G-BA) clinical guideline requirements for type 2 diabetes (DMP-Anforderungen-Richtlinie) in section 4.2, 2022. The education should be structured, evaluated, tailored to the specific patient, and based on published programs. [gba_gba-dm2-2022, p. 19]",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "high",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "All guidelines recommend structured patient education at the time of diagnosis for adults with type 2 diabetes.",
+        "Education should be tailored to individual patient needs.",
+        "Education should be evidence-based and delivered by trained educators."
+      ],
+      "key_differences": [
+        "Specific details on the structure and delivery of education programs vary slightly between guidelines.",
+        "The French guidelines emphasize a multidisciplinary approach and specific time dedication to inform patients about risks.",
+        "The German guidelines specify that education should be based on published programs."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "not_applicable",
+          "reasoning": "This dimension is not relevant as the question pertains to patient education, not drug treatment."
+        },
+        "named_molecules": {
+          "assessment": "not_applicable",
+          "reasoning": "This dimension is not relevant as the question pertains to patient education, not specific medications."
+        },
+        "patient_stratification": {
+          "assessment": "agree",
+          "reasoning": "All guidelines recommend patient education at the time of diagnosis for adults with type 2 diabetes."
+        },
+        "recommendation_strength": {
+          "assessment": "agree",
+          "reasoning": "All guidelines strongly recommend structured patient education at the time of diagnosis."
+        },
+        "contraindications": {
+          "assessment": "not_applicable",
+          "reasoning": "This dimension is not relevant as the question pertains to patient education, not contraindications."
+        }
+      }
+    },
+    "clinician_review_required": false,
+    "clinician_approved": null,
+    "clinician_notes": ""
+  },
+  "elapsed_seconds": 62.6
+}
