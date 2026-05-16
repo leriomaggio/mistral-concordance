@@ -1,8 +1,10 @@
 import json
 from datetime import timedelta
 
+import mlx.core as mx
 import mistralai.workflows as workflows
 from mistralai.client import Mistral
+from mistralai.client.models.completionargs import CompletionArgs
 from mistralai.workflows import Depends
 from mlx_lm import generate, load
 
@@ -39,6 +41,10 @@ async def retrieve_from_library(
     Uses the conversations API which handles DocumentLibraryTool execution
     automatically and returns the final answer in a single round-trip.
 
+    Temperature and random_seed are set via settings for reproducibility.
+    Cloud-side determinism is not guaranteed even with temperature=0 and
+    a fixed seed due to provider-side batching.
+
     Args:
         question: The clinical question to search for.
         jurisdiction: Jurisdiction key (e.g. "nice-uk"). Resolved to Library/agent
@@ -54,6 +60,10 @@ async def retrieve_from_library(
     response = client.beta.conversations.start(
         agent_id=jur.agent_id,
         inputs=question,
+        completion_args=CompletionArgs(
+            temperature=settings.llm_temperature,
+            random_seed=settings.llm_random_seed,
+        ),
     )
 
     # Extract text from MessageOutputEntry items in the response
@@ -76,17 +86,26 @@ async def retrieve_from_library(
 
 @workflows.activity(start_to_close_timeout=timedelta(minutes=3))
 async def generate_locally(
-    question: str, context_chunks: list[str]
+    question: str,
+    context_chunks: list[str],
+    settings: Settings = Depends(get_settings),
 ) -> LocalGenerationResult:
     """Generate a one-paragraph summary using local Mistral 7B via MLX.
+
+    Seeds the MLX random number generator and sets temperature=0 for
+    reproducibility. Local determinism depends on MLX kernel scheduling;
+    results are reproducible in practice on the same hardware but not
+    guaranteed across different hardware configurations.
 
     Args:
         question: The clinical question being answered.
         context_chunks: Retrieved guideline text chunks to summarise.
+        settings: Injected application settings (provides temperature and seed).
 
     Returns:
         LocalGenerationResult with the summary text and model identifier.
     """
+    mx.random.seed(settings.llm_random_seed)
     model, tokenizer = _get_mlx_model()
 
     context = "\n\n".join(context_chunks)
@@ -104,7 +123,10 @@ async def generate_locally(
         messages, tokenize=False, add_generation_prompt=True
     )
 
-    summary = generate(model, tokenizer, prompt=prompt, max_tokens=300)
+    summary = generate(
+        model, tokenizer, prompt=prompt,
+        max_tokens=300, temp=settings.llm_temperature,
+    )
 
     return LocalGenerationResult(
         summary=summary, model_id="mistral-7b-instruct-v0.3-4bit"
@@ -122,6 +144,10 @@ async def assess_concordance(
     Sends all summaries to the cloud model with a structured JSON output
     schema and returns the parsed concordance assessment.
 
+    Temperature and random_seed are set via settings for reproducibility.
+    Cloud-side determinism is not guaranteed even with temperature=0 and
+    a fixed seed due to provider-side batching.
+
     Args:
         question: The original clinical question.
         results: Per-jurisdiction summaries to cross-reference.
@@ -138,6 +164,8 @@ async def assess_concordance(
 
     response = client.chat.complete(
         model=settings.mistral_model,
+        temperature=settings.llm_temperature,
+        random_seed=settings.llm_random_seed,
         response_format={"type": "json_object"},
         messages=[
             {

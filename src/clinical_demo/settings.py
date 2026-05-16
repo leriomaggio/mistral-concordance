@@ -18,6 +18,8 @@ class Settings(BaseModel):
     project_root: Path
     mistral_api_key: str
     mistral_model: str
+    llm_temperature: float
+    llm_random_seed: int
     jurisdictions: dict[str, JurisdictionConfig]
 
     model_config = {"arbitrary_types_allowed": True}
@@ -82,5 +84,7 @@ def get_settings() -> Settings:
         project_root=_find_project_root(),
         mistral_api_key=os.environ["MISTRAL_API_KEY"],
         mistral_model=os.environ.get("MISTRAL_MODEL", "mistral-medium-latest"),
+        llm_temperature=float(os.environ.get("LLM_TEMPERATURE", "0.0")),
+        llm_random_seed=int(os.environ.get("LLM_RANDOM_SEED", "42")),
         jurisdictions=jurisdictions,
     )
