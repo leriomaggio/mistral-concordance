@@ -242,7 +242,7 @@ with st.sidebar:
     st.header("Query")
     question = st.text_area(
         "Clinical question",
-        value="What is the first-line drug treatment for type 2 diabetes in adults?",
+        value="Does the SGLT-2 inhibitor recommendation in type 2 diabetes with heart failure depend on the left-ventricular ejection fraction, and does it name specific molecules?",
         height=100,
     )
     condition = st.text_input("Condition", value="type-2-diabetes")
