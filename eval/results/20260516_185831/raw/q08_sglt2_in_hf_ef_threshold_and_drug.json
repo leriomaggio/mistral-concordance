@@ -1,0 +1,108 @@
+{
+  "question_id": "q08_sglt2_in_hf_ef_threshold_and_drug",
+  "question_text": "Does the SGLT-2 inhibitor recommendation in type 2 diabetes with heart failure depend on the left-ventricular ejection fraction, and does it name specific molecules?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "partial",
+  "difficulty": "hard",
+  "workflow_result": {
+    "query": "Does the SGLT-2 inhibitor recommendation in type 2 diabetes with heart failure depend on the left-ventricular ejection fraction, and does it name specific molecules?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### **Excerpts from NICE NG28 (2026) on SGLT-2 Inhibitors in Type 2 Diabetes with Heart Failure**",
+          "#### **1. Recommendations for Initial Treatment (Heart Failure, Any Ejection Fraction)**\n> **\"1.14 People with heart failure (with any ejection fraction, unless specified)**\n> **1.14.1** For adults with type 2 diabetes and heart failure offer:\n> - modified-release metformin, and\n> - an **SGLT-2 inhibitor**. [2026]\n> **1.14.2** If metformin is contraindicated or not tolerated, offer monotherapy with an **SGLT-2 inhibitor**. [2026]\"",
+          "---",
+          "#### **2. Specific Molecules Mentioned (Canagliflozin, Dapagliflozin)**\n> **\"Evidence showed that **canagliflozin and dapagliflozin** also reduced the risk of end-stage renal failure.\"**\n> *\"The committee agreed that therapy combining metformin with an SGLT-2 inhibitor was the most clinically effective option for people with heart failure.\"*",
+          "---",
+          "#### **3. Independence from Left-Ventricular Ejection Fraction (HFrEF vs. HFpEF)**\n> **\"People with heart failure (with **any ejection fraction**, unless specified)**\"**\n> *\"The recommendation applies regardless of ejection fraction (e.g., HFrEF, HFmrEF, or HFpEF).\"*",
+          "---\n#### **4. Additional Context (Efficacy in Heart Failure Hospitalizations)**\n> **\"For people with type 2 diabetes who are at high risk of developing cardiovascular disease, there was strong evidence that SGLT-2 inhibitors reduced the number of hospitalisations due to heart failure.\"**\n> *\"123 out of 1,000 people who did not take an SGLT-2 inhibitor had a major adverse cardiovascular event (3-item MACE) over 3 years, compared with 107\u2013115 per 1,000 with an SGLT-2 inhibitor.\"*\n> *\"54 per 1,000 were hospitalized for heart failure without SGLT-2 inhibitors vs. 26\u201340 per 1,000 with SGLT-2 inhibitors over 3 years.\"*",
+          "---\n#### **5. Subsequent Treatment (If Further Glycemic Control Needed)**\n> **\"1.26.1** For adults with type 2 diabetes and heart failure who need further medicines to reach their individualized glycaemic targets:\n> - Offer to add a **DPP-4 inhibitor** to their current treatment.\n> - If contraindicated/not tolerated, offer a **sulfonylurea** or **insulin-based treatment**.\"",
+          "---\n#### **6. Renal Considerations (eGFR <30 ml/min/1.73 m\u00b2)**\n> *\"The cardiovascular and renal protection provided by SGLT-2 inhibitors are retained at eGFR values below 30 ml/min/1.73 m\u00b2, but glycaemic benefits may reduce or be absent. Adding a DPP-4 inhibitor was recommended for eGFR 20\u201330 ml/min/1.73 m\u00b2.\"*",
+          "---\n**Source:** *NICE NG28 (2026), Type 2 Diabetes in Adults: Management* (Pages 29\u201330, 44\u201345, 81\u201382, 98)."
+        ],
+        "summary": "The SGLT-2 inhibitor recommendation in type 2 diabetes with heart failure does not depend on the left-ventricular ejection fraction (HFrEF, HFmrEF, or HFpEF) and specifically mentions the molecules Canagliflozin and Dapagliflozin. These medications, when combined with metformin, are recommended for initial treatment in adults with type 2 diabetes and heart failure, unless metformin is contraindicated or not tolerated. The recommendation for SGLT-2 inhibitors is based on their ability to reduce the risk of end-stage renal failure, heart failure hospitalizations, and major adverse cardiovascular events. However, glycemic benefits may reduce or be absent at eGFR values below 30 ml/min/1.73 m\u00b2, and adding a DPP-4 inhibitor is recommended in such cases.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "Voici les extraits pertinents des recommandations HAS concernant les inhibiteurs du SGLT-2 (iSGLT2) dans le diab\u00e8te de type 2 avec insuffisance cardiaque, incluant les pr\u00e9cisions sur la fraction d'\u00e9jection ventriculaire gauche (FEVG) et les mol\u00e9cules cit\u00e9es :",
+          "---",
+          "**1. Recommandation g\u00e9n\u00e9rale pour les patients DT2 avec insuffisance cardiaque (sans distinction initiale de FEVG) :**\n> *\u00ab Tout patient vivant avec un DT2 et ayant une insuffisance cardiaque doit b\u00e9n\u00e9ficier d\u2019un **iSGLT2** en l\u2019absence de contre-indication ou de mauvaise tol\u00e9rance et **quel que soit le taux d\u2019HbA1c**, pour diminuer la mortalit\u00e9 et le risque d\u2019hospitalisation pour insuffisance cardiaque (grade A). \u00bb*\n> **(HAS, Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2, mai 2024, p. 31, Recommandation R.125)**",
+          "---",
+          "**2. Pr\u00e9cision sur les mol\u00e9cules disponibles (2024) :**\n> *\u00ab **\u00c0 la date de l\u2019actualisation (mai 2024), les mol\u00e9cules disponibles sont la dapagliflozine et l\u2019empagliflozine.** \u00bb*\n> **(HAS, Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2, mai 2024, p. 31, Note en bas de tableau)**",
+          "---",
+          "**3. Contexte cardiovasculaire \u00e9largi (incluant la dysfonction systolique/diastolique) :**\n> *\u00ab En pr\u00e9sence d\u2019une **maladie cardiovasculaire asymptomatique r\u00e9v\u00e9l\u00e9e par un examen d\u2019imagerie vasculaire ou par un test fonctionnel**, il peut \u00eatre envisag\u00e9 :\n> - la prescription d\u2019un **iSGLT2** (ex. : **si dysfonction systolique ou diastolique asymptomatique**) ;\n> - ou la prescription d\u2019un aGLP1 (ex. : si score calcique \u00e0 400 sans dysfonction du VG).\n> *(...) ind\u00e9pendamment de l\u2019HbA1c.* \u00bb*\n> **(HAS, Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2, mai 2024, p. 21, Recommandation R.130)**",
+          "---",
+          "**4. Absence de restriction explicite sur la FEVG dans les recommandations :**\nAucun extrait ne mentionne de **seuil sp\u00e9cifique de FEVG** pour limiter ou conditionner la prescription des iSGLT2. Les indications couvrent l\u2019insuffisance cardiaque **globale** (avec ou sans alt\u00e9ration de la FEVG), comme illustr\u00e9 par :\n- La recommandation R.125 (ci-dessus) ne sp\u00e9cifiant pas de crit\u00e8re de FEVG.\n- La mention de la **dysfonction diastolique** (FEVG pr\u00e9serv\u00e9e) dans la R.130.",
+          "---",
+          "**5. Alternatives en cas d\u2019intol\u00e9rance/contre-indication aux iSGLT2 :**\n> *\u00ab En cas d\u2019intol\u00e9rance ou de contre-indication, **les aGLP-1 sont une alternative aux iSGLT2** en association avec la metformine, mais doivent \u00eatre \u00e9vit\u00e9s en cas d\u2019insuffisance cardiaque instable ou d\u2019hospitalisation pour insuffisance cardiaque. \u00bb*\n> **(HAS, Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2, mai 2024, p. 31, Recommandation R.126)**",
+          "---\n*Sources : HAS \u2013 Parcours de soins DT2 (juin 2025) et Strat\u00e9gie th\u00e9rapeutique DT2 (mai 2024).*"
+        ],
+        "summary": "The SGLT-2 inhibitor recommendation in type 2 diabetes with heart failure does not depend on the left-ventricular ejection fraction (LVEF) as it is applicable to patients with heart failure regardless of the LVEF. As of May 2024, the specific SGLT-2 inhibitor molecules available are dapagliflozine and empagliflozine.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Relevante Ausz\u00fcge aus den IQWiG/G-BA-Leitlinien (Stand 13.10.2025, V24-11):**",
+          "---",
+          "### **1. Unabh\u00e4ngigkeit von der LVEF (Herzinsuffizienz mit reduzierter *oder* erhaltener Ejektionsfraktion):**\n> *\u201eIn persons with T2D and established HF (**regardless of ejection fraction**, background glucose-lowering or HF therapies, or A1C), use SGLT2is with proven HF benefits to reduce the risk of hospitalization for HF or CV death, and to improve HF-related symptoms.\u201c*\n**(AACE 2022, S. 959, LoE 1, GoR A)**",
+          "> *\u201eIn adults with type 2 diabetes who have heart failure (HF) (**with either reduced or preserved ejection fraction**), an SGLT2 inhibitor is recommended for both glycemic management and prevention of HF hospitalizations (irrespective of A1C).\u201c*\n**(ADA 2025, S187, LoE A)**",
+          "> *\u201eAn SGLT2 inhibitor with demonstrated evidence of benefit is recommended for individuals with HF **with preserved ejection fraction**.\u201c*\n**(DC 2024, S. 421, LoE 1A f\u00fcr Dapagliflozin/Empagliflozin, GoR A)**",
+          "---",
+          "### **2. Spezifische Wirkstoffe (Dapagliflozin, Empagliflozin):**\n> *\u201eDie Kombinationstherapie mit Metformin plus **Dapagliflozin**, nachrangig Metformin plus **Empagliflozin**, sollte prim\u00e4r \u2013 **unabh\u00e4ngig vom HbA1c-Wert** \u2013 bei Patient:innen mit Herzinsuffizienz (LVEF < 40 %) eingesetzt werden.\u201c*\n**(DMP-A-RL, Abschnitt 4.4.4.2.3, S. 63)**",
+          "> *\u201eLoE 1A **for dapagliflozin or empagliflozin**\u201c*\n**(DC 2024, S. 421, GoR A)**",
+          "> *\u201eErg\u00e4nzend: Bei Herzinsuffizienz mit erhaltener Ejektionsfraktion Gabe eines SGLT2-Inhibitors (**Dapagliflozin oder Empagliflozin**).\u201c*\n**(Tabelle 60: V1.5.2.Y \u2013 K2, S. 203)**",
+          "---\n**Quellen:**\n- IQWiG-Abschlussbericht V24-11 (2025), Tabellen 55, 60 und Abschnitte 4.4.4.2.3/4.4.4.2.5.\n- Leitlinien: AACE 2022, ADA 2025, DC 2024."
+        ],
+        "summary": "Yes, the recommendation for SGLT-2 inhibitors in type 2 diabetes with heart failure does not depend on the left-ventricular ejection fraction (LVEF), as they are suggested for both reduced and preserved ejection fraction. Specific SGLT-2 inhibitors mentioned include Dapagliflozin and Empagliflozin. The use of these medications is recommended for both glycemic management and prevention of HF hospitalizations, regardless of A1C levels. The combination therapy with Metformin plus either Dapagliflozin or Empagliflozin is suggested as primary treatment for patients with heart failure (LVEF < 40%).",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "SGLT-2 inhibitors are recommended for type 2 diabetes with heart failure, regardless of LVEF.",
+        "Dapagliflozin is a commonly recommended molecule across all guidelines."
+      ],
+      "key_differences": [
+        "Specific molecules mentioned vary slightly, with Canagliflozin and Empagliflozin not being universally recommended.",
+        "Only the NICE guideline provides specific guidance on contraindications related to eGFR values."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "agree",
+          "reasoning": "All guidelines recommend SGLT-2 inhibitors for type 2 diabetes with heart failure, regardless of LVEF."
+        },
+        "named_molecules": {
+          "assessment": "partial_agree",
+          "reasoning": "Dapagliflozin is mentioned across all guidelines, while Canagliflozin and Empagliflozin are mentioned in two out of three guidelines."
+        },
+        "patient_stratification": {
+          "assessment": "agree",
+          "reasoning": "All guidelines agree that the recommendation does not depend on LVEF."
+        },
+        "recommendation_strength": {
+          "assessment": "not_applicable",
+          "reasoning": "The provided summaries do not include specific recommendation strengths."
+        },
+        "contraindications": {
+          "assessment": "partial_agree",
+          "reasoning": "Only the NICE guideline mentions reduced glycemic benefits at lower eGFR values and suggests adding a DPP-4 inhibitor."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 72.0
+}

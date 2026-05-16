@@ -1,0 +1,89 @@
+{
+  "question_id": "q15_hba1c_measurement_frequency",
+  "question_text": "How frequently should HbA1c be measured in an adult with type 2 diabetes?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "high",
+  "difficulty": "easy",
+  "workflow_result": {
+    "query": "How frequently should HbA1c be measured in an adult with type 2 diabetes?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Excerpt from NICE NG28 (2026) on HbA1c measurement frequency in adults with type 2 diabetes:**",
+          "- **\"Measure HbA1c levels in adults with type 2 diabetes every:**\n  - **3 to 6 months (tailored to individual needs) until HbA1c is stable on unchanging therapy**\n  - **6 months once the HbA1c level and blood glucose lowering therapy are stable.\"** **[1.5.1]** (NICE 2026, p. 15\u201316)  ."
+        ],
+        "summary": "In an adult with type 2 diabetes, HbA1c should be measured every 3 to 6 months until it is stable on unchanging therapy. Once the HbA1c level and blood glucose lowering therapy are stable, it should be measured every 6 months, according to the NICE NG28 (2026) clinical guideline.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines on the frequency of HbA1c measurement in adults with type 2 diabetes:**",
+          "---",
+          "**From *has_has-gps-dt2-2025.pdf* (June 2025):**\n*\"L\u2019autosurveillance glyc\u00e9mique (ASG) ne remplace pas la mesure de l\u2019HbA1c, mais peut la compl\u00e9ter : elle est indispensable lors de l\u2019instauration d\u2019une insulinoth\u00e9rapie et peut \u00eatre utile pour d\u00e9pister des hypoglyc\u00e9mies sous traitement oral \u00e0 risque d\u2019hypoglyc\u00e9mie. Elle ne doit \u00eatre employ\u00e9e que si elle est susceptible d\u2019entra\u00eener une modification de la th\u00e9rapeutique.\"*",
+          "*(No explicit frequency for HbA1c measurement is stated in this excerpt.)*",
+          "---",
+          "**From *has_has-rbp-dt2-2024.pdf* (May 2024):**\n*(No direct mention of HbA1c measurement frequency was found in the retrieved snippets.)*",
+          "---\n**Note:** The provided excerpts do not explicitly state the recommended frequency for HbA1c measurement in adults with type 2 diabetes. For precise guidance, further targeted retrieval or consultation of the full documents may be required."
+        ],
+        "summary": "Based on the provided excerpts, there is no explicit guidance on the frequency of HbA1c measurement in adults with type 2 diabetes. However, it is suggested that HbA1c measurement is essential when initiating insulin therapy and may be useful for detecting hypoglycemia with oral medication regimens. The use of HbA1c testing should only be employed if it can influence treatment. For precise guidance, further consultation of the full documents may be required.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus den IQWiG/G-BA-Leitlinien (DMP-Anforderungen-Richtlinie, Stand 16.06.2022):**",
+          "> *\u201eviertelj\u00e4hrlich, mindestens halbj\u00e4hrlich | HbA1c-Messung\u201c*\n**(Quelle: gba_gba-dmp-dm2-2022.pdf, Tabelle unter *1.3.3 \u00c4rztliche Kontrolluntersuchungen*)**",
+          "---\n**Best\u00e4tigt im IQWiG-Abschlussbericht (V24-11, 13.10.2025):**\n> *\u201eDie aktuelle DMP-A-RL empfiehlt die HbA1c-Messung **viertelj\u00e4hrlich, mindestens halbj\u00e4hrlich**.\u201c*\n**(Quelle: iqwig_iqwig-v24-11.pdf, Abschnitt *4.4.2.3 \u00c4rztliche Kontrolluntersuchungen*)**"
+        ],
+        "summary": "According to the current clinical guideline (DMP-Anforderungen-Richtlinie, as of June 16, 2022, and confirmed in the IQWiG-Abschlussbericht V24-11, October 13, 2025), HbA1c should be measured at least every six months (half-yearly) or every three months (quarterly) in an adult with type 2 diabetes.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "HbA1c should be measured regularly in adults with type 2 diabetes.",
+        "Frequency of HbA1c measurement can vary between 3 to 6 months."
+      ],
+      "key_differences": [
+        "HAS does not provide explicit guidance on the frequency of HbA1c measurement.",
+        "NICE specifies that once HbA1c is stable, it should be measured every 6 months.",
+        "IQWiG specifies a range of every 3 to 6 months without conditions."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "not_applicable",
+          "reasoning": "This dimension is not relevant to the question about HbA1c measurement frequency."
+        },
+        "named_molecules": {
+          "assessment": "not_applicable",
+          "reasoning": "This dimension is not relevant to the question about HbA1c measurement frequency."
+        },
+        "patient_stratification": {
+          "assessment": "agree",
+          "reasoning": "All guidelines address adults with type 2 diabetes without additional stratification."
+        },
+        "recommendation_strength": {
+          "assessment": "partial_agree",
+          "reasoning": "NICE and IQWiG provide specific recommendations, while HAS does not provide explicit guidance."
+        },
+        "contraindications": {
+          "assessment": "not_applicable",
+          "reasoning": "This dimension is not relevant to the question about HbA1c measurement frequency."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 37.8
+}

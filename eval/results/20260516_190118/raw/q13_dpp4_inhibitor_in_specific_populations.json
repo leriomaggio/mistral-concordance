@@ -1,0 +1,104 @@
+{
+  "question_id": "q13_dpp4_inhibitor_in_specific_populations",
+  "question_text": "Is a DPP-4 inhibitor recommended for an adult with type 2 diabetes and heart failure, or for an adult with type 2 diabetes and chronic kidney disease who needs further medicines?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "contradiction",
+  "difficulty": "hard",
+  "workflow_result": {
+    "query": "Is a DPP-4 inhibitor recommended for an adult with type 2 diabetes and heart failure, or for an adult with type 2 diabetes and chronic kidney disease who needs further medicines?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "### **Heart Failure (Any Ejection Fraction)**\n**Recommendation 1.26.1 (NG28, 2026):**\n> For adults with type 2 diabetes and heart failure who need further medicines to reach their individualised glycaemic targets:\n> - **Offer to add a DPP-4 inhibitor** to their current treatment.\n> - If this is contraindicated, not tolerated, or not effective, offer to add:\n>   - A sulfonylurea, or\n>   - An insulin-based treatment.",
+          "**Rationale:**\n> Evidence for people with heart failure showed that **DPP-4 inhibitors were effective at reducing HbA1c and relatively safe**. Based on this evidence, the committee recommended a DPP-4 inhibitor as the **first choice** for people with heart failure who need further medicines. All DPP-4 inhibitors have similar clinical efficacy, and no particular medicine was more cost-effective than others.",
+          "---",
+          "### **Chronic Kidney Disease (CKD)**\n**Recommendation 1.30.1 (NG28, 2026):**\n> For adults with type 2 diabetes and chronic kidney disease who need further medicines to reach their individualised glycaemic targets:\n> - **Consider adding a DPP-4 inhibitor**.\n> - If they are already taking a DPP-4 inhibitor, or if it is contraindicated, not tolerated, or not effective, consider adding:\n>   - Pioglitazone, or\n>   - A sulfonylurea (if eGFR > 30 ml/min/1.73 m\u00b2), or\n>   - An insulin-based treatment.",
+          "**Rationale:**\n> The committee recommended DPP-4 inhibitors for this group based on their **effectiveness in reducing HbA1c and fewer adverse effects** compared to other options. If DPP-4 inhibitors are unsuitable, alternatives (pioglitazone, sulfonylureas, or insulin) should be considered on a **case-by-case basis**, weighing risks (e.g., hypoglycemia, heart failure, fractures) and benefits.",
+          "---\n### **CKD by eGFR Subgroups (NG28, 2026)**\n- **eGFR 20\u201330 ml/min/1.73 m\u00b2:**\n  > Offer **dapagliflozin or empagliflozin + a DPP-4 inhibitor**.",
+          "- **eGFR < 20 ml/min/1.73 m\u00b2:**\n  > **Consider a DPP-4 inhibitor** as the primary option.\n  > If contraindicated/not tolerated, consider **pioglitazone or insulin** (sulfonylureas are avoided due to hypoglycemia risk in advanced CKD).",
+          "---\n**Key Notes:**\n- DPP-4 inhibitors are **not first-line** for initial therapy but are recommended **when further medicines are needed** in both heart failure and CKD.\n- **SGLT-2 inhibitors** (e.g., dapagliflozin, empagliflozin) are prioritized in **earlier-stage CKD (eGFR > 20)** alongside DPP-4 inhibitors.\n- **Individualized decision-making** is emphasized, accounting for comorbidities, tolerability, and patient preferences."
+        ],
+        "summary": "Yes, a DPP-4 inhibitor is recommended for both adults with type 2 diabetes and heart failure who need further medicines to reach their individualized glycaemic targets, and for adults with type 2 diabetes and chronic kidney disease who need further medicines, provided that it is suitable, tolerated, and effective. In the case of heart failure, it is the first choice, while in chronic kidney disease, it is considered as an option, and other factors such as comorbidities, tolerability, and patient preferences are taken into account.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Pour un adulte avec diab\u00e8te de type 2 et insuffisance cardiaque :**",
+          "---\n**Source :** *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024*\n**Grade B \u2013 Recommandation R.127 (p. 31)** :\n*\u00ab La sitagliptine peut \u00eatre utilis\u00e9e en cas d\u2019insuffisance cardiaque si n\u00e9cessaire pour am\u00e9liorer le contr\u00f4le glyc\u00e9mique, car les donn\u00e9es ne montrent pas de surrisque d\u2019hospitalisation pour insuffisance cardiaque associ\u00e9 \u00e0 cette mol\u00e9cule. \u00bb*",
+          "---\n**Source :** *HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025* (p. 55)\n*\u00ab En cas d\u2019intol\u00e9rance ou de contre-indication [aux iSGLT2], les aGLP-1 sont une alternative [\u2026] mais doivent \u00eatre \u00e9vit\u00e9s en cas d\u2019insuffisance cardiaque instable ou d\u2019hospitalisation pour insuffisance cardiaque. \u00bb*\n*Aucune mention explicite des iDPP4 comme traitement de premi\u00e8re intention dans ce contexte.*",
+          "---",
+          "---",
+          "**Pour un adulte avec diab\u00e8te de type 2 et maladie r\u00e9nale chronique (MRC) :**",
+          "---\n**Source :** *HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024*\n**Grade AE \u2013 Recommandation R.61 (p. 19)** :\n*\u00ab En cas d\u2019intol\u00e9rance ou de contre-indication \u00e0 la metformine, il est recommand\u00e9 de prescrire [\u2026] :\n- **iSGLT2 ou un aGLP1*** *pour leurs effets cardio- et n\u00e9phroprotecteurs*,\n- **iDPP4**, *option la plus simple pour la pratique clinique en l\u2019absence d\u2019insuffisance cardiaque, de maladie cardiovasculaire ath\u00e9roscl\u00e9reuse \u00e9tablie, de n\u00e9phropathie diab\u00e9tique ou d\u2019un haut risque cardiovasculaire*. \u00bb*",
+          "---\n**Note contextuelle (p. 19)** :\n*\u00ab *\u00c0 la date de l\u2019actualisation (mai 2024), la sitagliptine est la seule iDPP4 rembours\u00e9e en monoth\u00e9rapie chez l\u2019insuffisant r\u00e9nal (en cas de CI/intol\u00e9rance \u00e0 la metformine), les autres iDPP4 n\u2019\u00e9tant pas rembours\u00e9es dans cette indication.* \u00bb*",
+          "---\n**Source :** *HAS \u2022 Parcours de soins du patient adulte vivant avec un diab\u00e8te de type 2 \u2022 juin 2025* (p. 45)\n*\u00ab Contr\u00f4le glyc\u00e9mique : effet n\u00e9phroprotecteur des **iSGLT2 ou des aGLP1** (si le DFG le permet), ind\u00e9pendamment de l\u2019HbA1c [\u2026].\n*Les iDPP4 ne sont pas mentionn\u00e9es comme option prioritaire dans la MRC.* \u00bb*"
+        ],
+        "summary": "Based on the provided clinical guideline excerpts, a DPP-4 inhibitor (such as sitagliptine) is recommended for an adult with type 2 diabetes and chronic kidney disease who needs further medicines, in cases of intolerance or contraindication to metformin. However, in the context of heart failure, the guidelines suggest that DPP-4 inhibitors should be used with caution, and their use is not explicitly recommended as a first-line treatment. Instead, SGLT2 inhibitors or GLP-1 receptor agonists are preferred in this context, but should be avoided in cases of unstable heart failure or hospitalization for heart failure.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "## 4.4.4.2.3 Patientinnen und Patienten mit Herzinsuffizienz (Linksventrikul\u00e4re Ejektionsfraktion < 40 %) (V1.5.2.3)",
+          "**Wortlaut der aktuellen DMP-A-RL zu diesem Versorgungsaspekt:**",
+          "\u201eDiese Patientinnen und Patienten sollten prim\u00e4r, d. h. unabh\u00e4ngig vom HbA1c-Wert und zus\u00e4tzlich zur Standardtherapie, eine Kombinationstherapie aus Metformin plus Dapagliflozin, nachrangig Metformin plus Empagliflozin erhalten, wenn Patientinnen und Patienten nach Abw\u00e4gung der Wirkungen und Nebenwirkungen dazu bereit sind. Die Kombinationstherapie mit Metformin ist bei Vorliegen einer dekompensierten Herzinsuffizienz kontraindiziert.\u201c",
+          "---",
+          "## 4.4.4.4 Antidiabetika ohne gesicherte g\u00fcnstige Beeinflussung klinischer Endpunkte (V1.5.4)",
+          "**Wortlaut der aktuellen DMP-A-RL zu diesem Versorgungsaspekt:**",
+          "- DPP-4-Inhibitoren (Dipeptidyl-Peptidase-4-Inhibitoren, Gliptine)",
+          "---",
+          "## Chronische Nierenkrankheit",
+          "| Zugrunde liegende Empfehlung(en)"
+        ],
+        "summary": "Based on the provided clinical guideline excerpts, a DPP-4 inhibitor (such as Gliptins) is not recommended for an adult with type 2 diabetes and heart failure, as they should primarily receive a combination therapy of Metformin plus Dapagliflozin or Metformin plus Empagliflozin, if they are willing to consider the effects and side effects. However, for an adult with type 2 diabetes and chronic kidney disease who needs further medications, the guideline does not specify whether a DPP-4 inhibitor is contraindicated or not. It is essential to consult the specific guidelines for chronic kidney disease to determine the appropriate treatment in this case.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "contradiction",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "DPP-4 inhibitors are considered for adults with type 2 diabetes and chronic kidney disease.",
+        "Caution is advised in certain clinical contexts."
+      ],
+      "key_differences": [
+        "Preference and sequencing of DPP-4 inhibitors vary across guidelines.",
+        "Specific molecules are not uniformly recommended.",
+        "Recommendation strengths and specific contraindications differ."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "partial_agree",
+          "reasoning": "All guidelines consider DPP-4 inhibitors, but their recommendations vary in terms of preference and sequencing."
+        },
+        "named_molecules": {
+          "assessment": "partial_agree",
+          "reasoning": "Specific molecules are mentioned in some guidelines (e.g., sitagliptin in HAS, gliptins in IQWiG), but not uniformly across all."
+        },
+        "patient_stratification": {
+          "assessment": "partial_agree",
+          "reasoning": "Guidelines consider similar patient groups but differ in specific eligibility criteria and considerations."
+        },
+        "recommendation_strength": {
+          "assessment": "disagree",
+          "reasoning": "Recommendation strengths vary significantly, with NICE recommending DPP-4 inhibitors, HAS suggesting caution, and IQWiG not recommending them for heart failure."
+        },
+        "contraindications": {
+          "assessment": "partial_agree",
+          "reasoning": "Guidelines mention similar safety considerations but differ in specific contraindications and warnings."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 87.9
+}

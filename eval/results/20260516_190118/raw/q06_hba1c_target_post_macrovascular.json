@@ -1,0 +1,91 @@
+{
+  "question_id": "q06_hba1c_target_post_macrovascular",
+  "question_text": "What HbA1c target is recommended for an adult with type 2 diabetes and an established macrovascular complication (e.g., myocardial infarction with heart failure, severe coronary disease, polyarterial disease, recent stroke)?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "partial",
+  "difficulty": "hard",
+  "workflow_result": {
+    "query": "What HbA1c target is recommended for an adult with type 2 diabetes and an established macrovascular complication (e.g., myocardial infarction with heart failure, severe coronary disease, polyarterial disease, recent stroke)?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Excerpts from NICE NG28 (2026) on HbA1c targets for adults with type 2 diabetes and established macrovascular complications:**",
+          "1. **General HbA1c Targets (1.5.7, 1.5.8):**\n   - *\"For adults whose type 2 diabetes is managed either by healthy living and diet, or healthy living and diet combined with an initial medication regimen that is not associated with hypoglycaemia, support them to aim for an HbA1c level of 48 mmol/mol (6.5%). For adults on a medicine associated with hypoglycaemia, support them to aim for an HbA1c level of 53 mmol/mol (7.0%).\"*\n   - *\"If HbA1c levels are not adequately controlled by the initial medication regimen and rise to 58 mmol/mol (7.5%) or higher, reinforce advice about diet, healthy living and adherence to medicines and support the person to aim for an HbA1c level of 53 mmol/mol (7.0%) and intensify medicines.\"*",
+          "2. **Individualized Considerations (1.5.9):**\n   - *\"Consider relaxing the target HbA1c level on a case-by-case basis and in discussion with adults with type 2 diabetes, with particular consideration for people who are older or frailer, if:*\n     - *they are unlikely to achieve longer-term risk-reduction benefits, for example, people with a reduced life expectancy*\n     - *tight blood glucose control would put them at high risk if they developed hypoglycaemia*\n     - *intensive management would not be appropriate, for example if they have significant comorbidities.\"*",
+          "3. **Atherosclerotic Cardiovascular Disease (1.27.1, 1.27.2):**\n   - While not explicitly stating a modified HbA1c target, the guideline emphasizes **individualized glycaemic targets** for adults with **atherosclerotic cardiovascular disease** (e.g., post-MI, heart failure, stroke) and recommends:\n     - *\"Offer to add subcutaneous semaglutide (Ozempic) for its cardiovascular and renal benefits.\"*\n     - *\"If further medicines are needed to reach their **individualised glycaemic targets**, offer a sulfonylurea, pioglitazone, or insulin-based treatment.\"*",
+          "4. **Heart Failure (1.14.1, 1.14.2):**\n   - For adults with **type 2 diabetes and heart failure**, the focus is on **holistic cardiovascular/renal protection** (e.g., SGLT-2 inhibitors + metformin) rather than a strict HbA1c threshold, reinforcing **individualized targets**.",
+          "---\n**Key Takeaway:**\nThe guideline **does not specify a distinct HbA1c target** for macrovascular complications but **mandates individualized targets** (e.g., 48\u201353 mmol/mol or relaxed further) based on comorbidities, hypoglycemia risk, and life expectancy. **Cardiovascular/renal benefits of medications (e.g., SGLT-2 inhibitors, GLP-1 RAs) are prioritized** alongside HbA1c goals.",
+          "*(Source: NICE NG28, Sections 1.5.7\u20131.5.9, 1.27, 1.14)*"
+        ],
+        "summary": "The NICE NG28 guideline recommends individualized HbA1c targets for adults with type 2 diabetes and established macrovascular complications, such as myocardial infarction with heart failure, severe coronary disease, polyarterial disease, or recent stroke. The targets may range from 48-53 mmol/mol (6.5-7.0%) based on the person's specific circumstances, comorbidities, hypoglycemia risk, and life expectancy. The focus is on achieving holistic cardiovascular/renal protection through medications like SGLT-2 inhibitors, GLP-1 receptor agonists, and other treatments tailored to the individual's needs.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024\u20132025) on HbA1c targets for adults with type 2 diabetes and established macrovascular complications:**",
+          "---",
+          "**From *has_has-rbp-dt2-2024.pdf* (May 2024):**\n*\u00ab Patients avec ant\u00e9c\u00e9dent de complication macrovasculaire\n| Profil du patient | HbA1c cible |\n| --- | --- |\n| Consid\u00e9r\u00e9e comme \u00e9volu\u00e9e : infarctus du myocarde (IDM) avec insuffisance cardiaque, atteinte coronarienne s\u00e9v\u00e8re (tronc commun ou atteinte tritronculaire ou atteinte de l\u2019interventriculaire ant\u00e9rieur proximal), atteinte polyart\u00e9rielle (au moins deux territoires art\u00e9riels symptomatiques), art\u00e9riopathie oblit\u00e9rante des membres inf\u00e9rieurs symptomatique et accident vasculaire c\u00e9r\u00e9bral r\u00e9cent (< 6 mois) | **\u2264 8 %** |\u00bb*",
+          "---",
+          "**From *has_has-gps-dt2-2025.pdf* (June 2025):**\n*\u00ab Patients avec ant\u00e9c\u00e9dent de complications macrovasculaires\n| Profil du patient | HbA1c cible |\n| --- | --- |\n| Consid\u00e9r\u00e9e comme \u00e9volu\u00e9e : infarctus du myocarde (IDM) avec insuffisance cardiaque, atteinte coronarienne s\u00e9v\u00e8re (tronc commun ou atteinte tritronculaire ou atteinte de l\u2019interventriculaire ant\u00e9rieur proximal), atteinte polyart\u00e9rielle (au moins deux territoires art\u00e9riels symptomatiques), art\u00e9riopathie oblit\u00e9rante des membres inf\u00e9rieurs symptomatique et accident vasculaire c\u00e9r\u00e9bral r\u00e9cent (<6 mois) | **\u2264 8 %** |\u00bb*"
+        ],
+        "summary": "The HbA1c target recommended for an adult with type 2 diabetes and an established macrovascular complication, such as myocardial infarction with heart failure, severe coronary disease, polyarterial disease, or recent stroke (within 6 months), is \u2264 8% according to the HAS guidelines in both May 2024 and June 2025.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus *IQWiG-Abschlussbericht V24-11 (13.10.2025)*:**",
+          "> *\u201eBei Vorliegen makroangiopathischer Komplikationen sollte der HbA1c-Zielwert auf **7,0\u20137,5 % (53\u201358 mmol/mol)** angehoben werden.\u201c*\n> *(Quelle: [iqwig_iqwig-v24-11.pdf, S. 88](a54f9866-8eab-464b-85ee-1185032c5576))*",
+          "---\n**Hinweis:** F\u00fcr detaillierte Kontextfaktoren (z. B. individuelle Risikoabw\u00e4gung, Komorbidit\u00e4ten) siehe die vollst\u00e4ndige Leitlinie."
+        ],
+        "summary": "The recommended HbA1c target for an adult with type 2 diabetes and an established macrovascular complication, such as myocardial infarction with heart failure, severe coronary disease, polyarterial disease, or recent stroke, is 7.0-7.5% (53-58 mmol/mol), according to the IQWiG-Abschlussbericht V24-11 from October 13, 2025. However, it is important to note that this recommendation may vary based on individual risk assessment and comorbidities. For a more detailed context, please refer to the complete guideline.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "All guidelines recommend individualized HbA1c targets for adults with type 2 diabetes and established macrovascular complications."
+      ],
+      "key_differences": [
+        "NICE recommends a range of 48-53 mmol/mol (6.5-7.0%)",
+        "HAS recommends a target of \u2264 8%",
+        "IQWiG recommends a target of 7.0-7.5% (53-58 mmol/mol)"
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "not_applicable",
+          "reasoning": "The question pertains to HbA1c targets, not drug classes."
+        },
+        "named_molecules": {
+          "assessment": "not_applicable",
+          "reasoning": "The question pertains to HbA1c targets, not specific molecules."
+        },
+        "patient_stratification": {
+          "assessment": "partial_agree",
+          "reasoning": "All guidelines consider macrovascular complications, but specific criteria and thresholds vary."
+        },
+        "recommendation_strength": {
+          "assessment": "not_applicable",
+          "reasoning": "The question pertains to HbA1c targets, not recommendation strength."
+        },
+        "contraindications": {
+          "assessment": "not_applicable",
+          "reasoning": "The question pertains to HbA1c targets, not contraindications."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 65.7
+}

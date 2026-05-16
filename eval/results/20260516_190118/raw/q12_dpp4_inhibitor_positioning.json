@@ -1,0 +1,100 @@
+{
+  "question_id": "q12_dpp4_inhibitor_positioning",
+  "question_text": "How is a DPP-4 inhibitor positioned in the management algorithm for an adult with type 2 diabetes?",
+  "jurisdictions": [
+    "NICE",
+    "HAS",
+    "IQWIG"
+  ],
+  "expected_concordance": "contradiction",
+  "difficulty": "medium",
+  "workflow_result": {
+    "query": "How is a DPP-4 inhibitor positioned in the management algorithm for an adult with type 2 diabetes?",
+    "condition": "type-2-diabetes",
+    "jurisdiction_results": [
+      {
+        "jurisdiction": "nice-uk",
+        "retrieved_chunks": [
+          "**Excerpts from NICE NG28 on the positioning of DPP-4 inhibitors in the management algorithm for adults with type 2 diabetes:**",
+          "---",
+          "**General Positioning (No Relevant Comorbidities):**\n> **1.25.1** For adults with type 2 diabetes and **no relevant comorbidity** who need further medicines to reach their individualised glycaemic targets:\n> - **Offer to add a DPP-4 inhibitor** to their current treatment.\n> - If this is contraindicated, not tolerated, or not effective, offer to add:\n>   - a sulfonylurea **or**\n>   - pioglitazone **or**\n>   - an insulin-based treatment.",
+          "---\n**For People with Heart Failure (Any Ejection Fraction):**\n> Evidence showed that **DPP-4 inhibitors were effective at reducing HbA1c and relatively safe** for people with heart failure. The committee recommended that a **DPP-4 inhibitor should be the first choice** for people with heart failure who need further medicines.",
+          "---\n**For People with Chronic Kidney Disease (eGFR Considerations):**\n> - **eGFR between 20\u201330 ml/min/1.73 m\u00b2:**\n  > Adding a **DPP-4 inhibitor was recommended** because it is effective at reducing HbA1c and relatively safe.\n> - **eGFR below 20 ml/min/1.73 m\u00b2:**\n  > **DPP-4 inhibitors are effective** at reducing HbA1c and have fewer adverse effects than other options. If contraindicated or ineffective, consider pioglitazone or insulin-based treatment.",
+          "---\n**For People at Higher Risk of Cardiovascular Disease:**\n> Evidence showed **DPP-4 inhibitors were effective at reducing HbA1c and relatively safe** for this group. They were recommended as a choice when GLP-1 receptor agonists or tirzepatide are not appropriate.",
+          "---\n**Avoiding Redundant Combinations:**\n> The committee agreed that **combining a GLP-1 receptor agonist (or tirzepatide) and a DPP-4 inhibitor would not add value**, as they act on similar pathways and are unlikely to provide additional clinical or cost-effective benefits.",
+          "---\n**Shared Decision-Making and Individualisation:**\n> - **1.22.1** When reviewing treatments, make a **shared decision** about changes with the person with type 2 diabetes.\n> - **1.22.2** Optimise current treatment before changing therapies, considering adverse effects, adherence, and lifestyle factors.",
+          "---\n**Cost and Practice Implications:**\n> The recommendations on DPP-4 inhibitors **do not reflect a significant change in current practice** and are unlikely to increase resource use. Services should default to the **lowest acquisition cost** DPP-4 inhibitor unless patient-specific factors dictate otherwise."
+        ],
+        "summary": "In the management algorithm for an adult with type 2 diabetes, a DPP-4 inhibitor is generally offered as the first additional medicine to reach individualized glycaemic targets when there are no relevant comorbidities. For individuals with heart failure, chronic kidney disease, or higher risk of cardiovascular disease, DPP-4 inhibitors are considered the first choice due to their effectiveness and relative safety. However, in cases where DPP-4 inhibitors are contraindicated, not tolerated, or not effective, alternative treatments such as sulfonylureas, pioglitazone, or insulin-based treatments may be considered. It is also important to note that combining a GLP-1 receptor agonist (or tirzepatide) and a DPP-4 inhibitor is not recommended due to their similar pathways and lack of additional benefits. Shared decision-making and individualization are emphasized in the choice of treatment, considering factors such as adverse effects, adherence, and lifestyle factors. The use of DPP-4 inhibitors is unlikely to significantly change current practice or increase resource use, with the lowest acquisition cost DPP-4 inhibitor being the default choice unless patient-specific factors dictate otherwise.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "has-france",
+        "retrieved_chunks": [
+          "**Excerpts from HAS guidelines (2024-2025) on the positioning of DPP-4 inhibitors in the management of type 2 diabetes in adults:**",
+          "---",
+          "**1. In case of metformin intolerance or contraindication (monotherapy alternative):**\n> *\"En cas d\u2019intol\u00e9rance ou de contre-indication \u00e0 la metformine, il est recommand\u00e9 de prescrire une des autres alternatives possibles adapt\u00e9e aux autres param\u00e8tres du patient (statut cardiovasculaire, r\u00e9nal, cardiaque, \u00e2ge, etc.) et selon ordre de pr\u00e9f\u00e9rence (grade AE) :\n> - **iSGLT2 ou un aGLP1*** pour leurs effets cardio- et n\u00e9phroprotecteurs, ou leur impact pond\u00e9ral ;\n> - **iDPP4**, option la plus simple pour la pratique clinique **en l\u2019absence d\u2019insuffisance cardiaque, de maladie cardiovasculaire ath\u00e9roscl\u00e9reuse \u00e9tablie, de n\u00e9phropathie diab\u00e9tique ou d\u2019un haut risque cardiovasculaire**).\n> *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, p. 19)*",
+          "---",
+          "**2. In tritherapy (after failure of metformin-based bitherapeutic regimens):**\n> *\"En trith\u00e9rapie avec MET (\u00e0 dose optimale tol\u00e9r\u00e9e), les sch\u00e9mas th\u00e9rapeutiques suivants peuvent \u00eatre propos\u00e9s (grade C), sous r\u00e9serve d\u2019absence d\u2019association contre-indiqu\u00e9e ou d\u2019intol\u00e9rance \u00e0 une mol\u00e9cule et par ordre pr\u00e9f\u00e9rentiel :\n> - iSGLT2 ou aGLP1 si ces mol\u00e9cules ne sont pas d\u00e9j\u00e0 incluses dans la PEC ;\n> - **iDPP4 en l\u2019absence d\u2019aGLP1 d\u00e9j\u00e0 inclus dans la PEC et en l\u2019absence de CI \u00e0 l\u2019association** ;\n> - sulfamide hypoglyc\u00e9miant (en surveillant la prise de poids et la survenue d\u2019hypoglyc\u00e9mies) ;\n> - r\u00e9paglinide (demi-vie courte) ; ou inhibiteurs des alphaglucosidases intestinales.\"\n> *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, p. 22)*",
+          "---\n**3. Contraindication to specific associations:**\n> *\"Il n\u2019y a pas lieu d\u2019associer **GLP1 et iDPP4**, association pour laquelle il n\u2019a pas \u00e9t\u00e9 rapport\u00e9 de b\u00e9n\u00e9fice particulier.\"\n> *(HAS \u2022 Strat\u00e9gie th\u00e9rapeutique du patient vivant avec un diab\u00e8te de type 2 \u2022 mai 2024, p. 22)*",
+          "---\n**4. Context of use (simplicity vs. cardioprotective/nephroprotective priorities):**\n> *\"Les iDPP4 repr\u00e9sentent **l\u2019option la plus simple pour la pratique clinique** en l\u2019absence des crit\u00e8res priorisant les iSGLT2/aGLP1 (effets cardiovasculaires/r\u00e9naux ou impact pond\u00e9ral).\"\n> *(Interpr\u00e9tation des recommandations, HAS 2024, p. 19 et 22)*"
+        ],
+        "summary": "In the management algorithm for an adult with type 2 diabetes, a DPP-4 inhibitor (iDPP4) is positioned as a second-line monotherapy alternative when metformin is contraindicated or not tolerated. In tritherapy, iDPP4 can be considered after failure of metformin-based bitherapeutic regimens, in the absence of specific contraindications or intolerance, and when there are no priority criteria for SGLT2 inhibitors or GLP-1 receptor agonists (such as cardiovascular/renal benefits or weight management). However, iDPP4 should not be combined with GLP-1 receptor agonists due to a lack of reported additional benefit from this combination. iDPP4 is considered the simplest option for clinical practice when the criteria prioritizing SGLT2 inhibitors/GLP-1 receptor agonists (for their cardiovascular/renal effects or weight management) are not met.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      },
+      {
+        "jurisdiction": "iqwig-germany",
+        "retrieved_chunks": [
+          "**Auszug aus dem IQWiG-Abschlussbericht V24-11 (13.10.2025) zu DPP-4-Hemmern im Therapiealgorithmus bei Typ-2-Diabetes:**",
+          "---",
+          "**1. Allgemeine Positionierung (ohne spezifische Komorbidit\u00e4ten):**\n*\u201eDPP-4-Inhibitoren (Dipeptidyl-Peptidase-4-Inhibitoren, Gliptine)\u201c* werden in der **DMP-A-RL** unter **\u201eAntidiabetika ohne gesicherte g\u00fcnstige Beeinflussung klinischer Endpunkte\u201c** (V1.5.4) aufgef\u00fchrt.\n*(Quelle: IQWiG V24-11, S. 61)*",
+          "---",
+          "**2. Empfehlungen zur Kombinationstherapie (NICE 2022, zitiert in IQWiG V24-11):**\n- **Monotherapie unzureichend:**\n  *\u201eFalls die Monotherapie (z. B. Metformin) das individuelle HbA1c-Ziel nicht erreicht, kann als n\u00e4chste Stufe **ein DPP-4-Hemmer** (oder Pioglitazon, Sulfonylharnstoff, SGLT2-Hemmer*) hinzugef\u00fcgt werden.\u201c*\n  *(NICE 2022, S. 20; *SGLT2-Hemmer nur bei spezifischen Kriterien)*",
+          "- **Dualtherapie unzureichend:**\n  *\u201eBei unzureichender Kontrolle unter Dualtherapie (z. B. Metformin + anderes Orales) kann eine **Tripeltherapie mit DPP-4-Hemmer** (oder Pioglitazon, Sulfonylharnstoff, SGLT2-Hemmer) erwogen werden \u2013 oder der Beginn einer Insulintherapie.\u201c*\n  *(NICE 2022, S. 20f)*",
+          "---\n**Hinweis:** Die Auswahl soll **individuell** unter Ber\u00fccksichtigung von Komorbidit\u00e4ten, Hypoglyk\u00e4mierisiko und Patientenpr\u00e4ferenzen erfolgen (vgl. *Shared Decision-Making*, IQWiG V24-11, S. 12).",
+          "---\n**Quellen:**\n- IQWiG-Abschlussbericht V24-11 (2025), Kap. **4.4.4.4** (S. 61) und **Tabelle 47** (S. 74).\n- NICE 2022 (zitiert in IQWiG V24-11, S. 20f)."
+        ],
+        "summary": "In the management algorithm for an adult with type 2 diabetes, a DPP-4 inhibitor (Dipeptidyl-Peptidase-4-Inhibitor, Gliptin) is listed under \"Antidiabetica without established beneficial influence on clinical endpoints\" in the DMP-A-RL (German Medical Association's Therapy Guidelines). If monotherapy (such as Metformin) fails to reach the individual HbA1c target, a DPP-4 inhibitor can be added as the next step. If dual therapy (such as Metformin plus another oral medication) is insufficient, a triple therapy with a DPP-4 inhibitor (or Pioglitazone, Sulfonylurea, SGLT2 inhibitor) may be considered, or the initiation of insulin therapy. The choice should be individualized, taking into account comorbidities, hypoglycemia risk, and patient preferences.",
+        "model_used": "mistral-7b-instruct-v0.3-4bit"
+      }
+    ],
+    "concordance": {
+      "score": "partial",
+      "reasoning": "Aggregated from per-dimension assessments via deterministic rule.",
+      "key_agreements": [
+        "DPP-4 inhibitors are positioned as second-line or additional therapy.",
+        "DPP-4 inhibitors should not be combined with GLP-1 receptor agonists."
+      ],
+      "key_differences": [
+        "Specific criteria and considerations for using DPP-4 inhibitors vary across guidelines.",
+        "The strength and context of recommendations for DPP-4 inhibitors differ."
+      ],
+      "dimensions": {
+        "drug_class": {
+          "assessment": "agree",
+          "reasoning": "All guidelines position DPP-4 inhibitors as a second-line or additional therapy in the management of type 2 diabetes."
+        },
+        "named_molecules": {
+          "assessment": "not_applicable",
+          "reasoning": "No specific molecules are named in the provided summaries."
+        },
+        "patient_stratification": {
+          "assessment": "partial_agree",
+          "reasoning": "Guidelines generally agree on patient stratification but differ in specific criteria and considerations for using DPP-4 inhibitors."
+        },
+        "recommendation_strength": {
+          "assessment": "partial_agree",
+          "reasoning": "While all guidelines recommend DPP-4 inhibitors, the strength and context of recommendations vary."
+        },
+        "contraindications": {
+          "assessment": "agree",
+          "reasoning": "All guidelines agree that DPP-4 inhibitors should not be combined with GLP-1 receptor agonists."
+        }
+      }
+    },
+    "clinician_review_required": true,
+    "clinician_approved": true,
+    "clinician_notes": "auto-approved (eval mode)"
+  },
+  "elapsed_seconds": 84.5
+}
