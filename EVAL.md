@@ -144,6 +144,28 @@ Easy questions have lower retrieval than hard questions. This is a corpus covera
 
 Contradiction questions achieve perfect retrieval (30/30) but near-zero concordance accuracy (1/7). The system retrieves the right evidence and summarises it correctly, then misjudges the degree of disagreement. This is the conciliation bias in aggregate.
 
+## Level-2 scoring (per-dimension)
+
+The v2 ground truth (`eval/eval_questions_t2dm_v2.yaml`) adds per-dimension concordance assessments across five clinical dimensions: drug_class, named_molecules, patient_stratification, recommendation_strength, and contraindications.
+
+The system's concordance step now runs in two stages. Stage A: the LLM produces a per-dimension assessment for each of the five dimensions (using the vocabulary agree, partial_agree, disagree, not_applicable). Stage B: a deterministic Python rule aggregates the per-dimension assessments into the final concordance label.
+
+Level-2 scoring compares the system's per-dimension assessments against the expected values. Scoring is exact match on the four-value enum. No partial credit.
+
+Aggregation rule for Stage B:
+
+- All agree or not_applicable: high
+- Any disagree: contradiction
+- Mix of agree, partial_agree, not_applicable: partial
+
+Four questions (q07, q08, q09, q15) have a `consistency_flag` where the rule-derived label diverges from the v1 human-adjudicated label. These are flagged in the report for human awareness. Level 1 scores against the human-adjudicated label; level 2 scores against the per-dimension expected values. Both are canonical.
+
+To run the v2 evaluation:
+
+```bash
+uv run python -m clinical_demo.eval --version v2
+```
+
 ## What would be added for production scale
 
 - Orders of magnitude more questions. The current 17 establish the methodology, not the scale.

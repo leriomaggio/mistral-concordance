@@ -108,6 +108,8 @@ Demo simplicity. Streamlit is already the user surface; approving in the same UI
 
 Using the same model family to grade itself is circular evaluation. Deterministic metrics (string matching, embedding similarity, exact label comparison) are methodologically defensible under questioning. They also surface real failure modes. The conciliation-bias finding emerged precisely because the evaluation did not smooth over the concordance classifier's systematic errors. An LLM-as-judge would likely have obscured it.
 
+The eval harness scores at two levels. Level 1 compares the system's holistic concordance label against the human-adjudicated ground truth. Level 2 compares the system's per-dimension assessments (five clinical dimensions) against per-dimension expected values. Both levels use deterministic scoring only.
+
 See [EVAL.md](EVAL.md) for the full methodology and findings.
 
 ## Reproducibility
