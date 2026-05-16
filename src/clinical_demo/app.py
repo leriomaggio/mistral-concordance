@@ -59,7 +59,10 @@ def get_client() -> Mistral:
     return Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
 
-def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictions: list[str]) -> str:
+def trigger_workflow(
+    client: Mistral, question: str, condition: str, jurisdictions: list[str],
+    eval_mode: bool = False,
+) -> str:
     """Start a workflow execution and return the execution ID.
 
     Args:
@@ -67,6 +70,7 @@ def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictio
         question: Free-text clinical question.
         condition: Clinical condition identifier (e.g. "type-2-diabetes").
         jurisdictions: List of jurisdiction keys to query.
+        eval_mode: If True, the workflow auto-approves HITL pauses.
 
     Returns:
         The execution ID string for the started workflow.
@@ -78,6 +82,7 @@ def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictio
             "question": question,
             "condition": condition,
             "jurisdictions": jurisdictions,
+            "eval_mode": eval_mode,
         },
     )
     return response.execution_id
@@ -182,18 +187,19 @@ def get_result(client: Mistral, execution_id: str):
     return execution.result
 
 
-def run_workflow_and_display(question: str, jurisdictions: list[str]):
+def run_workflow_and_display(question: str, jurisdictions: list[str], eval_mode: bool = False):
     """Execute the workflow, display progress, and store the result in session state.
 
     Args:
         question: The clinical question text.
         jurisdictions: Workflow jurisdiction keys.
+        eval_mode: If True, the workflow auto-approves HITL pauses.
     """
     client = get_client()
 
     with st.status("Running workflow...", expanded=True) as status_ui:
         st.write("Triggering workflow execution...")
-        execution_id = trigger_workflow(client, question, "type-2-diabetes", jurisdictions)
+        execution_id = trigger_workflow(client, question, "type-2-diabetes", jurisdictions, eval_mode=eval_mode)
         st.write(f"Execution: `{execution_id[:16]}...`")
 
         final_status = poll_with_progress(client, execution_id, st, jurisdictions)
@@ -308,6 +314,8 @@ if mode == "Demo":
 
     if run_button:
         run_workflow_and_display(question, selected)
+        if st.session_state.get("result"):
+            st.rerun()
 
     # HITL review form
     if st.session_state.get("waiting_for_review"):
@@ -390,7 +398,9 @@ elif mode == "Eval":
         run_eval = st.button("Run", type="primary")
 
         if run_eval:
-            run_workflow_and_display(eq.question, workflow_jurs)
+            run_workflow_and_display(eq.question, workflow_jurs, eval_mode=True)
+            if st.session_state.get("result"):
+                st.rerun()
 
         # Results + comparison
         if st.session_state.get("result"):
