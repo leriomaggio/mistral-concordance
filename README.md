@@ -70,6 +70,7 @@ src/clinical_demo/        Application code
   models.py               Pydantic models for workflow I/O
   settings.py             Configuration and dependency injection
   app.py                  Streamlit UI
+  telemetry.py            Execution telemetry (trace summary, activity timeline)
   worker.py               Workflow worker entrypoint
   eval/                   Evaluation harness (loader, runner, metrics, report)
 
@@ -84,7 +85,7 @@ docs/                     Architecture diagram
 
 ## What this demonstrates
 
-Mistral Workflows as the orchestration layer, with durable execution and automatic retry across a multi-step AI pipeline. Mistral Libraries as the knowledge layer, with real clinical guideline PDFs indexed and queried via the conversations API. A two-envelope architecture splitting inference between on-device (local MLX for throughput and sovereignty) and cloud (Mistral Medium for reasoning quality). Human-in-the-loop as a workflow primitive, pausing and resuming on clinician signal without custom queue infrastructure. Observability via the Studio Executions tab, providing a full audit trail of every workflow run.
+Mistral Workflows as the orchestration layer, with durable execution and automatic retry across a multi-step AI pipeline. Mistral Libraries as the knowledge layer, with real clinical guideline PDFs indexed and queried via the conversations API. A two-envelope architecture splitting inference between on-device (local MLX for throughput and sovereignty) and cloud (Mistral Medium for reasoning quality). Human-in-the-loop as a workflow primitive, pausing and resuming on clinician signal without custom queue infrastructure. Observability via the Studio Executions tab, providing a full audit trail of every workflow run. Execution telemetry surfaced directly in the UI with per-activity duration timeline and a link to the full trace in Studio; underlying traces are OpenTelemetry-formatted and exportable to external backends (Jaeger, Grafana Tempo).
 
 ## What this does not demonstrate
 

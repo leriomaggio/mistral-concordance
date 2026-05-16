@@ -64,3 +64,13 @@ def test_import_app():
         get_result,
     )
     assert trigger_workflow is not None
+
+
+def test_import_telemetry():
+    from clinical_demo.telemetry import (
+        ActivityTrace,
+        ExecutionTelemetry,
+        fetch_execution_telemetry,
+        render_telemetry,
+    )
+    assert fetch_execution_telemetry is not None

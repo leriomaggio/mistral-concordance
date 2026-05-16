@@ -54,11 +54,15 @@ When the concordance score is partial or contradiction, the workflow pauses via 
 
 For the demo, HITL approval happens in Streamlit. The primitive is surface-agnostic. Production deployments would choose the approval surface based on clinician workflow (Le Chat, Teams Connector, internal tool).
 
-### Observability
+### Observability and execution telemetry
 
 Workflow executions are visible in the AI Studio Executions tab. Each execution shows the full activity timeline, inputs, outputs, and duration. OpenTelemetry traces stream natively from the Workflows runtime without additional instrumentation.
 
-Production-tier observability (Studio Datasets, Judges, Campaigns) is out of scope for this demo.
+The Streamlit UI surfaces execution telemetry directly. After each completed run, an expandable "Execution telemetry" section shows total duration, activity count, error count, and a per-activity timeline with proportional duration bars. A direct link to the execution in Studio is included. The telemetry is fetched from the SDK trace summary and the Temporal execution history; if either call fails, the section falls back to a minimal message with the Studio link.
+
+The underlying trace data is OpenTelemetry-formatted and exportable to external backends (Jaeger, Grafana Tempo) via `get_workflow_execution_trace_otel`. This is not surfaced in the demo UI but is the integration path for production observability pipelines.
+
+Production-tier observability features (Studio Datasets, Judges, Campaigns) are out of scope for this demo.
 
 ## Workflow definition
 
