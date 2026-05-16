@@ -1,5 +1,9 @@
 """Streamlit UI for the clinical guideline navigator.
 
+Two modes:
+    Demo: free-form clinical question input.
+    Eval: select from the 17 evaluation questions, compare against ground truth.
+
 Run with: uv run streamlit run src/clinical_demo/app.py
 """
 
@@ -12,13 +16,18 @@ import streamlit as st
 from dotenv import load_dotenv
 from mistralai.client import Mistral
 
+from clinical_demo.components import (
+    compute_eval_comparison,
+    render_concordance_banner,
+    render_dimension_breakdown,
+    render_eval_comparison,
+)
 from clinical_demo.telemetry import render_telemetry
 
 load_dotenv(override=True)
 
 WORKFLOW_NAME = "clinical-guideline-review"
 DEPLOYMENT_NAME = os.environ.get("DEPLOYMENT_NAME", "clinical-guideline-demo")
-EVAL_MODE = os.environ.get("EVAL_MODE", "").lower() in ("1", "true", "yes")
 
 JURISDICTIONS = {
     "nice-uk": "NICE (UK)",
@@ -26,31 +35,23 @@ JURISDICTIONS = {
     "iqwig-germany": "IQWiG/G-BA (Germany)",
 }
 
-CONCORDANCE_COLORS = {
-    "high": "green",
-    "partial": "orange",
-    "low": "red",
-    "contradiction": "red",
-}
+# Jurisdiction key mapping: eval YAML uses NICE/HAS/IQWIG; workflow uses nice-uk/has-france/iqwig-germany
+EVAL_TO_WORKFLOW_JUR = {"NICE": "nice-uk", "HAS": "has-france", "IQWIG": "iqwig-germany"}
 
 
-
-def load_eval_questions() -> list[tuple[str, str]]:
-    """Load eval question labels and texts for the dropdown.
+@st.cache_data
+def load_eval_question_set():
+    """Load the v2 evaluation question set. Cached across reruns.
 
     Returns:
-        List of (label, question_text) tuples. The label format is
-        "qXX: question text" for display in the selectbox.
+        List of EvalQuestion objects from the v2 ground truth.
     """
     from clinical_demo.eval.loader import load_question_set
     from clinical_demo.settings import _find_project_root
 
     eval_dir = _find_project_root() / "eval"
-    qs = load_question_set(eval_dir)
-    return [
-        (f"{q.id.split('_')[0]}: {q.question}", q.question)
-        for q in qs.questions
-    ]
+    qs = load_question_set(eval_dir, version="v2")
+    return qs.questions
 
 
 def get_client() -> Mistral:
@@ -58,7 +59,10 @@ def get_client() -> Mistral:
     return Mistral(api_key=os.environ["MISTRAL_API_KEY"])
 
 
-def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictions: list[str]) -> str:
+def trigger_workflow(
+    client: Mistral, question: str, condition: str, jurisdictions: list[str],
+    eval_mode: bool = False,
+) -> str:
     """Start a workflow execution and return the execution ID.
 
     Args:
@@ -66,6 +70,7 @@ def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictio
         question: Free-text clinical question.
         condition: Clinical condition identifier (e.g. "type-2-diabetes").
         jurisdictions: List of jurisdiction keys to query.
+        eval_mode: If True, the workflow auto-approves HITL pauses.
 
     Returns:
         The execution ID string for the started workflow.
@@ -77,6 +82,7 @@ def trigger_workflow(client: Mistral, question: str, condition: str, jurisdictio
             "question": question,
             "condition": condition,
             "jurisdictions": jurisdictions,
+            "eval_mode": eval_mode,
         },
     )
     return response.execution_id
@@ -101,10 +107,6 @@ def _fetch_history_events(execution_id: str) -> list[dict]:
 def poll_with_progress(client: Mistral, execution_id: str, status_container, jurisdictions: list[str]):
     """Poll execution status and show high-level progress per jurisdiction.
 
-    Reads the Temporal execution history on each poll cycle to detect
-    activity starts and completions. Renders per-jurisdiction retrieval
-    messages and a concordance completion message.
-
     Args:
         client: Mistral API client.
         execution_id: The workflow execution to monitor.
@@ -116,12 +118,12 @@ def poll_with_progress(client: Mistral, execution_id: str, status_container, jur
         "CANCELED", or "WAITING_FOR_INPUT".
     """
     seen_event_ids: set[str] = set()
-    scheduled_activities: dict[str, str] = {}  # eventId -> activity name
-    retrieve_count = 0  # tracks which jurisdiction we're on
+    scheduled_activities: dict[str, str] = {}
+    retrieve_count = 0
     shown_messages: set[str] = set()
 
     def show(msg: str):
-        """Write a progress message to the status container, deduplicating repeats."""
+        """Write a progress message, deduplicating repeats."""
         if msg not in shown_messages:
             shown_messages.add(msg)
             status_container.write(msg)
@@ -131,7 +133,6 @@ def poll_with_progress(client: Mistral, execution_id: str, status_container, jur
             execution_id=execution_id
         )
 
-        # Process history for progress
         events = _fetch_history_events(execution_id)
         for e in events:
             eid = e.get("eventId")
@@ -151,7 +152,6 @@ def poll_with_progress(client: Mistral, execution_id: str, status_container, jur
                         jur_label = JURISDICTIONS.get(jur_key, jur_key)
                         show(f"Retrieving from **{jur_label}**...")
                     retrieve_count += 1
-
                 elif name == "assess_concordance":
                     show("Checking concordance...")
 
@@ -159,14 +159,12 @@ def poll_with_progress(client: Mistral, execution_id: str, status_container, jur
                 attrs = e.get("activityTaskCompletedEventAttributes", {})
                 sched_id = str(attrs.get("scheduledEventId", ""))
                 name = scheduled_activities.get(sched_id, "")
-
                 if name == "assess_concordance":
                     show(":white_check_mark: Concordance assessed")
 
         if execution.status in ("COMPLETED", "FAILED", "TERMINATED", "CANCELED"):
             return execution.status
 
-        # Check for HITL pause
         try:
             query_resp = client.workflows.executions.query_workflow_execution(
                 execution_id=execution_id,
@@ -181,119 +179,30 @@ def poll_with_progress(client: Mistral, execution_id: str, status_container, jur
         time.sleep(4)
 
 
-def get_pending_inputs(client: Mistral, execution_id: str):
-    """Query the workflow for pending HITL inputs.
-
-    Args:
-        client: Mistral API client.
-        execution_id: The paused workflow execution.
-
-    Returns:
-        List of pending input dicts, each with a "task_id" and "input_schema".
-        Empty list if no inputs are pending.
-    """
-    query_resp = client.workflows.executions.query_workflow_execution(
-        execution_id=execution_id,
-        name="__get_pending_inputs",
-    )
-    pending = query_resp.result
-    if pending and pending.get("pending_inputs"):
-        return pending["pending_inputs"]
-    return []
-
-
-def submit_review(client: Mistral, execution_id: str, task_id: str, approved: bool, notes: str):
-    """Submit clinician review to resume the paused workflow.
-
-    Args:
-        client: Mistral API client.
-        execution_id: The paused workflow execution.
-        task_id: The pending input task ID from get_pending_inputs.
-        approved: Whether the clinician approved the concordance assessment.
-        notes: Free-text clinician notes.
-    """
-    client.workflows.executions.update_workflow_execution(
-        execution_id=execution_id,
-        name="__submit_input",
-        input={
-            "task_id": task_id,
-            "input": {"approved": approved, "notes": notes},
-        },
-    )
-
-
 def get_result(client: Mistral, execution_id: str):
-    """Fetch the final workflow result.
-
-    Args:
-        client: Mistral API client.
-        execution_id: A completed workflow execution.
-
-    Returns:
-        The workflow result dict (matches WorkflowResult schema).
-    """
+    """Fetch the final workflow result."""
     execution = client.workflows.executions.get_workflow_execution(
         execution_id=execution_id
     )
     return execution.result
 
 
-# ---------------------------------------------------------------------------
-# Streamlit UI layout
-#
-# The page has three sections:
-#   1. Sidebar: clinical question input, jurisdiction selector, run button.
-#   2. Main area (on run): triggers the workflow, shows live progress via
-#      history-event polling, handles HITL review if concordance is not high.
-#   3. Results display: concordance banner, per-jurisdiction tabs with
-#      summaries and retrieved chunks, clinician review status.
-# ---------------------------------------------------------------------------
+def run_workflow_and_display(question: str, jurisdictions: list[str], eval_mode: bool = False):
+    """Execute the workflow, display progress, and store the result in session state.
 
-st.set_page_config(
-    page_title="Clinical Guideline Navigator",
-    layout="wide",
-)
-
-st.title("Clinical Guideline Navigator")
-st.caption("Cross-jurisdictional clinical guideline analysis powered by Mistral Workflows")
-
-# Sidebar: query input
-with st.sidebar:
-    st.header("Query")
-
-    # In eval mode, show a dropdown of the 17 eval questions above the textarea.
-    default_question = ""
-    if EVAL_MODE:
-        eval_questions = load_eval_questions()
-        labels = [label for label, _ in eval_questions]
-        selected_label = st.selectbox("Eval question", labels, index=None, placeholder="Select an eval question...")
-        if selected_label:
-            default_question = next(q for l, q in eval_questions if l == selected_label)
-
-    question = st.text_area(
-        "Clinical question",
-        value=default_question,
-        height=100,
-    )
-    condition = st.text_input("Condition", value="type-2-diabetes")
-    selected = st.multiselect(
-        "Jurisdictions",
-        options=list(JURISDICTIONS.keys()),
-        default=list(JURISDICTIONS.keys()),
-        format_func=lambda x: JURISDICTIONS[x],
-    )
-    run_button = st.button("Run Analysis", type="primary", disabled=not question or not selected)
-
-# Main area: trigger workflow, poll for progress, handle HITL or completion.
-if run_button:
+    Args:
+        question: The clinical question text.
+        jurisdictions: Workflow jurisdiction keys.
+        eval_mode: If True, the workflow auto-approves HITL pauses.
+    """
     client = get_client()
 
     with st.status("Running workflow...", expanded=True) as status_ui:
         st.write("Triggering workflow execution...")
-        execution_id = trigger_workflow(client, question, condition, selected)
+        execution_id = trigger_workflow(client, question, "type-2-diabetes", jurisdictions, eval_mode=eval_mode)
         st.write(f"Execution: `{execution_id[:16]}...`")
 
-        final_status = poll_with_progress(client, execution_id, st, selected)
+        final_status = poll_with_progress(client, execution_id, st, jurisdictions)
 
         if final_status == "COMPLETED":
             status_ui.update(label="Workflow completed", state="complete")
@@ -304,51 +213,30 @@ if run_button:
         elif final_status == "WAITING_FOR_INPUT":
             status_ui.update(label="Waiting for clinician review", state="running")
             st.session_state["execution_id"] = execution_id
-            st.session_state["pending_inputs"] = get_pending_inputs(client, execution_id)
+            query_resp = client.workflows.executions.query_workflow_execution(
+                execution_id=execution_id, name="__get_pending_inputs"
+            )
+            st.session_state["pending_inputs"] = query_resp.result.get("pending_inputs", [])
             st.session_state["waiting_for_review"] = True
 
         elif final_status == "FAILED":
             status_ui.update(label="Workflow failed", state="error")
             st.error("Workflow execution failed. Check the Executions tab for details.")
 
-# HITL review form: shown when concordance is partial or contradiction.
-# The clinician approves or rejects; the decision is sent back to the
-# paused workflow via update_workflow_execution.
-if st.session_state.get("waiting_for_review"):
-    st.warning("Concordance requires clinician review. Please review and submit.")
 
-    with st.form("review_form"):
-        approved = st.checkbox("Approve", value=True)
-        notes = st.text_area("Clinician notes", placeholder="Optional comments...")
-        submitted = st.form_submit_button("Submit Review")
+def render_results(result: dict):
+    """Render the workflow results: concordance, per-jurisdiction summaries, dimensions.
 
-    if submitted:
-        client = get_client()
-        task_id = st.session_state["pending_inputs"][0]["task_id"]
-        submit_review(
-            client,
-            st.session_state["execution_id"],
-            task_id,
-            approved,
-            notes,
-        )
-        with st.status("Waiting for workflow to complete...", expanded=True) as status_ui:
-            final_status = poll_with_progress(client, st.session_state["execution_id"], st, selected)
-            if final_status == "COMPLETED":
-                st.session_state["result"] = get_result(client, st.session_state["execution_id"])
-                st.session_state["waiting_for_review"] = False
-                st.rerun()
-
-# Results display: concordance banner, per-jurisdiction tabs, review status.
-if st.session_state.get("result"):
-    result = st.session_state["result"]
-
-    # Concordance banner
+    Args:
+        result: The workflow result dict.
+    """
     concordance = result.get("concordance", {})
-    score = concordance.get("score", "unknown")
-    color = CONCORDANCE_COLORS.get(score, "gray")
-    st.markdown(f"### Concordance: :{color}[{score.upper()}]")
-    st.markdown(f"*{concordance.get('reasoning', '')}*")
+
+    # Concordance banner + dimension breakdown (expanded by default)
+    render_concordance_banner(concordance)
+    render_dimension_breakdown(concordance, expanded=True)
+
+    st.divider()
 
     # Agreements / differences
     col_agree, col_diff = st.columns(2)
@@ -372,7 +260,6 @@ if st.session_state.get("result"):
         with tab:
             st.markdown(f"**Summary** ({jr['model_used']})")
             st.info(jr["summary"])
-
             with st.expander("Retrieved chunks"):
                 for i, chunk in enumerate(jr["retrieved_chunks"], 1):
                     st.text(f"[{i}] {chunk}")
@@ -390,7 +277,157 @@ if st.session_state.get("result"):
     else:
         st.markdown("**Clinician review:** Not required (high concordance)")
 
-    # Execution telemetry: collapsed by default, shown after every completed run.
-    if st.session_state.get("execution_id"):
-        st.divider()
-        render_telemetry(get_client(), st.session_state["execution_id"])
+
+# ---------------------------------------------------------------------------
+# Streamlit page config and layout
+# ---------------------------------------------------------------------------
+
+st.set_page_config(page_title="Clinical Guideline Navigator", layout="wide")
+st.title("Clinical Guideline Navigator")
+st.caption("Cross-jurisdictional clinical guideline analysis powered by Mistral Workflows")
+
+# Mode selector in sidebar
+with st.sidebar:
+    mode = st.radio("Mode", ["Demo", "Eval"], horizontal=True)
+    st.divider()
+
+# ---------------------------------------------------------------------------
+# DEMO MODE
+# ---------------------------------------------------------------------------
+if mode == "Demo":
+    with st.sidebar:
+        st.header("Query")
+        question = st.text_area(
+            "Clinical question",
+            value="",
+            height=100,
+            placeholder="Enter a clinical question...",
+        )
+        condition = st.text_input("Condition", value="type-2-diabetes")
+        selected = st.multiselect(
+            "Jurisdictions",
+            options=list(JURISDICTIONS.keys()),
+            default=list(JURISDICTIONS.keys()),
+            format_func=lambda x: JURISDICTIONS[x],
+        )
+        run_button = st.button("Run Analysis", type="primary", disabled=not question or not selected)
+
+    if run_button:
+        run_workflow_and_display(question, selected)
+        if st.session_state.get("result"):
+            st.rerun()
+
+    # HITL review form
+    if st.session_state.get("waiting_for_review"):
+        st.warning("Concordance requires clinician review. Please review and submit.")
+        with st.form("review_form"):
+            approved = st.checkbox("Approve", value=True)
+            notes = st.text_area("Clinician notes", placeholder="Optional comments...")
+            submitted = st.form_submit_button("Submit Review")
+
+        if submitted:
+            client = get_client()
+            task_id = st.session_state["pending_inputs"][0]["task_id"]
+            client.workflows.executions.update_workflow_execution(
+                execution_id=st.session_state["execution_id"],
+                name="__submit_input",
+                input={"task_id": task_id, "input": {"approved": approved, "notes": notes}},
+            )
+            with st.status("Waiting for workflow to complete...", expanded=True):
+                final_status = poll_with_progress(
+                    client, st.session_state["execution_id"], st,
+                    list(JURISDICTIONS.keys()),
+                )
+                if final_status == "COMPLETED":
+                    st.session_state["result"] = get_result(client, st.session_state["execution_id"])
+                    st.session_state["waiting_for_review"] = False
+                    st.rerun()
+
+    # Results display
+    if st.session_state.get("result"):
+        render_results(st.session_state["result"])
+        if st.session_state.get("execution_id"):
+            st.divider()
+            render_telemetry(get_client(), st.session_state["execution_id"])
+
+# ---------------------------------------------------------------------------
+# EVAL MODE
+# ---------------------------------------------------------------------------
+elif mode == "Eval":
+    eval_questions = load_eval_question_set()
+
+    with st.sidebar:
+        st.header("Evaluation")
+        # Question selector
+        question_labels = [
+            f"{q.id.split('_')[0]}: {q.question[:60]}..." if len(q.question) > 60 else f"{q.id.split('_')[0]}: {q.question}"
+            for q in eval_questions
+        ]
+        selected_idx = st.selectbox(
+            "Select question",
+            range(len(eval_questions)),
+            format_func=lambda i: question_labels[i],
+            index=None,
+            placeholder="Choose an eval question...",
+        )
+
+    if selected_idx is not None:
+        eq = eval_questions[selected_idx]
+
+        # Question details panel
+        st.markdown(f"### {eq.id}")
+        st.markdown(f"**{eq.question}**")
+
+        col_meta1, col_meta2, col_meta3 = st.columns(3)
+        with col_meta1:
+            st.metric("Difficulty", eq.difficulty)
+        with col_meta2:
+            st.metric("Expected concordance", eq.expected_concordance)
+        with col_meta3:
+            st.metric("Jurisdictions", ", ".join(eq.jurisdictions))
+
+        if eq.consistency_flag:
+            st.info(
+                f"This question has a consistency_flag (v1 label: {eq.consistency_flag.existing_label}, "
+                f"rule-derived: {eq.consistency_flag.rule_derived_label}). "
+                f"See eval/eval_questions_t2dm_v2.yaml for adjudication notes."
+            )
+
+        # Run button
+        workflow_jurs = [EVAL_TO_WORKFLOW_JUR[j] for j in eq.jurisdictions]
+        run_eval = st.button("Run", type="primary")
+
+        if run_eval:
+            run_workflow_and_display(eq.question, workflow_jurs, eval_mode=True)
+            if st.session_state.get("result"):
+                st.rerun()
+
+        # Results + comparison
+        if st.session_state.get("result"):
+            result = st.session_state["result"]
+            render_results(result)
+
+            # Eval comparison block
+            concordance = result.get("concordance", {})
+            system_dims = concordance.get("dimensions", {})
+            system_score = concordance.get("score", "unknown")
+
+            if eq.expected_concordance == "not_applicable":
+                st.divider()
+                st.caption("Sub-pan-jurisdictional question. Concordance scoring does not apply.")
+            elif eq.has_dimensions:
+                comparison = compute_eval_comparison(
+                    system_dimensions=system_dims,
+                    expected_dimensions=eq.expected_dimensions,
+                    system_score=system_score,
+                    expected_concordance=eq.expected_concordance,
+                )
+                st.divider()
+                render_eval_comparison(comparison)
+
+            # Telemetry
+            if st.session_state.get("execution_id"):
+                st.divider()
+                render_telemetry(get_client(), st.session_state["execution_id"])
+    else:
+        st.info("Select an evaluation question from the sidebar to begin.")

@@ -59,11 +59,20 @@ def test_import_app():
         get_client,
         trigger_workflow,
         poll_with_progress,
-        get_pending_inputs,
-        submit_review,
         get_result,
+        load_eval_question_set,
     )
     assert trigger_workflow is not None
+
+
+def test_import_components():
+    from clinical_demo.components import (
+        compute_eval_comparison,
+        render_concordance_banner,
+        render_dimension_breakdown,
+        render_eval_comparison,
+    )
+    assert compute_eval_comparison is not None
 
 
 def test_import_telemetry():
