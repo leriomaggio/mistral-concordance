@@ -38,6 +38,8 @@ class TestSettingsDefaults:
 
     @patch.dict("os.environ", {"MISTRAL_API_KEY": "fake", "PROJECT_ROOT": "."}, clear=False)
     def test_default_seed(self):
+        import os
+        os.environ.pop("LLM_RANDOM_SEED", None)
         from clinical_demo.settings import get_settings
         s = get_settings()
         assert s.llm_random_seed == 42
@@ -75,20 +77,6 @@ class TestSettingsOnActivities:
         assert s.llm_random_seed == 99
 
 
-class TestCompletionArgsConstruction:
-    """Verify that CompletionArgs can be constructed from settings values."""
-
-    def test_completion_args_from_settings(self):
-        from mistralai.client.models.completionargs import CompletionArgs
-        s = _make_settings()
-        args = CompletionArgs(
-            temperature=s.llm_temperature,
-            random_seed=s.llm_random_seed,
-        )
-        assert args.temperature == 0.0
-        assert args.random_seed == 42
-
-
 class TestActivitySourceVerification:
     """Verify that the activity source code references settings for LLM params.
 
@@ -103,13 +91,15 @@ class TestActivitySourceVerification:
         assert "settings.llm_temperature" in src
         assert "settings.llm_random_seed" in src
 
-    def test_retrieve_uses_completion_args(self):
+    def test_retrieve_does_not_pass_completion_args(self):
+        """Retrieval via conversations API does not pass completion_args in the call."""
         import inspect
         from clinical_demo.activities import retrieve_from_library
         src = inspect.getsource(retrieve_from_library)
-        assert "CompletionArgs" in src
-        assert "settings.llm_temperature" in src
-        assert "settings.llm_random_seed" in src
+        # CompletionArgs import should not be present
+        assert "from mistralai.client.models.completionargs" not in src
+        # The conversations.start call should not include completion_args=
+        assert "completion_args=" not in src
 
     def test_generate_locally_uses_settings(self):
         import inspect
@@ -118,3 +108,4 @@ class TestActivitySourceVerification:
         assert "settings.llm_temperature" in src
         assert "settings.llm_random_seed" in src
         assert "mx.random.seed" in src
+        assert "make_sampler" in src

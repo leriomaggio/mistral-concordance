@@ -4,9 +4,9 @@ from datetime import timedelta
 import mlx.core as mx
 import mistralai.workflows as workflows
 from mistralai.client import Mistral
-from mistralai.client.models.completionargs import CompletionArgs
 from mistralai.workflows import Depends
 from mlx_lm import generate, load
+from mlx_lm.sample_utils import make_sampler
 
 from clinical_demo.models import (
     ConcordanceAssessment,
@@ -41,9 +41,9 @@ async def retrieve_from_library(
     Uses the conversations API which handles DocumentLibraryTool execution
     automatically and returns the final answer in a single round-trip.
 
-    Temperature and random_seed are set via settings for reproducibility.
-    Cloud-side determinism is not guaranteed even with temperature=0 and
-    a fixed seed due to provider-side batching.
+    Determinism note: the conversations API does not accept completion_args
+    when called with an agent_id. Temperature and seed are controlled by
+    the agent's configuration at creation time, not at query time.
 
     Args:
         question: The clinical question to search for.
@@ -60,10 +60,6 @@ async def retrieve_from_library(
     response = client.beta.conversations.start(
         agent_id=jur.agent_id,
         inputs=question,
-        completion_args=CompletionArgs(
-            temperature=settings.llm_temperature,
-            random_seed=settings.llm_random_seed,
-        ),
     )
 
     # Extract text from MessageOutputEntry items in the response
@@ -123,9 +119,10 @@ async def generate_locally(
         messages, tokenize=False, add_generation_prompt=True
     )
 
+    sampler = make_sampler(temp=settings.llm_temperature)
     summary = generate(
         model, tokenizer, prompt=prompt,
-        max_tokens=300, temp=settings.llm_temperature,
+        max_tokens=300, sampler=sampler,
     )
 
     return LocalGenerationResult(
