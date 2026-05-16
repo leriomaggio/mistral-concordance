@@ -5,6 +5,7 @@ Run with: uv run streamlit run src/clinical_demo/app.py
 
 import os
 import time
+from pathlib import Path
 
 import httpx
 import streamlit as st
@@ -17,6 +18,7 @@ load_dotenv(override=True)
 
 WORKFLOW_NAME = "clinical-guideline-review"
 DEPLOYMENT_NAME = os.environ.get("DEPLOYMENT_NAME", "clinical-guideline-demo")
+EVAL_MODE = os.environ.get("EVAL_MODE", "").lower() in ("1", "true", "yes")
 
 JURISDICTIONS = {
     "nice-uk": "NICE (UK)",
@@ -31,6 +33,24 @@ CONCORDANCE_COLORS = {
     "contradiction": "red",
 }
 
+
+
+def load_eval_questions() -> list[tuple[str, str]]:
+    """Load eval question labels and texts for the dropdown.
+
+    Returns:
+        List of (label, question_text) tuples. The label format is
+        "qXX: question text" for display in the selectbox.
+    """
+    from clinical_demo.eval.loader import load_question_set
+    from clinical_demo.settings import _find_project_root
+
+    eval_dir = _find_project_root() / "eval"
+    qs = load_question_set(eval_dir)
+    return [
+        (f"{q.id.split('_')[0]}: {q.question}", q.question)
+        for q in qs.questions
+    ]
 
 
 def get_client() -> Mistral:
@@ -240,9 +260,19 @@ st.caption("Cross-jurisdictional clinical guideline analysis powered by Mistral 
 # Sidebar: query input
 with st.sidebar:
     st.header("Query")
+
+    # In eval mode, show a dropdown of the 17 eval questions above the textarea.
+    default_question = ""
+    if EVAL_MODE:
+        eval_questions = load_eval_questions()
+        labels = [label for label, _ in eval_questions]
+        selected_label = st.selectbox("Eval question", labels, index=None, placeholder="Select an eval question...")
+        if selected_label:
+            default_question = next(q for l, q in eval_questions if l == selected_label)
+
     question = st.text_area(
         "Clinical question",
-        value="Does the SGLT-2 inhibitor recommendation in type 2 diabetes with heart failure depend on the left-ventricular ejection fraction, and does it name specific molecules?",
+        value=default_question,
         height=100,
     )
     condition = st.text_input("Condition", value="type-2-diabetes")
