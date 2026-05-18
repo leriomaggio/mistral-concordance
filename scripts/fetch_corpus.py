@@ -29,7 +29,9 @@ class Document:
     id: str
     title: str
     source_url: str
-    pdf_url: str = ""  # Direct PDF URL (for JS-rendered sites where we can't extract from HTML)
+    pdf_url: str = (
+        ""  # Direct PDF URL (for JS-rendered sites where we can't extract from HTML)
+    )
     filename: str = ""
     jurisdiction: str = ""
 
@@ -46,26 +48,56 @@ class FetchResult:
 # NICE (UK) document manifest
 # ---------------------------------------------------------------------------
 NICE_DOCS = [
-    Document(id="NG28", title="Type 2 diabetes in adults: management",
-             source_url="https://www.nice.org.uk/guidance/ng28"),
-    Document(id="QS209", title="Type 2 diabetes in adults (quality standard)",
-             source_url="https://www.nice.org.uk/guidance/qs209"),
-    Document(id="TA924", title="Tirzepatide for treating type 2 diabetes",
-             source_url="https://www.nice.org.uk/guidance/ta924"),
-    Document(id="TA877", title="Finerenone for treating CKD in type 2 diabetes",
-             source_url="https://www.nice.org.uk/guidance/ta877"),
-    Document(id="TA583", title="Ertugliflozin with metformin and DPP-4 inhibitor for T2D",
-             source_url="https://www.nice.org.uk/guidance/ta583"),
-    Document(id="TA572", title="Ertugliflozin as monotherapy or with metformin for T2D",
-             source_url="https://www.nice.org.uk/guidance/ta572"),
-    Document(id="TA418", title="Dapagliflozin in triple therapy for T2D",
-             source_url="https://www.nice.org.uk/guidance/ta418"),
-    Document(id="TA390", title="Canagliflozin, dapagliflozin and empagliflozin as monotherapies for T2D",
-             source_url="https://www.nice.org.uk/guidance/ta390"),
-    Document(id="TA336", title="Empagliflozin in combination therapy for T2D",
-             source_url="https://www.nice.org.uk/guidance/ta336"),
-    Document(id="TA288", title="Dapagliflozin in combination therapy for T2D",
-             source_url="https://www.nice.org.uk/guidance/ta288"),
+    Document(
+        id="NG28",
+        title="Type 2 diabetes in adults: management",
+        source_url="https://www.nice.org.uk/guidance/ng28",
+    ),
+    Document(
+        id="QS209",
+        title="Type 2 diabetes in adults (quality standard)",
+        source_url="https://www.nice.org.uk/guidance/qs209",
+    ),
+    Document(
+        id="TA924",
+        title="Tirzepatide for treating type 2 diabetes",
+        source_url="https://www.nice.org.uk/guidance/ta924",
+    ),
+    Document(
+        id="TA877",
+        title="Finerenone for treating CKD in type 2 diabetes",
+        source_url="https://www.nice.org.uk/guidance/ta877",
+    ),
+    Document(
+        id="TA583",
+        title="Ertugliflozin with metformin and DPP-4 inhibitor for T2D",
+        source_url="https://www.nice.org.uk/guidance/ta583",
+    ),
+    Document(
+        id="TA572",
+        title="Ertugliflozin as monotherapy or with metformin for T2D",
+        source_url="https://www.nice.org.uk/guidance/ta572",
+    ),
+    Document(
+        id="TA418",
+        title="Dapagliflozin in triple therapy for T2D",
+        source_url="https://www.nice.org.uk/guidance/ta418",
+    ),
+    Document(
+        id="TA390",
+        title="Canagliflozin, dapagliflozin and empagliflozin as monotherapies for T2D",
+        source_url="https://www.nice.org.uk/guidance/ta390",
+    ),
+    Document(
+        id="TA336",
+        title="Empagliflozin in combination therapy for T2D",
+        source_url="https://www.nice.org.uk/guidance/ta336",
+    ),
+    Document(
+        id="TA288",
+        title="Dapagliflozin in combination therapy for T2D",
+        source_url="https://www.nice.org.uk/guidance/ta288",
+    ),
 ]
 
 # ---------------------------------------------------------------------------
@@ -230,11 +262,15 @@ def fetch_nice(doc: Document, client: httpx.Client, out_dir: Path) -> FetchResul
     # Step 3: download PDF
     pdf_resp = client.get(pdf_url)
     if pdf_resp.status_code != 200:
-        return FetchResult(doc, "failed", f"PDF download returned {pdf_resp.status_code}: {pdf_url}")
+        return FetchResult(
+            doc, "failed", f"PDF download returned {pdf_resp.status_code}: {pdf_url}"
+        )
 
     content_type = pdf_resp.headers.get("content-type", "")
     if "pdf" not in content_type and len(pdf_resp.content) < 1000:
-        return FetchResult(doc, "failed", f"Response not a PDF (content-type: {content_type})")
+        return FetchResult(
+            doc, "failed", f"Response not a PDF (content-type: {content_type})"
+        )
 
     filename = f"nice_{doc.id.lower()}.pdf"
     path = out_dir / filename
@@ -244,7 +280,9 @@ def fetch_nice(doc: Document, client: httpx.Client, out_dir: Path) -> FetchResul
     return FetchResult(doc, "fetched", f"{size_kb:.0f} KB", str(path))
 
 
-def _fetch_direct_pdf(doc: Document, client: httpx.Client, out_dir: Path, prefix: str) -> FetchResult:
+def _fetch_direct_pdf(
+    doc: Document, client: httpx.Client, out_dir: Path, prefix: str
+) -> FetchResult:
     """Download a PDF from a known direct URL."""
     pdf_url = doc.pdf_url
     if not pdf_url:
@@ -252,11 +290,15 @@ def _fetch_direct_pdf(doc: Document, client: httpx.Client, out_dir: Path, prefix
 
     pdf_resp = client.get(pdf_url)
     if pdf_resp.status_code != 200:
-        return FetchResult(doc, "failed", f"PDF download returned {pdf_resp.status_code}: {pdf_url}")
+        return FetchResult(
+            doc, "failed", f"PDF download returned {pdf_resp.status_code}: {pdf_url}"
+        )
 
     content_type = pdf_resp.headers.get("content-type", "")
     if "pdf" not in content_type and len(pdf_resp.content) < 1000:
-        return FetchResult(doc, "failed", f"Response not a PDF (content-type: {content_type})")
+        return FetchResult(
+            doc, "failed", f"Response not a PDF (content-type: {content_type})"
+        )
 
     filename = f"{prefix}_{doc.id.lower()}.pdf"
     path = out_dir / filename
@@ -341,7 +383,8 @@ def print_summary(all_results: dict[str, list[FetchResult]]):
 def main():
     parser = argparse.ArgumentParser(description="Fetch clinical guideline corpus")
     parser.add_argument(
-        "--jurisdiction", "-j",
+        "--jurisdiction",
+        "-j",
         choices=list(JURISDICTIONS.keys()),
         help="Fetch only this jurisdiction (default: all)",
     )

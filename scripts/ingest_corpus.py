@@ -133,7 +133,9 @@ def ingest_jurisdiction(
                         library_id=library_id,
                         file={"file_name": pdf_path.name, "content": f.read()},
                     )
-                results.append(UploadResult(pdf_path.name, "uploaded", f"doc_id={doc.id}"))
+                results.append(
+                    UploadResult(pdf_path.name, "uploaded", f"doc_id={doc.id}")
+                )
                 print(f"    -> UPLOADED: {doc.id}")
                 uploaded = True
                 break
@@ -141,7 +143,9 @@ def ingest_jurisdiction(
                 err = str(e)
                 if "429" in err or "rate limit" in err.lower():
                     wait = RATE_LIMIT_WAIT * attempt
-                    print(f"    Rate limited (attempt {attempt}/{MAX_RETRIES}), waiting {wait}s...")
+                    print(
+                        f"    Rate limited (attempt {attempt}/{MAX_RETRIES}), waiting {wait}s..."
+                    )
                     time.sleep(wait)
                 else:
                     results.append(UploadResult(pdf_path.name, "failed", err))
@@ -149,7 +153,9 @@ def ingest_jurisdiction(
                     break
 
         if not uploaded and not any(r.filename == pdf_path.name for r in results):
-            results.append(UploadResult(pdf_path.name, "failed", "Rate limit exhausted"))
+            results.append(
+                UploadResult(pdf_path.name, "failed", "Rate limit exhausted")
+            )
             print(f"    -> FAILED: Rate limit exhausted after {MAX_RETRIES} retries")
 
         time.sleep(UPLOAD_DELAY)
@@ -166,10 +172,12 @@ def ingest_jurisdiction(
         model=os.environ.get("MISTRAL_MODEL", "mistral-medium-latest"),
         name=spec["agent_name"],
         instructions=spec["agent_instructions"],
-        tools=[{
-            "type": "document_library",
-            "library_ids": [library_id],
-        }],
+        tools=[
+            {
+                "type": "document_library",
+                "library_ids": [library_id],
+            }
+        ],
     )
     print(f"  Agent: {agent.id}")
 
@@ -207,7 +215,12 @@ def _upload_one(client: Mistral, library_id: str, pdf_path: Path) -> UploadResul
     return UploadResult(pdf_path.name, "failed", "Rate limit exhausted")
 
 
-def round_robin_ingest(client: Mistral, resume_config: dict, targets: list[str], only_files: set[str] | None = None):
+def round_robin_ingest(
+    client: Mistral,
+    resume_config: dict,
+    targets: list[str],
+    only_files: set[str] | None = None,
+):
     """Upload one doc per jurisdiction at a time, cycling through all of them."""
     # Build per-jurisdiction pending lists
     pending: dict[str, list[Path]] = {}
@@ -277,13 +290,18 @@ def round_robin_ingest(client: Mistral, resume_config: dict, targets: list[str],
         uploaded = [r for r in results[jurisdiction] if r.status == "uploaded"]
         failed = [r for r in results[jurisdiction] if r.status == "failed"]
         still_pending = len(pending[jurisdiction])
-        print(f"  {jurisdiction}: {len(uploaded)} uploaded, {len(failed)} failed, {still_pending} pending")
+        print(
+            f"  {jurisdiction}: {len(uploaded)} uploaded, {len(failed)} failed, {still_pending} pending"
+        )
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Ingest corpus into v2 Mistral Libraries")
+    parser = argparse.ArgumentParser(
+        description="Ingest corpus into v2 Mistral Libraries"
+    )
     parser.add_argument(
-        "--jurisdiction", "-j",
+        "--jurisdiction",
+        "-j",
         choices=list(JURISDICTIONS.keys()),
         help="Ingest only this jurisdiction (default: all)",
     )
@@ -292,7 +310,8 @@ def main():
         help="Resume uploads into existing Libraries. Pass the JURISDICTIONS_CONFIG_V2 JSON string.",
     )
     parser.add_argument(
-        "--round-robin", action="store_true",
+        "--round-robin",
+        action="store_true",
         help="Interleave uploads across jurisdictions to maximise coverage.",
     )
     parser.add_argument(
@@ -300,7 +319,8 @@ def main():
         help="Comma-separated list of filenames to upload (skip all others). Works with --round-robin.",
     )
     parser.add_argument(
-        "--create-libraries", action="store_true",
+        "--create-libraries",
+        action="store_true",
         help="Create new Libraries and agents (without uploading any documents).",
     )
     args = parser.parse_args()

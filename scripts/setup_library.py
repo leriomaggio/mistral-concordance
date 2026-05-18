@@ -89,10 +89,12 @@ def main():
             model="mistral-small-latest",
             name=spec["agent_name"],
             instructions=spec["agent_instructions"],
-            tools=[{
-                "type": "document_library",
-                "library_ids": [library.id],
-            }],
+            tools=[
+                {
+                    "type": "document_library",
+                    "library_ids": [library.id],
+                }
+            ],
         )
         print(f"  Agent: {agent.id}")
 

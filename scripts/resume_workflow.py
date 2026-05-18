@@ -11,15 +11,21 @@ import sys
 from dotenv import load_dotenv
 from mistralai.client import Mistral
 
-load_dotenv()
+load_dotenv(override=True)
 
 
 def main():
     parser = argparse.ArgumentParser(description="Resume a paused workflow execution")
-    parser.add_argument("execution_id", help="Workflow execution ID (from Console or Streamlit)")
-    parser.add_argument("--reject", action="store_true", help="Reject instead of approve")
+    parser.add_argument(
+        "execution_id", help="Workflow execution ID (from Console or Streamlit)"
+    )
+    parser.add_argument(
+        "--reject", action="store_true", help="Reject instead of approve"
+    )
     parser.add_argument("--notes", default="", help="Clinician notes")
-    parser.add_argument("--task-id", default=None, help="Task ID (auto-detected if omitted)")
+    parser.add_argument(
+        "--task-id", default=None, help="Task ID (auto-detected if omitted)"
+    )
     args = parser.parse_args()
 
     api_key = os.environ.get("MISTRAL_API_KEY")
