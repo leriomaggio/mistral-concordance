@@ -58,7 +58,9 @@ class EvalQuestion(BaseModel):
     concordance_rationale: str
     difficulty: Literal["easy", "medium", "hard"]
     notes: str | None = None
-    expected_dimensions: dict[str, ExpectedDimension] | Literal["not_applicable"] | None = None
+    expected_dimensions: (
+        dict[str, ExpectedDimension] | Literal["not_applicable"] | None
+    ) = None
     expected_dimensions_rationale: str | None = None
     consistency_flag: ConsistencyFlag | None = None
 
@@ -95,7 +97,9 @@ def load_question_set(eval_dir: Path, version: str = "v1") -> EvalQuestionSet:
         ValueError: If any questions fail schema validation or the count
             does not match the metadata declaration.
     """
-    filename = "eval_questions_t2dm.yaml" if version == "v1" else "eval_questions_t2dm_v2.yaml"
+    filename = (
+        "eval_questions_t2dm.yaml" if version == "v1" else "eval_questions_t2dm_v2.yaml"
+    )
     path = eval_dir / filename
     if not path.exists():
         raise FileNotFoundError(f"Question set not found: {path}")

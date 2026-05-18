@@ -24,11 +24,13 @@ def main():
     """Parse arguments, run the evaluation, and generate the report."""
     parser = argparse.ArgumentParser(description="Run evaluation harness")
     parser.add_argument(
-        "--questions", "-q",
+        "--questions",
+        "-q",
         help="Comma-separated question ID prefixes to run (e.g. q07,q14). Default: all.",
     )
     parser.add_argument(
-        "--version", "-v",
+        "--version",
+        "-v",
         choices=["v1", "v2"],
         default="v2",
         help="Ground truth version to use. v2 includes per-dimension scoring. Default: v2.",

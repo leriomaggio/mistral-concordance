@@ -90,7 +90,11 @@ def run_eval(
     total_start = time.time()
 
     for i, question in enumerate(questions, 1):
-        print(f"[{i}/{len(questions)}] {question.id} ({question.difficulty})...", end=" ", flush=True)
+        print(
+            f"[{i}/{len(questions)}] {question.id} ({question.difficulty})...",
+            end=" ",
+            flush=True,
+        )
 
         try:
             result = run_question(client, question, deployment_name)

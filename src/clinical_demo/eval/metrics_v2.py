@@ -51,7 +51,9 @@ def compute_level2_per_question(
 
         expected_assessment = expected_dim.assessment
         system_dim = system_dims.get(dim_name, {})
-        system_assessment = system_dim.get("assessment", "") if isinstance(system_dim, dict) else ""
+        system_assessment = (
+            system_dim.get("assessment", "") if isinstance(system_dim, dict) else ""
+        )
 
         matched = system_assessment == expected_assessment
         per_dim[dim_name] = {
@@ -132,7 +134,9 @@ def compute_level2_aggregate(
         "per_dimension": per_dimension,
         "overall_matches": overall_matches,
         "overall_total": overall_total,
-        "overall_accuracy": overall_matches / overall_total if overall_total > 0 else 0.0,
+        "overall_accuracy": (
+            overall_matches / overall_total if overall_total > 0 else 0.0
+        ),
         "skipped": skipped,
         "errors": errors,
     }

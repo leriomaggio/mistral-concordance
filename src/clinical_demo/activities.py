@@ -4,12 +4,14 @@ from datetime import timedelta
 import mlx.core as mx
 import mistralai.workflows as workflows
 from mistralai.client import Mistral
-from mistralai.workflows import Depends
+from mistralai.workflows import Depends  # dependency injection for settings
 from mlx_lm import generate, load
-from mlx_lm.sample_utils import make_sampler
+from mlx_lm.sample_utils import (
+    make_sampler,
+)  # reproducible sampling with temperature and seed
 
 from clinical_demo.models import (
-    DIMENSIONS,
+    DIMENSIONS,  # evaluation dimensions for concordance assessment
     ConcordanceAssessment,
     DimensionResult,
     JurisdictionResult,
@@ -26,9 +28,7 @@ _mlx_tokenizer = None
 def _get_mlx_model():
     global _mlx_model, _mlx_tokenizer
     if _mlx_model is None:
-        _mlx_model, _mlx_tokenizer = load(
-            "mlx-community/Mistral-7B-Instruct-v0.3-4bit"
-        )
+        _mlx_model, _mlx_tokenizer = load("mlx-community/Mistral-7B-Instruct-v0.3-4bit")
     return _mlx_model, _mlx_tokenizer
 
 
@@ -72,13 +72,11 @@ async def retrieve_from_library(
             if isinstance(c, str):
                 content = c
             elif isinstance(c, list):
-                content = " ".join(
-                    chunk.text for chunk in c if hasattr(chunk, "text")
-                )
+                content = " ".join(chunk.text for chunk in c if hasattr(chunk, "text"))
             break
 
+    # Chunking
     chunks = [c.strip() for c in content.split("\n\n") if c.strip()]
-
     return RetrievedContext(chunks=chunks, source=jur.library_id)
 
 
@@ -123,8 +121,11 @@ async def generate_locally(
 
     sampler = make_sampler(temp=settings.llm_temperature)
     summary = generate(
-        model, tokenizer, prompt=prompt,
-        max_tokens=300, sampler=sampler,
+        model,
+        tokenizer,
+        prompt=prompt,
+        max_tokens=300,
+        sampler=sampler,
     )
 
     return LocalGenerationResult(
@@ -185,9 +186,7 @@ async def assess_concordance(
     """
     client = Mistral(api_key=settings.mistral_api_key)
 
-    summaries_block = "\n\n".join(
-        f"[{r.jurisdiction}]\n{r.summary}" for r in results
-    )
+    summaries_block = "\n\n".join(f"[{r.jurisdiction}]\n{r.summary}" for r in results)
 
     dimensions_schema = ", ".join(f'"{d}"' for d in DIMENSIONS)
 

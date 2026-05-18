@@ -77,9 +77,7 @@ def get_settings() -> Settings:
         and per-jurisdiction Library/agent configuration.
     """
     raw = os.environ.get("JURISDICTIONS_CONFIG", "{}")
-    jurisdictions = {
-        k: JurisdictionConfig(**v) for k, v in json.loads(raw).items()
-    }
+    jurisdictions = {k: JurisdictionConfig(**v) for k, v in json.loads(raw).items()}
     return Settings(
         project_root=_find_project_root(),
         mistral_api_key=os.environ["MISTRAL_API_KEY"],

@@ -23,7 +23,9 @@ class ClinicalQuery(BaseModel):
     jurisdictions: list[str] = Field(
         default_factory=lambda: ["nice-uk", "has-france", "iqwig-germany"]
     )
-    eval_mode: bool = Field(default=False, description="Skip HITL pause when running eval")
+    eval_mode: bool = Field(
+        default=False, description="Skip HITL pause when running eval"
+    )
 
 
 class RetrievedContext(BaseModel):

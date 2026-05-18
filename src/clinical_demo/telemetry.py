@@ -161,14 +161,18 @@ def _fetch_history_activities(execution_id: str) -> list[ActivityTrace]:
             attrs = e.get("activityTaskCompletedEventAttributes", {})
             sched_id = str(attrs.get("scheduledEventId", ""))
             if sched_id in scheduled:
-                scheduled[sched_id].completed_at = _parse_timestamp(e.get("eventTime", ""))
+                scheduled[sched_id].completed_at = _parse_timestamp(
+                    e.get("eventTime", "")
+                )
 
         elif et == "EVENT_TYPE_ACTIVITY_TASK_FAILED":
             attrs = e.get("activityTaskFailedEventAttributes", {})
             sched_id = str(attrs.get("scheduledEventId", ""))
             if sched_id in scheduled:
                 scheduled[sched_id].failed = True
-                scheduled[sched_id].completed_at = _parse_timestamp(e.get("eventTime", ""))
+                scheduled[sched_id].completed_at = _parse_timestamp(
+                    e.get("eventTime", "")
+                )
 
     return list(scheduled.values())
 
@@ -254,9 +258,7 @@ def render_telemetry(client: Mistral, execution_id: str) -> None:
         telemetry = fetch_execution_telemetry(client, execution_id)
     except Exception:
         with st.expander("Execution telemetry"):
-            st.markdown(
-                f"Telemetry not yet available. [View in Studio]({studio_url})"
-            )
+            st.markdown(f"Telemetry not yet available. [View in Studio]({studio_url})")
         return
 
     truncated_id = f"{execution_id[:6]}...{execution_id[-4:]}"
@@ -301,6 +303,4 @@ def render_telemetry(client: Mistral, execution_id: str) -> None:
         elif not telemetry.activities and telemetry.total_duration_ms is not None:
             st.caption("Activity timeline not available.")
         else:
-            st.markdown(
-                f"Telemetry not yet available. [View in Studio]({studio_url})"
-            )
+            st.markdown(f"Telemetry not yet available. [View in Studio]({studio_url})")

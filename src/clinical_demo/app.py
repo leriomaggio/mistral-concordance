@@ -36,7 +36,11 @@ JURISDICTIONS = {
 }
 
 # Jurisdiction key mapping: eval YAML uses NICE/HAS/IQWIG; workflow uses nice-uk/has-france/iqwig-germany
-EVAL_TO_WORKFLOW_JUR = {"NICE": "nice-uk", "HAS": "has-france", "IQWIG": "iqwig-germany"}
+EVAL_TO_WORKFLOW_JUR = {
+    "NICE": "nice-uk",
+    "HAS": "has-france",
+    "IQWIG": "iqwig-germany",
+}
 
 
 @st.cache_data
@@ -60,7 +64,10 @@ def get_client() -> Mistral:
 
 
 def trigger_workflow(
-    client: Mistral, question: str, condition: str, jurisdictions: list[str],
+    client: Mistral,
+    question: str,
+    condition: str,
+    jurisdictions: list[str],
     eval_mode: bool = False,
 ) -> str:
     """Start a workflow execution and return the execution ID.
@@ -104,7 +111,9 @@ def _fetch_history_events(execution_id: str) -> list[dict]:
     return []
 
 
-def poll_with_progress(client: Mistral, execution_id: str, status_container, jurisdictions: list[str]):
+def poll_with_progress(
+    client: Mistral, execution_id: str, status_container, jurisdictions: list[str]
+):
     """Poll execution status and show high-level progress per jurisdiction.
 
     Args:
@@ -187,7 +196,9 @@ def get_result(client: Mistral, execution_id: str):
     return execution.result
 
 
-def run_workflow_and_display(question: str, jurisdictions: list[str], eval_mode: bool = False):
+def run_workflow_and_display(
+    question: str, jurisdictions: list[str], eval_mode: bool = False
+):
     """Execute the workflow, display progress, and store the result in session state.
 
     Args:
@@ -199,7 +210,9 @@ def run_workflow_and_display(question: str, jurisdictions: list[str], eval_mode:
 
     with st.status("Running workflow...", expanded=True) as status_ui:
         st.write("Triggering workflow execution...")
-        execution_id = trigger_workflow(client, question, "type-2-diabetes", jurisdictions, eval_mode=eval_mode)
+        execution_id = trigger_workflow(
+            client, question, "type-2-diabetes", jurisdictions, eval_mode=eval_mode
+        )
         st.write(f"Execution: `{execution_id[:16]}...`")
 
         final_status = poll_with_progress(client, execution_id, st, jurisdictions)
@@ -216,7 +229,9 @@ def run_workflow_and_display(question: str, jurisdictions: list[str], eval_mode:
             query_resp = client.workflows.executions.query_workflow_execution(
                 execution_id=execution_id, name="__get_pending_inputs"
             )
-            st.session_state["pending_inputs"] = query_resp.result.get("pending_inputs", [])
+            st.session_state["pending_inputs"] = query_resp.result.get(
+                "pending_inputs", []
+            )
             st.session_state["waiting_for_review"] = True
 
         elif final_status == "FAILED":
@@ -255,7 +270,12 @@ def render_results(result: dict):
     st.markdown("### Per-jurisdiction summaries")
     jurisdiction_results = result.get("jurisdiction_results", [])
 
-    tabs = st.tabs([JURISDICTIONS.get(r["jurisdiction"], r["jurisdiction"]) for r in jurisdiction_results])
+    tabs = st.tabs(
+        [
+            JURISDICTIONS.get(r["jurisdiction"], r["jurisdiction"])
+            for r in jurisdiction_results
+        ]
+    )
     for tab, jr in zip(tabs, jurisdiction_results):
         with tab:
             st.markdown(f"**Summary** ({jr['model_used']})")
@@ -284,7 +304,9 @@ def render_results(result: dict):
 
 st.set_page_config(page_title="Clinical Guideline Navigator", layout="wide")
 st.title("Clinical Guideline Navigator")
-st.caption("Cross-jurisdictional clinical guideline analysis powered by Mistral Workflows")
+st.caption(
+    "Cross-jurisdictional clinical guideline analysis powered by Mistral Workflows"
+)
 
 # Mode selector in sidebar
 with st.sidebar:
@@ -310,7 +332,9 @@ if mode == "Demo":
             default=list(JURISDICTIONS.keys()),
             format_func=lambda x: JURISDICTIONS[x],
         )
-        run_button = st.button("Run Analysis", type="primary", disabled=not question or not selected)
+        run_button = st.button(
+            "Run Analysis", type="primary", disabled=not question or not selected
+        )
 
     if run_button:
         run_workflow_and_display(question, selected)
@@ -331,15 +355,22 @@ if mode == "Demo":
             client.workflows.executions.update_workflow_execution(
                 execution_id=st.session_state["execution_id"],
                 name="__submit_input",
-                input={"task_id": task_id, "input": {"approved": approved, "notes": notes}},
+                input={
+                    "task_id": task_id,
+                    "input": {"approved": approved, "notes": notes},
+                },
             )
             with st.status("Waiting for workflow to complete...", expanded=True):
                 final_status = poll_with_progress(
-                    client, st.session_state["execution_id"], st,
+                    client,
+                    st.session_state["execution_id"],
+                    st,
                     list(JURISDICTIONS.keys()),
                 )
                 if final_status == "COMPLETED":
-                    st.session_state["result"] = get_result(client, st.session_state["execution_id"])
+                    st.session_state["result"] = get_result(
+                        client, st.session_state["execution_id"]
+                    )
                     st.session_state["waiting_for_review"] = False
                     st.rerun()
 
@@ -360,7 +391,11 @@ elif mode == "Eval":
         st.header("Evaluation")
         # Question selector
         question_labels = [
-            f"{q.id.split('_')[0]}: {q.question[:60]}..." if len(q.question) > 60 else f"{q.id.split('_')[0]}: {q.question}"
+            (
+                f"{q.id.split('_')[0]}: {q.question[:60]}..."
+                if len(q.question) > 60
+                else f"{q.id.split('_')[0]}: {q.question}"
+            )
             for q in eval_questions
         ]
         selected_idx = st.selectbox(
@@ -414,7 +449,9 @@ elif mode == "Eval":
 
             if eq.expected_concordance == "not_applicable":
                 st.divider()
-                st.caption("Sub-pan-jurisdictional question. Concordance scoring does not apply.")
+                st.caption(
+                    "Sub-pan-jurisdictional question. Concordance scoring does not apply."
+                )
             elif eq.has_dimensions:
                 comparison = compute_eval_comparison(
                     system_dimensions=system_dims,

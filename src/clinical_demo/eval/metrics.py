@@ -16,7 +16,7 @@ def _normalize(text: str) -> str:
     text = text.lower()
     text = re.sub(r"[\s\u00a0]+", " ", text)  # collapse whitespace
     text = re.sub(r"[''`]", "'", text)  # normalize quotes
-    text = re.sub(r"[""«»]", '"', text)
+    text = re.sub(r"[" "«»]", '"', text)
     text = text.strip()
     return text
 
@@ -42,7 +42,9 @@ def _contains_quote(chunks: list[str], quote: str) -> tuple[bool, str | None]:
     return False, closest
 
 
-def _embedding_similarity(quote: str, chunks: list[str], threshold: float = 0.85) -> tuple[bool, str | None]:
+def _embedding_similarity(
+    quote: str, chunks: list[str], threshold: float = 0.85
+) -> tuple[bool, str | None]:
     """Fallback: check cosine similarity via Mistral embeddings API."""
     try:
         client = Mistral(api_key=os.environ["MISTRAL_API_KEY"])
@@ -86,7 +88,9 @@ def compute_retrieval_recall(
         Dict with "per_jurisdiction" (found, total, misses per jurisdiction),
         "overall_found", and "overall_total".
     """
-    jurisdiction_results = result.get("workflow_result", {}).get("jurisdiction_results", [])
+    jurisdiction_results = result.get("workflow_result", {}).get(
+        "jurisdiction_results", []
+    )
 
     # Build lookup: workflow jurisdiction key -> retrieved chunks
     chunks_by_jur = {}
@@ -124,8 +128,7 @@ def compute_retrieval_recall(
 
             # q15 IQWiG tolerance: accept §1.3.3 or §1.5.2.1 chunks
             is_q15_iqwig = (
-                question.id == "q15_hba1c_measurement_frequency"
-                and eval_jur == "IQWIG"
+                question.id == "q15_hba1c_measurement_frequency" and eval_jur == "IQWIG"
             )
 
             # Primary: substring containment
@@ -150,11 +153,13 @@ def compute_retrieval_recall(
                 found += 1
                 continue
 
-            misses.append({
-                "claim": kp.claim,
-                "expected_quote": quote[:150],
-                "closest_chunk": (closest or "")[:150],
-            })
+            misses.append(
+                {
+                    "claim": kp.claim,
+                    "expected_quote": quote[:150],
+                    "closest_chunk": (closest or "")[:150],
+                }
+            )
 
         per_jur[eval_jur] = {"found": found, "total": total, "misses": misses}
         overall_found += found
@@ -185,19 +190,84 @@ def compute_citation_faithfulness(
         Dict with "per_jurisdiction" (supported, total per jurisdiction),
         "overall_supported", and "overall_total".
     """
-    jurisdiction_results = result.get("workflow_result", {}).get("jurisdiction_results", [])
+    jurisdiction_results = result.get("workflow_result", {}).get(
+        "jurisdiction_results", []
+    )
     jur_map = {"NICE": "nice-uk", "HAS": "has-france", "IQWIG": "iqwig-germany"}
 
     # Stopwords (minimal set)
     stops = {
-        "the", "a", "an", "is", "are", "was", "were", "be", "been", "being",
-        "have", "has", "had", "do", "does", "did", "will", "would", "shall",
-        "should", "may", "might", "can", "could", "and", "but", "or", "nor",
-        "not", "no", "so", "if", "then", "than", "that", "this", "these",
-        "those", "it", "its", "for", "from", "with", "without", "to", "of",
-        "in", "on", "at", "by", "as", "into", "about", "also", "more",
-        "which", "who", "whom", "when", "where", "what", "how", "each",
-        "their", "they", "them", "such", "both", "all", "any", "some",
+        "the",
+        "a",
+        "an",
+        "is",
+        "are",
+        "was",
+        "were",
+        "be",
+        "been",
+        "being",
+        "have",
+        "has",
+        "had",
+        "do",
+        "does",
+        "did",
+        "will",
+        "would",
+        "shall",
+        "should",
+        "may",
+        "might",
+        "can",
+        "could",
+        "and",
+        "but",
+        "or",
+        "nor",
+        "not",
+        "no",
+        "so",
+        "if",
+        "then",
+        "than",
+        "that",
+        "this",
+        "these",
+        "those",
+        "it",
+        "its",
+        "for",
+        "from",
+        "with",
+        "without",
+        "to",
+        "of",
+        "in",
+        "on",
+        "at",
+        "by",
+        "as",
+        "into",
+        "about",
+        "also",
+        "more",
+        "which",
+        "who",
+        "whom",
+        "when",
+        "where",
+        "what",
+        "how",
+        "each",
+        "their",
+        "they",
+        "them",
+        "such",
+        "both",
+        "all",
+        "any",
+        "some",
     }
 
     per_jur = {}
@@ -215,7 +285,9 @@ def compute_citation_faithfulness(
             continue
 
         # Split into sentences
-        sentences = [s.strip() for s in re.split(r"[.!?]+", summary) if len(s.strip()) > 10]
+        sentences = [
+            s.strip() for s in re.split(r"[.!?]+", summary) if len(s.strip()) > 10
+        ]
         chunks_text = _normalize(" ".join(chunks))
 
         supported = 0
@@ -224,7 +296,8 @@ def compute_citation_faithfulness(
             numbers = set(re.findall(r"\d+\.?\d*%?", sentence))
             # Extract substantive tokens
             tokens = {
-                w.lower() for w in re.findall(r"\b\w+\b", sentence)
+                w.lower()
+                for w in re.findall(r"\b\w+\b", sentence)
                 if len(w) > 4 and w.lower() not in stops
             }
 

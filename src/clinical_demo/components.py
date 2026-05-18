@@ -33,7 +33,9 @@ def render_concordance_banner(concordance: dict) -> None:
     score = concordance.get("score", "unknown")
     color = CONCORDANCE_COLORS.get(score, "gray")
     st.markdown(f"### Concordance: :{color}[{score.upper()}]")
-    st.caption("Produced by deterministic aggregation of the per-dimension assessments below.")
+    st.caption(
+        "Produced by deterministic aggregation of the per-dimension assessments below."
+    )
 
 
 def render_dimension_breakdown(concordance: dict, expanded: bool = True) -> None:
@@ -53,10 +55,16 @@ def render_dimension_breakdown(concordance: dict, expanded: bool = True) -> None
     with st.expander("Concordance breakdown", expanded=expanded):
         for dim_name in DIMENSIONS:
             dim = dimensions.get(dim_name, {})
-            assessment = dim.get("assessment", "not_applicable") if isinstance(dim, dict) else "not_applicable"
+            assessment = (
+                dim.get("assessment", "not_applicable")
+                if isinstance(dim, dict)
+                else "not_applicable"
+            )
             reasoning = dim.get("reasoning", "") if isinstance(dim, dict) else ""
 
-            badge_text, badge_icon = ASSESSMENT_BADGES.get(assessment, ("?", ":question:"))
+            badge_text, badge_icon = ASSESSMENT_BADGES.get(
+                assessment, ("?", ":question:")
+            )
             col_name, col_badge, col_reason = st.columns([2, 1, 5])
             with col_name:
                 st.markdown(f"**{dim_name}**")
@@ -99,17 +107,27 @@ def compute_eval_comparison(
         if expected_dim is None:
             continue
 
-        expected_val = expected_dim.assessment if hasattr(expected_dim, "assessment") else expected_dim.get("assessment", "")
+        expected_val = (
+            expected_dim.assessment
+            if hasattr(expected_dim, "assessment")
+            else expected_dim.get("assessment", "")
+        )
         system_dim = system_dimensions.get(dim_name, {})
-        system_val = system_dim.get("assessment", "missing") if isinstance(system_dim, dict) else "missing"
+        system_val = (
+            system_dim.get("assessment", "missing")
+            if isinstance(system_dim, dict)
+            else "missing"
+        )
 
         matched = system_val == expected_val
-        per_dimension.append({
-            "name": dim_name,
-            "system": system_val,
-            "expected": expected_val,
-            "match": matched,
-        })
+        per_dimension.append(
+            {
+                "name": dim_name,
+                "system": system_val,
+                "expected": expected_val,
+                "match": matched,
+            }
+        )
         l2_total += 1
         if matched:
             l2_matches += 1
@@ -161,7 +179,8 @@ def render_eval_comparison(comparison: dict) -> None:
         # Level 2
         l2_pct = (
             f"{comparison['l2_matches'] / comparison['l2_total']:.0%}"
-            if comparison["l2_total"] > 0 else "n/a"
+            if comparison["l2_total"] > 0
+            else "n/a"
         )
         st.markdown(
             f"**Level 2** (dimensions matched): "
