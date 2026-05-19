@@ -66,11 +66,15 @@ Production-tier observability features (Studio Datasets, Judges, Campaigns) are 
 
 ## Workflow definition
 
+![Workflow execution diagram](docs/workflow.png)
+
+The diagram above traces a single run end-to-end across the components: the clinician submits a query via the Streamlit UI, the worker extracts and normalises the inputs, then fans out per-jurisdiction retrieval and on-device summarisation in parallel. Concordance evaluation is split into two stages — Stage A scores each clinical dimension on Mistral Medium 3.5, Stage B applies a deterministic aggregation rule to produce the holistic label. The HITL gate only fires when jurisdictions materially disagree; otherwise the workflow proceeds straight to the final report. Mistral Workflows, the Observability layer, and Mistral Libraries underpin orchestration, tracing, and retrieval throughout.
+
 The workflow executes the following steps in order:
 
 1. For each selected jurisdiction, retrieve relevant guideline chunks from the corresponding Library via the conversations API.
 2. For each jurisdiction, generate a one-paragraph summary using local Mistral 7B via MLX.
-3. Cross-reference all per-jurisdiction summaries and assign a concordance label using Mistral Medium 3.5.
+3. Cross-reference all per-jurisdiction summaries and assign a per-dimension concordance label using Mistral Medium 3.5 (Stage A), then aggregate to a holistic label with a deterministic rule (Stage B).
 4. If concordance is high, proceed directly to the final report. If partial, low, or contradiction, pause for clinician review via `wait_for_input`.
 5. On clinician approval, return the structured report with per-jurisdiction results, concordance assessment, and clinician notes.
 

@@ -16,6 +16,12 @@ This is a demo, not a production system. The architecture and evaluation methodo
 
 Mistral Workflows orchestrates the pipeline with durable execution. Mistral Libraries stores and retrieves the guideline corpus. Mistral Medium 3.5 (cloud) handles cross-jurisdictional concordance classification. Mistral 7B Instruct (local, 4-bit MLX on Apple Silicon) handles per-jurisdiction summarisation. The Streamlit UI surfaces results and collects clinician review when needed.
 
+## Workflow execution
+
+![Workflow execution diagram](docs/workflow.png)
+
+The diagram walks through a single run end-to-end: the clinician submits a query through the Streamlit UI, the worker extracts and normalises the inputs, then fans out per-jurisdiction retrieval and on-device summarisation in parallel. Stage A scores concordance per clinical dimension on the cloud model, Stage B applies a deterministic aggregation rule, and the HITL gate pauses the workflow only when the jurisdictions materially disagree. The final report, per-dimension breakdown, and execution telemetry are returned to the UI; the Mistral Workflows, Observability, and Libraries surfaces underpin orchestration, tracing, and retrieval throughout.
+
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full component walkthrough and design decisions.
 
 ## Quick start
@@ -23,8 +29,8 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) for the full component walkthrough and de
 Prerequisites: Python 3.12+ and [uv](https://docs.astral.sh/uv/getting-started/installation/).
 
 ```bash
-git clone https://github.com/leriomaggio/mistral-workflows-clinical-demo.git
-cd mistral-workflows-clinical-demo
+git clone https://github.com/leriomaggio/mistral-concordance.git
+cd mistral-concordance
 uv sync
 ```
 
@@ -80,7 +86,7 @@ scripts/                  Corpus management
 
 data/                     Guideline corpus (6 PDFs, 2 per jurisdiction)
 eval/                     Question set, archived versions, and results
-docs/                     Architecture diagram
+docs/                     Architecture and workflow diagrams
 ```
 
 ## What this demonstrates
