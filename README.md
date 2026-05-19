@@ -24,6 +24,12 @@ The diagram walks through a single run end-to-end: the clinician submits a query
 
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the full component walkthrough and design decisions.
 
+## Platform support
+
+Local inference uses [MLX](https://github.com/ml-explore/mlx), which is Apple Silicon only (M-series Macs). On Intel Macs, Linux, or Windows the rest of the stack installs cleanly, but the local summarisation activity will fail at runtime when it tries to load the MLX model.
+
+To run on other platforms, replace the MLX backend in `src/clinical_demo/activities.py` (the `_get_mlx_model` loader and the summarisation activity that calls it) with an alternative — for example [llama.cpp](https://github.com/ggerganov/llama.cpp) / GGUF, [Ollama](https://ollama.com/), or HuggingFace `transformers` with bitsandbytes on CUDA — or route the summarisation step through the Mistral cloud API. Only that activity is platform-bound; the rest of the workflow is backend-agnostic.
+
 ## Quick start
 
 Prerequisites: Python 3.12+ and [uv](https://docs.astral.sh/uv/getting-started/installation/).

@@ -40,6 +40,8 @@ Per-jurisdiction summarisation runs locally on Apple Silicon using [MLX-LM](http
 
 Local inference serves two purposes. First, it handles the high-volume per-jurisdiction work (three summarisation calls per query) without consuming API quota. Second, it demonstrates the on-premise deployment pattern: in a production clinical setting, patient context would stay on the local network rather than crossing to the cloud.
 
+**Portability caveat.** MLX is Apple Silicon only. On Intel Macs, Linux, or Windows the local summarisation activity will fail at model-load time. The swap point is contained: only `src/clinical_demo/activities.py` (the `_get_mlx_model` loader and the summarisation activity that calls it) needs to change. Drop-in alternatives include [llama.cpp](https://github.com/ggerganov/llama.cpp) / GGUF, [Ollama](https://ollama.com/), or HuggingFace `transformers` with bitsandbytes on CUDA. Alternatively the step can be routed through the Mistral cloud API, at the cost of the on-device sovereignty property the two-envelope architecture is designed to demonstrate.
+
 ### Workflow worker
 
 The worker is a single Python process (`src/clinical_demo/worker.py`) that polls Mistral's control plane for tasks. It registers the workflow definition and all activities, then runs them locally. Starting the worker is `uv run worker`.
