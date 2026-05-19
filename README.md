@@ -44,14 +44,28 @@ Copy the environment file and add your Mistral API key:
 
 ```bash
 cp .env.example .env
-# edit .env: set MISTRAL_API_KEY and JURISDICTIONS_CONFIG
+# edit .env: set MISTRAL_API_KEY (DEPLOYMENT_NAME and MISTRAL_MODEL have sane defaults)
+# JURISDICTIONS_CONFIG is filled in after the corpus setup step below.
 ```
 
-Set up the corpus (creates Libraries and uploads guideline PDFs):
+Set up the corpus. This is a three-step flow: download the guideline PDFs, create one Mistral Library per jurisdiction with an attached retrieval agent, then upload the documents:
 
 ```bash
+# 1. Download guideline PDFs from official sources into data/raw/{jurisdiction}/
+uv run python scripts/fetch_corpus.py
+
+# 2. Create the three Libraries and per-jurisdiction agents (prints a partial config)
 uv run python scripts/ingest_corpus.py --create-libraries
+
+# 3. Upload PDFs round-robin and resume into the config printed above
 uv run python scripts/ingest_corpus.py --round-robin --resume '<config from previous step>'
+```
+
+The final ingest step prints a `JURISDICTIONS_CONFIG` JSON object mapping each jurisdiction to its `library_id` and `agent_id`. Copy it into `.env` as a **single-quoted, single-line** value — the worker and Streamlit UI read it at startup to resolve each jurisdiction to its retrieval agent:
+
+```bash
+# in .env
+JURISDICTIONS_CONFIG='{"nice-uk": {"library_id": "...", "agent_id": "..."}, "has-france": {...}, "iqwig-germany": {...}}'
 ```
 
 Start the worker and the UI:
@@ -81,14 +95,17 @@ src/clinical_demo/        Application code
   activities.py           Workflow activities (Library retrieval, MLX generation, concordance)
   models.py               Pydantic models for workflow I/O
   settings.py             Configuration and dependency injection
-  app.py                  Streamlit UI
+  app.py                  Streamlit UI (Demo and Eval modes)
+  components.py           Reusable Streamlit components (per-dimension breakdown, eval block)
   telemetry.py            Execution telemetry (trace summary, activity timeline)
   worker.py               Workflow worker entrypoint
   eval/                   Evaluation harness (loader, runner, metrics, report)
 
-scripts/                  Corpus management
+scripts/                  Corpus and workflow utilities
   fetch_corpus.py         Download guideline PDFs from official sources
-  ingest_corpus.py        Upload documents to Mistral Libraries
+  ingest_corpus.py        Upload documents to Mistral Libraries (round-robin, resumable)
+  setup_library.py        One-shot alternative: create Libraries + agents in a single pass
+  resume_workflow.py      CLI helper to resume a workflow paused on wait_for_input
 
 data/                     Guideline corpus (6 PDFs, 2 per jurisdiction)
 eval/                     Question set, archived versions, and results
@@ -97,15 +114,24 @@ docs/                     Architecture and workflow diagrams
 
 ## What this demonstrates
 
-Mistral Workflows as the orchestration layer, with durable execution and automatic retry across a multi-step AI pipeline. Mistral Libraries as the knowledge layer, with real clinical guideline PDFs indexed and queried via the conversations API. A two-envelope architecture splitting inference between on-device (local MLX for throughput and sovereignty) and cloud (Mistral Medium for reasoning quality). Human-in-the-loop as a workflow primitive, pausing and resuming on clinician signal without custom queue infrastructure. Observability via the Studio Executions tab, providing a full audit trail of every workflow run. Execution telemetry surfaced directly in the UI with per-activity duration timeline and a link to the full trace in Studio; underlying traces are OpenTelemetry-formatted and exportable to external backends (Jaeger, Grafana Tempo).
+- **Mistral Workflows as the orchestration layer** — durable execution and automatic retry across a multi-step AI pipeline.
+- **Mistral Libraries as the knowledge layer** — real clinical guideline PDFs indexed and queried via the conversations API.
+- **Two-envelope inference architecture** — on-device (local MLX, for throughput and sovereignty) and cloud (Mistral Medium 3.5, for reasoning quality).
+- **Human-in-the-loop as a workflow primitive** — pausing and resuming on clinician signal without custom queue infrastructure.
+- **Built-in observability** via the Studio Executions tab — full audit trail of every workflow run.
+- **Execution telemetry surfaced in the UI** — per-activity duration timeline and a direct link to the full trace in Studio. Underlying traces are OpenTelemetry-formatted and exportable to external backends (Jaeger, Grafana Tempo).
 
 ## What this does not demonstrate
 
-Production-grade PII handling and de-identification. Multi-tenancy and role-based access control. Comprehensive clinical coverage (the corpus covers Type 2 diabetes only). Production-scale evaluation (the current 17 questions establish the methodology, not the scale). Voice input, production monitoring, or continuous integration.
+- Production-grade PII handling and de-identification.
+- Multi-tenancy and role-based access control.
+- Comprehensive clinical coverage (the corpus covers Type 2 diabetes only).
+- Production-scale evaluation (the current 17 questions establish the methodology, not the scale).
+- Production monitoring and continuous integration.
 
 ## Context
 
-This project is the technical artefact backing an interview presentation for a Developer Advocate role at Mistral AI (EMEA). It was built in a few days to explore and demonstrate the Mistral developer platform surface: [Workflows](https://docs.mistral.ai/workflows/getting-started/introduction), [Libraries](https://docs.mistral.ai/studio-api/knowledge-rag/libraries), and [AI Studio](https://console.mistral.ai).
+This project was built in a few days to explore and demonstrate the Mistral developer platform surface: [Workflows](https://docs.mistral.ai/workflows/getting-started/introduction), [Libraries](https://docs.mistral.ai/studio-api/knowledge-rag/libraries), and [AI Studio](https://console.mistral.ai).
 
 ## License
 
